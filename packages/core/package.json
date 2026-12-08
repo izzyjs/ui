@@ -42,7 +42,8 @@
     "build": "pnpm clean && tsc -p tsconfig.build.json && node bin/build_client.mjs && tsc -p tsconfig.client.build.json && node bin/copy_assets.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
     "lint": "eslint .",
-    "test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts"
+    "test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts",
+    "prepack": "node -e \"const f=require('fs');f.copyFileSync('../../README.md','README.md');f.copyFileSync('../../LICENSE.md','LICENSE.md')\""
   },
   "keywords": [
     "adonisjs",
@@ -80,5 +81,14 @@
     "@adonisjs/core": "^6.2.0",
     "edge.js": "^6.0.0"
   },
-  "prettier": "@adonisjs/prettier-config"
+  "prettier": "@adonisjs/prettier-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/izzyjs/ui.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://ui.izzyjs.com",
+  "bugs": {
+    "url": "https://github.com/izzyjs/ui/issues"
+  }
 }

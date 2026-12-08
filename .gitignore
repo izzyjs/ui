@@ -13,3 +13,5 @@ packages/core/tests/.tmp
 # internal planning documents (kept locally, not published)
 SPEC.md
 PRO.md
+packages/core/README.md
+packages/core/LICENSE.md

@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag such as v0.1.0 (matching packages/core/package.json "version")
+# to publish @izzyjs/ui to npm. Needs the repository secret NPM_TOKEN
+# (an npm "Automation" or granular token with publish rights on @izzyjs).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(node -p "require('./packages/core/package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match packages/core version $version" >&2
+            exit 1
+          fi
+
+      - name: Build and test
+        run: pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm check:names
+
+      - name: Publish
+        working-directory: packages/core
+        run: |
+          tag=latest
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
+          pnpm publish --access public --no-git-checks --provenance --tag "$tag"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
