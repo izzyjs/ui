@@ -22,7 +22,7 @@ export default class IzzyProvider {
   async boot() {
     const config = this.getConfig()
     const { default: edge } = await import('edge.js')
-    edge.global('$ui', izzyHelpers)
+    edge.global('$ui', { ...izzyHelpers, stack: config.stack })
 
     try {
       const { edgeIconify, addCollection } = await import('edge-iconify')

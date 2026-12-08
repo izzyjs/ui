@@ -5,6 +5,16 @@ description: Use the components with adonisjs-livewire and Alpine.js.
 
 Izzy UI does not depend on Alpine.js or Livewire, and it works with both on the same page. Behaviour lives in native custom elements, so there is no conflict over who owns the markup.
 
+`node ace configure @izzyjs/ui` sets the app up for one of two stacks: `livewire` (adonisjs-livewire, which brings Alpine) or `alpine` (Alpine.js only). See [Installation](/docs/installation). Templates can read the choice from `$ui.stack`:
+
+```edge
+@if($ui.stack === 'livewire')
+  @!ui.pagination({ paginator: posts, wire: true })
+@else
+  @!ui.pagination({ paginator: posts })
+@end
+```
+
 ## Binding values
 
 Pass `wire:*` and `x-*` attributes as props. They land on the element that holds the value:

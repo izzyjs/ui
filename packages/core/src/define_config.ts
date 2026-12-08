@@ -8,7 +8,19 @@ export type IconsLoader = () =>
   | { default: IconCollection }
   | Promise<IconCollection | { default: IconCollection }>
 
+/**
+ * Front-end stack the app uses next to Izzy UI.
+ *   - `livewire`: adonisjs-livewire (Alpine.js comes bundled with it)
+ *   - `alpine`: Alpine.js on its own, no Livewire
+ */
+export const STACKS = ['livewire', 'alpine'] as const
+export type IzzyStack = (typeof STACKS)[number]
+
 export interface IzzyConfig {
+  /**
+   * Front-end stack chosen by `node ace configure @izzyjs/ui`. Exposed to templates as `$ui.stack`.
+   */
+  stack: IzzyStack
   /**
    * Directory (relative to the app root) where `ui:add` writes component templates.
    */
@@ -31,6 +43,7 @@ export interface IzzyConfig {
 }
 
 export const defaultIzzyConfig: IzzyConfig = {
+  stack: 'alpine',
   componentsDir: 'resources/views/components/ui',
   jsDir: 'resources/js/izzy',
   registryUrl: 'https://ui.izzyjs.com',
