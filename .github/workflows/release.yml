@@ -1,8 +1,9 @@
 name: Release
 
 # Push a tag such as v0.1.0 (matching packages/core/package.json "version")
-# to publish @izzyjs/ui to npm. Needs the repository secret NPM_TOKEN
-# (an npm "Automation" or granular token with publish rights on @izzyjs).
+# to publish @izzyjs/ui to npm. Uses npm Trusted Publishing (OIDC): no npm
+# token is stored in GitHub. On npmjs.com, @izzyjs/ui → Settings → Trusted
+# publishing → GitHub Actions: repository izzyjs/ui, workflow release.yml.
 
 on:
   push:
@@ -10,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm Trusted Publishing (OIDC) and provenance
 
 jobs:
   publish:
@@ -40,11 +41,12 @@ jobs:
       - name: Build and test
         run: pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm check:names
 
+      # Trusted Publishing needs npm 11.5.1 or newer
+      - run: npm install -g npm@latest
+
       - name: Publish
         working-directory: packages/core
         run: |
           tag=latest
           case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
-          pnpm publish --access public --no-git-checks --provenance --tag "$tag"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm publish --access public --provenance --tag "$tag"
