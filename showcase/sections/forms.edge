@@ -1,142 +1,142 @@
 <div id="forms" class="scroll-mt-24 space-y-14">
-  <div class="border-b-[1.5px] border-kore-line pb-4">
-    <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI · Free</p>
-    @!kore.heading({ level: 2, size: 'xl', text: 'Forms' })
+  <div class="border-b-[1.5px] border-izzy-line pb-4">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
+    @!izzy.heading({ level: 2, size: 'xl', text: 'Forms' })
   </div>
 
-  @demo({ id: 'input', title: 'Input', description: 'Text inputs with icons, add-ons and tools. Errors are auto-filled from AdonisJS flash messages (try the email field).', tag: '@kore.input' })
+  @demo({ id: 'input', title: 'Input', description: 'Text inputs with icons, add-ons and tools. Errors are auto-filled from AdonisJS flash messages (try the email field).', tag: '@izzy.input' })
     <div class="grid gap-6 md:grid-cols-2">
-      @!kore.input({ label: 'Full name', name: 'name_demo', placeholder: 'Ada Lovelace', hint: 'As it appears on your ID.', required: true, iconStart: 'lucide:user' })
-      @!kore.input({ label: 'Email', name: 'email_demo', type: 'email', value: 'ada@', iconStart: 'lucide:mail' })
-      @!kore.input({ label: 'Website', name: 'site_demo', prefix: 'https://', suffix: '.dev', placeholder: 'kore' })
-      @!kore.input({ id: 'input-search', label: 'Search', name: 'q_demo', type: 'search', iconStart: 'lucide:search', clearable: true, value: 'warm components' })
-      @!kore.input({ id: 'input-password', label: 'Password', name: 'password_demo', type: 'password', value: 'hunter2hunter2', revealable: true })
-      @!kore.input({ id: 'input-copy', label: 'API key', name: 'key_demo', value: 'kore_live_3f9a2c71d4', readonly: true, copyable: true, iconStart: 'lucide:key-round' })
+      @!izzy.input({ label: 'Full name', name: 'name_demo', placeholder: 'Ada Lovelace', hint: 'As it appears on your ID.', required: true, iconStart: 'lucide:user' })
+      @!izzy.input({ label: 'Email', name: 'email_demo', type: 'email', value: 'ada@', iconStart: 'lucide:mail' })
+      @!izzy.input({ label: 'Website', name: 'site_demo', prefix: 'https://', suffix: '.dev', placeholder: 'izzy' })
+      @!izzy.input({ id: 'input-search', label: 'Search', name: 'q_demo', type: 'search', iconStart: 'lucide:search', clearable: true, value: 'warm components' })
+      @!izzy.input({ id: 'input-password', label: 'Password', name: 'password_demo', type: 'password', value: 'hunter2hunter2', revealable: true })
+      @!izzy.input({ id: 'input-copy', label: 'API key', name: 'key_demo', value: 'izzy_live_3f9a2c71d4', readonly: true, copyable: true, iconStart: 'lucide:key-round' })
       <div class="flex flex-col gap-3">
-        @!kore.input({ size: 'sm', placeholder: 'Small', 'aria-label': 'Small input' })
-        @!kore.input({ placeholder: 'Medium', 'aria-label': 'Medium input' })
-        @!kore.input({ size: 'lg', placeholder: 'Large', 'aria-label': 'Large input' })
+        @!izzy.input({ size: 'sm', placeholder: 'Small', 'aria-label': 'Small input' })
+        @!izzy.input({ placeholder: 'Medium', 'aria-label': 'Medium input' })
+        @!izzy.input({ size: 'lg', placeholder: 'Large', 'aria-label': 'Large input' })
       </div>
       <div class="flex flex-col gap-3">
-        @!kore.input({ label: 'Disabled', value: 'Read only value', disabled: true })
-        @!kore.input({ label: 'Inline layout', layout: 'inline', placeholder: 'Label on the side', hint: 'Use layout="inline" in settings pages.' })
+        @!izzy.input({ label: 'Disabled', value: 'Read only value', disabled: true })
+        @!izzy.input({ label: 'Inline layout', layout: 'inline', placeholder: 'Label on the side', hint: 'Use layout="inline" in settings pages.' })
       </div>
     </div>
   @end
 
-  @demo({ id: 'input-group', title: 'Input group', description: 'Join inputs with add-ons, native selects and buttons.', tag: '@kore.inputGroup' })
+  @demo({ id: 'input-group', title: 'Input group', description: 'Join inputs with add-ons, native selects and buttons.', tag: '@izzy.inputGroup' })
     <div class="grid gap-6 md:grid-cols-2">
-      @kore.inputGroup({ label: 'Price' })
-        @!kore.inputAddon({ text: '€' })
-        @!kore.input({ placeholder: '0.00', 'aria-label': 'Amount', type: 'number' })
-        @!kore.nativeSelect({ 'aria-label': 'Currency', options: ['EUR', 'USD', 'JPY'], value: 'EUR' })
+      @izzy.inputGroup({ label: 'Price' })
+        @!izzy.inputAddon({ text: '€' })
+        @!izzy.input({ placeholder: '0.00', 'aria-label': 'Amount', type: 'number' })
+        @!izzy.nativeSelect({ 'aria-label': 'Currency', options: ['EUR', 'USD', 'JPY'], value: 'EUR' })
       @end
-      @kore.inputGroup({ label: 'Invite' })
-        @!kore.input({ placeholder: 'teammate@company.com', 'aria-label': 'Email address', iconStart: 'lucide:at-sign' })
-        @kore.button({ tone: 'brand' })
+      @izzy.inputGroup({ label: 'Invite' })
+        @!izzy.input({ placeholder: 'teammate@company.com', 'aria-label': 'Email address', iconStart: 'lucide:at-sign' })
+        @izzy.button({ tone: 'brand' })
         Invite
         @end
       @end
     </div>
   @end
 
-  @demo({ id: 'textarea', title: 'Textarea', description: 'Autosize grows with the content (kore-autosize) up to maxRows; counter shows n / maxlength.', tag: '@kore.textarea' })
+  @demo({ id: 'textarea', title: 'Textarea', description: 'Autosize grows with the content (izzy-autosize) up to maxRows; counter shows n / maxlength.', tag: '@izzy.textarea' })
     <div class="grid gap-6 md:grid-cols-2">
-      @kore.textarea({ id: 'textarea-autosize', label: 'Bio', name: 'bio_demo', rows: 2, autosize: true, maxRows: 6, counter: true, maxlength: 280, hint: 'Grows as you type.' })
+      @izzy.textarea({ id: 'textarea-autosize', label: 'Bio', name: 'bio_demo', rows: 2, autosize: true, maxRows: 6, counter: true, maxlength: 280, hint: 'Grows as you type.' })
       I build warm, rounded interfaces.
       @end
-      @!kore.textarea({ label: 'Notes', name: 'notes_demo', placeholder: 'Anything we should know?', rows: 4 })
+      @!izzy.textarea({ label: 'Notes', name: 'notes_demo', placeholder: 'Anything we should know?', rows: 4 })
     </div>
   @end
 
-  @demo({ id: 'native-select', title: 'Native select', description: 'Styled native <select> with a custom chevron.', tag: '@kore.nativeSelect' })
+  @demo({ id: 'native-select', title: 'Native select', description: 'Styled native <select> with a custom chevron.', tag: '@izzy.nativeSelect' })
     <div class="grid gap-6 md:grid-cols-3">
-      @!kore.nativeSelect({ label: 'Role', name: 'role_demo', placeholder: 'Choose a role', options: ['Owner', 'Admin', 'Editor', 'Viewer'] })
-      @!kore.nativeSelect({ label: 'Timezone', name: 'tz_demo', value: 'Europe/Paris', options: [{ value: 'Europe/Paris', label: 'Paris (UTC+1)' }, { value: 'Asia/Tokyo', label: 'Tokyo (UTC+9)' }, { value: 'America/New_York', label: 'New York (UTC−5)' }] })
-      @!kore.nativeSelect({ label: 'Small', size: 'sm', options: ['One', 'Two'] })
+      @!izzy.nativeSelect({ label: 'Role', name: 'role_demo', placeholder: 'Choose a role', options: ['Owner', 'Admin', 'Editor', 'Viewer'] })
+      @!izzy.nativeSelect({ label: 'Timezone', name: 'tz_demo', value: 'Europe/Paris', options: [{ value: 'Europe/Paris', label: 'Paris (UTC+1)' }, { value: 'Asia/Tokyo', label: 'Tokyo (UTC+9)' }, { value: 'America/New_York', label: 'New York (UTC−5)' }] })
+      @!izzy.nativeSelect({ label: 'Small', size: 'sm', options: ['One', 'Two'] })
     </div>
   @end
 
-  @demo({ id: 'checkbox', title: 'Checkbox & groups', description: 'Native inputs restyled. Groups come as list, cards or chips.', tag: '@kore.checkbox · @kore.checkboxGroup' })
+  @demo({ id: 'checkbox', title: 'Checkbox & groups', description: 'Native inputs restyled. Groups come as list, cards or chips.', tag: '@izzy.checkbox · @izzy.checkboxGroup' })
     <div class="grid gap-8 md:grid-cols-2">
       <div class="flex flex-col gap-4">
-        @!kore.checkbox({ label: 'Email me product updates', name: 'updates_demo', checked: true, hint: 'At most one email a month.' })
-        @!kore.checkbox({ label: 'Select all', indeterminate: true })
-        @!kore.checkbox({ label: 'I accept the terms', name: 'terms_demo', required: true })
-        @!kore.checkbox({ label: 'Disabled', disabled: true })
+        @!izzy.checkbox({ label: 'Email me product updates', name: 'updates_demo', checked: true, hint: 'At most one email a month.' })
+        @!izzy.checkbox({ label: 'Select all', indeterminate: true })
+        @!izzy.checkbox({ label: 'I accept the terms', name: 'terms_demo', required: true })
+        @!izzy.checkbox({ label: 'Disabled', disabled: true })
       </div>
-      @!kore.checkboxGroup({ legend: 'Notifications', name: 'notify[]', value: ['email'], options: [{ value: 'email', label: 'Email', description: 'Digest every morning' }, { value: 'push', label: 'Push', description: 'Mentions and replies' }, { value: 'sms', label: 'SMS', description: 'Security alerts only', disabled: true }] })
+      @!izzy.checkboxGroup({ legend: 'Notifications', name: 'notify[]', value: ['email'], options: [{ value: 'email', label: 'Email', description: 'Digest every morning' }, { value: 'push', label: 'Push', description: 'Mentions and replies' }, { value: 'sms', label: 'SMS', description: 'Security alerts only', disabled: true }] })
       <div class="md:col-span-2">
-        @!kore.checkboxGroup({ legend: 'Features', name: 'features[]', variant: 'cards', value: ['analytics'], options: [{ value: 'analytics', label: 'Analytics', description: 'Dashboards and reports', icon: 'lucide:chart-line' }, { value: 'automation', label: 'Automation', description: 'Workflows and triggers', icon: 'lucide:workflow' }] })
+        @!izzy.checkboxGroup({ legend: 'Features', name: 'features[]', variant: 'cards', value: ['analytics'], options: [{ value: 'analytics', label: 'Analytics', description: 'Dashboards and reports', icon: 'lucide:chart-line' }, { value: 'automation', label: 'Automation', description: 'Workflows and triggers', icon: 'lucide:workflow' }] })
       </div>
       <div class="md:col-span-2">
-        @!kore.checkboxGroup({ legend: 'Interests', name: 'interests[]', variant: 'chips', value: ['design', 'music'], options: [{ value: 'design', label: 'Design', icon: 'lucide:palette' }, { value: 'music', label: 'Music', icon: 'lucide:music' }, { value: 'travel', label: 'Travel', icon: 'lucide:plane' }, { value: 'cooking', label: 'Cooking', icon: 'lucide:chef-hat' }, { value: 'sport', label: 'Sport', icon: 'lucide:bike' }] })
+        @!izzy.checkboxGroup({ legend: 'Interests', name: 'interests[]', variant: 'chips', value: ['design', 'music'], options: [{ value: 'design', label: 'Design', icon: 'lucide:palette' }, { value: 'music', label: 'Music', icon: 'lucide:music' }, { value: 'travel', label: 'Travel', icon: 'lucide:plane' }, { value: 'cooking', label: 'Cooking', icon: 'lucide:chef-hat' }, { value: 'sport', label: 'Sport', icon: 'lucide:bike' }] })
       </div>
     </div>
   @end
 
-  @demo({ id: 'radio-group', title: 'Radio group', description: 'List, cards and segmented variants.', tag: '@kore.radioGroup' })
+  @demo({ id: 'radio-group', title: 'Radio group', description: 'List, cards and segmented variants.', tag: '@izzy.radioGroup' })
     <div class="grid gap-8 md:grid-cols-2">
-      @!kore.radioGroup({ legend: 'Plan', name: 'plan_demo', value: 'pro', options: [{ value: 'free', label: 'Free', description: 'Up to 3 projects' }, { value: 'pro', label: 'Pro', description: 'Unlimited projects' }, { value: 'team', label: 'Team', description: 'Collaboration tools', disabled: true }] })
+      @!izzy.radioGroup({ legend: 'Plan', name: 'plan_demo', value: 'pro', options: [{ value: 'free', label: 'Free', description: 'Up to 3 projects' }, { value: 'pro', label: 'Pro', description: 'Unlimited projects' }, { value: 'team', label: 'Team', description: 'Collaboration tools', disabled: true }] })
       <div class="flex flex-col gap-6">
-        @!kore.radioGroup({ legend: 'Billing', name: 'billing_demo', variant: 'segmented', value: 'monthly', options: [{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }] })
-        @!kore.radioGroup({ legend: 'Density', name: 'density_demo', direction: 'horizontal', value: 'comfortable', options: ['compact', 'comfortable', 'spacious'] })
+        @!izzy.radioGroup({ legend: 'Billing', name: 'billing_demo', variant: 'segmented', value: 'monthly', options: [{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }] })
+        @!izzy.radioGroup({ legend: 'Density', name: 'density_demo', direction: 'horizontal', value: 'comfortable', options: ['compact', 'comfortable', 'spacious'] })
       </div>
       <div class="md:col-span-2">
-        @!kore.radioGroup({ legend: 'Deployment region', name: 'region_demo', variant: 'cards', value: 'eu', options: [{ value: 'eu', label: 'Europe', description: 'Frankfurt · Paris', icon: 'lucide:globe' }, { value: 'us', label: 'North America', description: 'Virginia · Oregon', icon: 'lucide:earth' }] })
+        @!izzy.radioGroup({ legend: 'Deployment region', name: 'region_demo', variant: 'cards', value: 'eu', options: [{ value: 'eu', label: 'Europe', description: 'Frankfurt · Paris', icon: 'lucide:globe' }, { value: 'us', label: 'North America', description: 'Virginia · Oregon', icon: 'lucide:earth' }] })
       </div>
     </div>
   @end
 
-  @demo({ id: 'switch', title: 'Switch', description: 'A checkbox with role="switch": wire:model and forms work natively.', tag: '@kore.switch' })
+  @demo({ id: 'switch', title: 'Switch', description: 'A checkbox with role="switch": wire:model and forms work natively.', tag: '@izzy.switch' })
     <div class="grid max-w-xl gap-5">
-      @!kore.switch({ label: 'Enable notifications', name: 'notifications_demo', checked: true, hint: 'We will only notify you about mentions.' })
-      @!kore.switch({ label: 'Label at the start', name: 'start_demo', labelPosition: 'start' })
-      @!kore.switch({ label: 'Small switch', size: 'sm', checked: true })
-      @!kore.switch({ label: 'Disabled', disabled: true })
+      @!izzy.switch({ label: 'Enable notifications', name: 'notifications_demo', checked: true, hint: 'We will only notify you about mentions.' })
+      @!izzy.switch({ label: 'Label at the start', name: 'start_demo', labelPosition: 'start' })
+      @!izzy.switch({ label: 'Small switch', size: 'sm', checked: true })
+      @!izzy.switch({ label: 'Disabled', disabled: true })
     </div>
   @end
 
-  @demo({ id: 'form-field', title: 'Form field & fieldset', description: 'The wrapper used by every control, available for custom controls too.', tag: '@kore.formField · @kore.fieldset' })
-    @kore.fieldset({ legend: 'Profile', description: 'This information is public.' })
-      @kore.formField({ label: 'Username', for: 'custom-username', hint: 'Lowercase letters and numbers.', required: true })
-        <div class="flex h-10 items-center rounded-kore-control border-[1.5px] border-kore-line bg-kore-surface px-3.5 text-sm">
-          <span class="text-kore-ink-soft">kore.dev/</span>
+  @demo({ id: 'form-field', title: 'Form field & fieldset', description: 'The wrapper used by every control, available for custom controls too.', tag: '@izzy.formField · @izzy.fieldset' })
+    @izzy.fieldset({ legend: 'Profile', description: 'This information is public.' })
+      @izzy.formField({ label: 'Username', for: 'custom-username', hint: 'Lowercase letters and numbers.', required: true })
+        <div class="flex h-10 items-center rounded-izzy-control border-[1.5px] border-izzy-line bg-izzy-surface px-3.5 text-sm">
+          <span class="text-izzy-ink-soft">izzy.dev/</span>
           <input id="custom-username" class="min-w-0 flex-1 bg-transparent outline-none" value="ada" aria-describedby="custom-username-hint" />
         </div>
       @end
-      @kore.formField({ label: 'Custom error', error: 'This handle is already taken.' })
-        <p class="text-sm text-kore-ink-soft">Any markup can go here.</p>
+      @izzy.formField({ label: 'Custom error', error: 'This handle is already taken.' })
+        <p class="text-sm text-izzy-ink-soft">Any markup can go here.</p>
       @end
     @end
   @end
 
-  @demo({ id: 'native-form', title: 'Native form submission', description: 'Kore templates render real form controls, so FormData, validation, submit and reset work without JavaScript glue.', tag: 'FormData' })
+  @demo({ id: 'native-form', title: 'Native form submission', description: 'Izzy templates render real form controls, so FormData, validation, submit and reset work without JavaScript glue.', tag: 'FormData' })
     <form id="demo-form" class="grid gap-6 md:grid-cols-2" onsubmit="event.preventDefault(); document.getElementById('demo-form-output').textContent = JSON.stringify(Array.from(new FormData(this).entries()))">
-      @!kore.input({ id: 'form-email', label: 'Email', name: 'email', type: 'email', value: 'ada@kore.dev' })
-      @!kore.nativeSelect({ id: 'form-country', label: 'Country', name: 'country', value: 'fr', options: countries.map((c) => ({ value: c.value, label: c.label, disabled: c.disabled })) })
-      @!kore.radioGroup({ legend: 'Size', name: 'size', variant: 'segmented', value: 'm', options: [{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }] })
-      @!kore.switch({ id: 'form-newsletter', label: 'Newsletter', name: 'newsletter', checked: true })
+      @!izzy.input({ id: 'form-email', label: 'Email', name: 'email', type: 'email', value: 'ada@izzy.dev' })
+      @!izzy.nativeSelect({ id: 'form-country', label: 'Country', name: 'country', value: 'fr', options: countries.map((c) => ({ value: c.value, label: c.label, disabled: c.disabled })) })
+      @!izzy.radioGroup({ legend: 'Size', name: 'size', variant: 'segmented', value: 'm', options: [{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }] })
+      @!izzy.switch({ id: 'form-newsletter', label: 'Newsletter', name: 'newsletter', checked: true })
       <div class="md:col-span-2">
-        @!kore.checkboxGroup({ legend: 'Stack', name: 'stack', variant: 'chips', value: ['adonis'], options: frameworks.map((f) => ({ value: f.value, label: f.label })) })
+        @!izzy.checkboxGroup({ legend: 'Stack', name: 'stack', variant: 'chips', value: ['adonis'], options: frameworks.map((f) => ({ value: f.value, label: f.label })) })
       </div>
       <div class="flex items-end gap-3 md:col-span-2">
-        @kore.button({ type: 'submit', tone: 'brand', id: 'demo-form-submit' })
+        @izzy.button({ type: 'submit', tone: 'brand', id: 'demo-form-submit' })
         Submit
         @end
-        @kore.button({ type: 'reset', appearance: 'outline', id: 'demo-form-reset' })
+        @izzy.button({ type: 'reset', appearance: 'outline', id: 'demo-form-reset' })
         Reset
         @end
       </div>
-      <pre id="demo-form-output" class="overflow-x-auto rounded-kore-control bg-kore-sunken p-4 text-xs text-kore-ink md:col-span-2" aria-live="polite">Submit the form to see FormData</pre>
+      <pre id="demo-form-output" class="overflow-x-auto rounded-izzy-control bg-izzy-sunken p-4 text-xs text-izzy-ink md:col-span-2" aria-live="polite">Submit the form to see FormData</pre>
     </form>
   @end
 
-  @demo({ id: 'alpine', title: 'Alpine.js coexistence', description: 'x-model binds to Kore controls and kore-* elements alike: they expose .value and fire input/change.', tag: 'x-model' })
+  @demo({ id: 'alpine', title: 'Alpine.js coexistence', description: 'x-model binds to Izzy controls and izzy-* elements alike: they expose .value and fire input/change.', tag: 'x-model' })
     <div x-data="{ fruit: 'b', notify: true, tab: 'one' }" class="grid gap-6 md:grid-cols-2">
-      @!kore.nativeSelect({ id: 'alpine-select', label: 'Fruit (x-model)', options: [{ value: 'a', label: 'Apricot' }, { value: 'b', label: 'Blueberry' }, { value: 'c', label: 'Cherry' }], value: 'b', 'x-model': 'fruit' })
-      @!kore.switch({ id: 'alpine-switch', label: 'Notify (x-model)', checked: true, 'x-model': 'notify' })
-      <p class="text-sm text-kore-ink-soft md:col-span-2">Alpine state: <code id="alpine-state" class="rounded-md bg-kore-sunken px-1.5 py-0.5 text-kore-ink" x-text="JSON.stringify({ fruit, notify })"></code></p>
+      @!izzy.nativeSelect({ id: 'alpine-select', label: 'Fruit (x-model)', options: [{ value: 'a', label: 'Apricot' }, { value: 'b', label: 'Blueberry' }, { value: 'c', label: 'Cherry' }], value: 'b', 'x-model': 'fruit' })
+      @!izzy.switch({ id: 'alpine-switch', label: 'Notify (x-model)', checked: true, 'x-model': 'notify' })
+      <p class="text-sm text-izzy-ink-soft md:col-span-2">Alpine state: <code id="alpine-state" class="rounded-md bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink" x-text="JSON.stringify({ fruit, notify })"></code></p>
     </div>
   @end
 </div>

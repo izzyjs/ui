@@ -1,10 +1,10 @@
-import { KoreFormElement, define, ensureId } from '../runtime.js'
+import { IzzyFormElement, define, ensureId } from '../runtime.js'
 
 /**
- * <kore-tabs value="overview" [orientation="vertical"] [name="tab"]> — APG Tabs with automatic activation.
+ * <izzy-tabs value="overview" [orientation="vertical"] [name="tab"]> — APG Tabs with automatic activation.
  * Parts: `[role=tablist]`, tabs `[role=tab][data-value]`, panels `[role=tabpanel][data-value]`.
  */
-export class KoreTabs extends KoreFormElement<string> {
+export class IzzyTabs extends IzzyFormElement<string> {
   static get observedAttributes() {
     return ['value', 'disabled', 'required', 'orientation']
   }
@@ -15,13 +15,13 @@ export class KoreTabs extends KoreFormElement<string> {
 
   tabs(): HTMLElement[] {
     return Array.from(this.querySelectorAll<HTMLElement>('[role="tab"]')).filter(
-      (tab) => tab.closest('kore-tabs') === this
+      (tab) => tab.closest('izzy-tabs') === this
     )
   }
 
   panels(): HTMLElement[] {
     return Array.from(this.querySelectorAll<HTMLElement>('[role="tabpanel"]')).filter(
-      (panel) => panel.closest('kore-tabs') === this
+      (panel) => panel.closest('izzy-tabs') === this
     )
   }
 
@@ -43,7 +43,7 @@ export class KoreTabs extends KoreFormElement<string> {
       'click',
       (event) => {
         const tab = (event.target as Element).closest<HTMLElement>('[role="tab"]')
-        if (!tab || tab.closest('kore-tabs') !== this || this.isTabDisabled(tab)) return
+        if (!tab || tab.closest('izzy-tabs') !== this || this.isTabDisabled(tab)) return
         this.select(tab, true)
       },
       { signal }
@@ -62,7 +62,7 @@ export class KoreTabs extends KoreFormElement<string> {
 
   select(tab: HTMLElement, user: boolean) {
     this.setValue(this.tabValue(tab), user)
-    if (user) this.emit('kore:select', { value: this.current })
+    if (user) this.emit('izzy:select', { value: this.current })
   }
 
   protected render() {
@@ -79,11 +79,11 @@ export class KoreTabs extends KoreFormElement<string> {
       const active = tab === selected
       tab.setAttribute('aria-selected', String(active))
       tab.tabIndex = active ? 0 : -1
-      tab.toggleAttribute('data-kore-selected', active)
+      tab.toggleAttribute('data-izzy-selected', active)
       const panel = panels.find((p) => p.getAttribute('data-value') === this.tabValue(tab))
       if (panel) {
-        tab.setAttribute('aria-controls', ensureId(panel, 'kore-tabpanel'))
-        panel.setAttribute('aria-labelledby', ensureId(tab, 'kore-tab'))
+        tab.setAttribute('aria-controls', ensureId(panel, 'izzy-tabpanel'))
+        panel.setAttribute('aria-labelledby', ensureId(tab, 'izzy-tab'))
         panel.hidden = !active
         if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0
       }
@@ -91,7 +91,7 @@ export class KoreTabs extends KoreFormElement<string> {
     this.positionIndicator(selected)
   }
 
-  /** Moves the sliding indicator (`[data-kore-part=indicator]`) under the selected tab. */
+  /** Moves the sliding indicator (`[data-izzy-part=indicator]`) under the selected tab. */
   protected positionIndicator(tab: HTMLElement) {
     const indicator = this.getPart('indicator')
     if (!indicator) return
@@ -100,19 +100,19 @@ export class KoreTabs extends KoreFormElement<string> {
       const box = indicator.parentElement!.getBoundingClientRect()
       const rect = tab.getBoundingClientRect()
       indicator.style.setProperty(
-        '--kore-x',
+        '--izzy-x',
         `${rect.left - box.left + (indicator.parentElement!.scrollLeft || 0)}px`
       )
-      indicator.style.setProperty('--kore-y', `${rect.top - box.top}px`)
-      indicator.style.setProperty('--kore-w', `${rect.width}px`)
-      indicator.style.setProperty('--kore-h', `${rect.height}px`)
-      indicator.setAttribute('data-kore-ready', '')
+      indicator.style.setProperty('--izzy-y', `${rect.top - box.top}px`)
+      indicator.style.setProperty('--izzy-w', `${rect.width}px`)
+      indicator.style.setProperty('--izzy-h', `${rect.height}px`)
+      indicator.setAttribute('data-izzy-ready', '')
     })
   }
 
   protected onKeydown(event: KeyboardEvent) {
     const tab = (event.target as Element).closest<HTMLElement>('[role="tab"]')
-    if (!tab || tab.closest('kore-tabs') !== this) return
+    if (!tab || tab.closest('izzy-tabs') !== this) return
     const tabs = this.tabs().filter((t) => !this.isTabDisabled(t))
     const index = tabs.indexOf(tab)
     const rtl = getComputedStyle(this).direction === 'rtl'
@@ -130,4 +130,4 @@ export class KoreTabs extends KoreFormElement<string> {
   }
 }
 
-define('kore-tabs', KoreTabs)
+define('izzy-tabs', IzzyTabs)

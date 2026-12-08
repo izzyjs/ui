@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('kore-field-tools') && (window as any).Kore)
+  await page.waitForFunction(() => customElements.get('izzy-field-tools') && (window as any).Izzy)
 })
 
 test.describe('field tools, autosize, dismiss', () => {
   test('clear, reveal and copy', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     const search = page.locator('#input-search')
-    const clear = page.locator('kore-field-tools:has(#input-search) [data-kore-part="clear"]')
+    const clear = page.locator('izzy-field-tools:has(#input-search) [data-izzy-part="clear"]')
     await expect(clear).toBeVisible()
     await clear.click()
     await expect(search).toHaveValue('')
@@ -18,19 +18,19 @@ test.describe('field tools, autosize, dismiss', () => {
     await search.fill('abc')
     await expect(clear).toBeVisible()
 
-    const reveal = page.locator('kore-field-tools:has(#input-password) [data-kore-part="reveal"]')
+    const reveal = page.locator('izzy-field-tools:has(#input-password) [data-izzy-part="reveal"]')
     await reveal.click()
     await expect(page.locator('#input-password')).toHaveAttribute('type', 'text')
     await expect(reveal).toHaveAttribute('aria-pressed', 'true')
     await expect(reveal).toHaveAttribute('aria-label', 'Hide password')
 
-    const copy = page.locator('kore-field-tools:has(#input-copy) [data-kore-part="copy"]')
+    const copy = page.locator('izzy-field-tools:has(#input-copy) [data-izzy-part="copy"]')
     await copy.click()
-    await expect(copy).toHaveAttribute('data-kore-copied', '')
+    await expect(copy).toHaveAttribute('data-izzy-copied', '')
     await expect(
-      page.locator('kore-field-tools:has(#input-copy) [data-kore-part="status"]')
+      page.locator('izzy-field-tools:has(#input-copy) [data-izzy-part="status"]')
     ).toHaveText('Copied')
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('kore_live_3f9a2c71d4')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('izzy_live_3f9a2c71d4')
   })
 
   test('textarea autosize grows and caps at maxRows, counter updates', async ({ page }) => {
@@ -47,7 +47,7 @@ test.describe('field tools, autosize, dismiss', () => {
     expect(capped.h).toBeLessThan(6 * 24 + 40)
     expect(capped.overflow).toBe('auto')
     await expect(
-      page.locator('kore-autosize:has(#textarea-autosize) [data-kore-part="count"]')
+      page.locator('izzy-autosize:has(#textarea-autosize) [data-izzy-part="count"]')
     ).toHaveText(String(await textarea.evaluate((el: HTMLTextAreaElement) => el.value.length)))
   })
 
@@ -69,7 +69,7 @@ test.describe('native forms', () => {
       )
     expect(await data()).toEqual(
       expect.arrayContaining([
-        ['email', 'ada@kore.dev'],
+        ['email', 'ada@izzy.dev'],
         ['country', 'fr'],
         ['size', 'm'],
         ['newsletter', 'on'],
@@ -103,7 +103,7 @@ test.describe('native forms', () => {
 })
 
 test.describe('Alpine coexistence', () => {
-  test('x-model binds to Kore form controls', async ({ page }) => {
+  test('x-model binds to Izzy form controls', async ({ page }) => {
     await page.waitForFunction(() => (window as any).Alpine)
     await expect(page.locator('#alpine-state')).toHaveText('{"fruit":"b","notify":true}')
     await page.locator('#alpine-select').selectOption('c')

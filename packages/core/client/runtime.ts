@@ -1,15 +1,15 @@
 /**
- * Kore UI client runtime — the stable API shared by Free (`@kore-ui/core`) and Pro elements.
+ * Izzy UI client runtime — the stable API shared by Free (`@izzyjs/ui`) and Pro elements.
  *
- *   import { KoreElement, KoreFormElement, define, openFloating } from '@kore-ui/core/client/runtime'
+ *   import { IzzyElement, IzzyFormElement, define, openFloating } from '@izzyjs/ui/client/runtime'
  *
  * Everything exported here is public and semver-covered: removing or changing the behaviour of an export is a
  * major version bump. Pro element bundles import only from this module, so a single copy of the runtime (and of the
  * base classes) is shared by every element on the page.
  *
  * Surface:
- * - Elements: `KoreElement` (light-DOM base: per-connection AbortSignal via `setup(signal)` / `teardown()`, parts,
- *   `emit`, i18n `text()`), `KoreFormElement<V>` (form association via ElementInternals, `.value`, reflected
+ * - Elements: `IzzyElement` (light-DOM base: per-connection AbortSignal via `setup(signal)` / `teardown()`, parts,
+ *   `emit`, i18n `text()`), `IzzyFormElement<V>` (form association via ElementInternals, `.value`, reflected
  *   `value` attribute, input/change events, reset/restore), `define(name, ctor)` (idempotent registration).
  * - Events: `emit`, `fireValueEvents`.
  * - Focus & DOM: `focusables`, `ensureId`, `uniqueId`, `resolveTrigger`, `boolAttr`, `prefersReducedMotion`.
@@ -17,11 +17,11 @@
  *   `parsePlacement`.
  * - Keyboard & filtering: `matchesShortcut`, `typeahead`, `normalize`, `score`, `matches`, `filterItems`.
  * - Styles: `adoptStyles(key, css)` (one `<style>` per key, inside `@layer base`).
- * - Global API: `installGlobal` (`window.Kore`: dialogs, toasts, `data-kore-open` / `data-kore-close`).
+ * - Global API: `installGlobal` (`window.Izzy`: dialogs, toasts, `data-izzy-open` / `data-izzy-close`).
  */
 export {
-  KoreElement,
-  KoreFormElement,
+  IzzyElement,
+  IzzyFormElement,
   define,
   emit,
   fireValueEvents,
@@ -46,8 +46,8 @@ export {
 } from './lib/position.js'
 export { matchesShortcut } from './lib/keys.js'
 export { normalize, score, matches, filterItems, typeahead, type FilterItem } from './lib/filter.js'
-export { installGlobal, type KoreApi, type ToastOptions } from './lib/global.js'
+export { installGlobal, type IzzyApi, type ToastOptions } from './lib/global.js'
 export { adoptStyles } from './lib/styles.js'
 
-/** Version of the runtime API (follows the @kore-ui/core package version). */
+/** Version of the runtime API (follows the @izzyjs/ui package version). */
 export const RUNTIME_VERSION = '0.2.0'

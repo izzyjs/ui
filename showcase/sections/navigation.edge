@@ -1,92 +1,92 @@
 <div id="navigation" class="scroll-mt-24 space-y-14">
-  <div class="border-b-[1.5px] border-kore-line pb-4">
-    <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI · Free</p>
-    @!kore.heading({ level: 2, size: 'xl', text: 'Navigation' })
+  <div class="border-b-[1.5px] border-izzy-line pb-4">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
+    @!izzy.heading({ level: 2, size: 'xl', text: 'Navigation' })
   </div>
 
-  @demo({ id: 'tabs', title: 'Tabs', description: 'APG tabs with automatic activation and roving tabindex. kore-tabs exposes .value and fires input/change, so x-model and wire:model work on it.', tag: '@kore.tabs' })
+  @demo({ id: 'tabs', title: 'Tabs', description: 'APG tabs with automatic activation and roving tabindex. izzy-tabs exposes .value and fires input/change, so x-model and wire:model work on it.', tag: '@izzy.tabs' })
     <div class="flex flex-col gap-10">
       <div x-data="{ tab: 'activity' }">
-        @kore.tabs({ id: 'tabs-line', label: 'Project sections', value: 'activity', 'x-model': 'tab', items: [{ value: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' }, { value: 'activity', label: 'Activity', icon: 'lucide:activity', badge: 4 }, { value: 'settings', label: 'Settings', icon: 'lucide:settings' }, { value: 'billing', label: 'Billing', icon: 'lucide:credit-card', disabled: true }] })
-          @kore.tabPanel({ value: 'overview' })
-          <p class="text-kore-ink-soft">A summary of the project: goals, owners and the next milestone.</p>
+        @izzy.tabs({ id: 'tabs-line', label: 'Project sections', value: 'activity', 'x-model': 'tab', items: [{ value: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' }, { value: 'activity', label: 'Activity', icon: 'lucide:activity', badge: 4 }, { value: 'settings', label: 'Settings', icon: 'lucide:settings' }, { value: 'billing', label: 'Billing', icon: 'lucide:credit-card', disabled: true }] })
+          @izzy.tabPanel({ value: 'overview' })
+          <p class="text-izzy-ink-soft">A summary of the project: goals, owners and the next milestone.</p>
           @end
-          @kore.tabPanel({ value: 'activity' })
-          <p class="text-kore-ink-soft">4 new events since your last visit.</p>
+          @izzy.tabPanel({ value: 'activity' })
+          <p class="text-izzy-ink-soft">4 new events since your last visit.</p>
           @end
-          @kore.tabPanel({ value: 'settings' })
-          <p class="text-kore-ink-soft">Rename the project, change its visibility or archive it.</p>
+          @izzy.tabPanel({ value: 'settings' })
+          <p class="text-izzy-ink-soft">Rename the project, change its visibility or archive it.</p>
           @end
-          @kore.tabPanel({ value: 'billing' })
-          <p class="text-kore-ink-soft">Billing is disabled.</p>
+          @izzy.tabPanel({ value: 'billing' })
+          <p class="text-izzy-ink-soft">Billing is disabled.</p>
           @end
         @end
-        <p class="mt-3 text-sm text-kore-ink-soft">Alpine x-model: <output id="tabs-state" class="font-semibold text-kore-ink" x-text="tab">activity</output></p>
+        <p class="mt-3 text-sm text-izzy-ink-soft">Alpine x-model: <output id="tabs-state" class="font-semibold text-izzy-ink" x-text="tab">activity</output></p>
       </div>
       <div class="grid gap-10 md:grid-cols-2">
         <div>
           @!label({ text: 'Pill' })
-          @kore.tabs({ id: 'tabs-pill', appearance: 'pill', label: 'Plan period', items: ['Monthly', 'Yearly', 'Lifetime'] })
-            @kore.tabPanel({ value: 'Monthly' })
-            <p class="text-kore-ink-soft">€12 per seat, billed monthly.</p>
+          @izzy.tabs({ id: 'tabs-pill', appearance: 'pill', label: 'Plan period', items: ['Monthly', 'Yearly', 'Lifetime'] })
+            @izzy.tabPanel({ value: 'Monthly' })
+            <p class="text-izzy-ink-soft">€12 per seat, billed monthly.</p>
             @end
-            @kore.tabPanel({ value: 'Yearly' })
-            <p class="text-kore-ink-soft">€120 per seat — two months free.</p>
+            @izzy.tabPanel({ value: 'Yearly' })
+            <p class="text-izzy-ink-soft">€120 per seat — two months free.</p>
             @end
-            @kore.tabPanel({ value: 'Lifetime' })
-            <p class="text-kore-ink-soft">One payment, forever yours.</p>
+            @izzy.tabPanel({ value: 'Lifetime' })
+            <p class="text-izzy-ink-soft">One payment, forever yours.</p>
             @end
           @end
         </div>
         <div>
           @!label({ text: 'Boxed · small' })
-          @kore.tabs({ id: 'tabs-boxed', appearance: 'boxed', size: 'sm', label: 'Code sample', items: ['Edge', 'Livewire', 'Alpine'] })
-            @kore.tabPanel({ value: 'Edge' })
-            <code class="text-kore-ink-soft">@!kore.input({ label: 'Email' })</code>
+          @izzy.tabs({ id: 'tabs-boxed', appearance: 'boxed', size: 'sm', label: 'Code sample', items: ['Edge', 'Livewire', 'Alpine'] })
+            @izzy.tabPanel({ value: 'Edge' })
+            <code class="text-izzy-ink-soft">@!izzy.input({ label: 'Email' })</code>
             @end
-            @kore.tabPanel({ value: 'Livewire' })
-            <code class="text-kore-ink-soft">'wire:model.live': 'email'</code>
+            @izzy.tabPanel({ value: 'Livewire' })
+            <code class="text-izzy-ink-soft">'wire:model.live': 'email'</code>
             @end
-            @kore.tabPanel({ value: 'Alpine' })
-            <code class="text-kore-ink-soft">'x-model': 'email'</code>
+            @izzy.tabPanel({ value: 'Alpine' })
+            <code class="text-izzy-ink-soft">'x-model': 'email'</code>
             @end
           @end
         </div>
       </div>
       <div>
         @!label({ text: 'Vertical' })
-        @kore.tabs({ id: 'tabs-vertical', orientation: 'vertical', label: 'Account settings', items: [{ value: 'profile', label: 'Profile', icon: 'lucide:user' }, { value: 'security', label: 'Security', icon: 'lucide:shield' }, { value: 'notifications', label: 'Notifications', icon: 'lucide:bell' }] })
-          @kore.tabPanel({ value: 'profile' })
+        @izzy.tabs({ id: 'tabs-vertical', orientation: 'vertical', label: 'Account settings', items: [{ value: 'profile', label: 'Profile', icon: 'lucide:user' }, { value: 'security', label: 'Security', icon: 'lucide:shield' }, { value: 'notifications', label: 'Notifications', icon: 'lucide:bell' }] })
+          @izzy.tabPanel({ value: 'profile' })
           <div class="grid max-w-md gap-4">
-            @!kore.input({ label: 'Display name', value: 'Amélie' })
+            @!izzy.input({ label: 'Display name', value: 'Amélie' })
           </div>
           @end
-          @kore.tabPanel({ value: 'security' })
-          <p class="text-kore-ink-soft">Two-factor authentication is enabled.</p>
+          @izzy.tabPanel({ value: 'security' })
+          <p class="text-izzy-ink-soft">Two-factor authentication is enabled.</p>
           @end
-          @kore.tabPanel({ value: 'notifications' })
-          <p class="text-kore-ink-soft">Email me about mentions and replies.</p>
+          @izzy.tabPanel({ value: 'notifications' })
+          <p class="text-izzy-ink-soft">Email me about mentions and replies.</p>
           @end
         @end
       </div>
     </div>
   @end
 
-  @demo({ id: 'accordion', title: 'Accordion', description: 'Built on native <details>, so content stays findable with Ctrl+F. type="single" closes siblings; height is animated unless reduced motion is requested.', tag: '@kore.accordion' })
+  @demo({ id: 'accordion', title: 'Accordion', description: 'Built on native <details>, so content stays findable with Ctrl+F. type="single" closes siblings; height is animated unless reduced motion is requested.', tag: '@izzy.accordion' })
     <div class="grid gap-8 lg:grid-cols-2">
       <div>
         @!label({ text: 'Contained · single' })
-        @kore.accordion({ id: 'accordion-single' })
-          @kore.accordionItem({ title: 'What is Kore UI?', open: true })
+        @izzy.accordion({ id: 'accordion-single' })
+          @izzy.accordionItem({ title: 'What is Izzy UI?', open: true })
           A kit of Edge templates, native custom elements and design tokens for AdonisJS apps — copied into your project so you own the code.
           @end
-          @kore.accordionItem({ title: 'Does it work with Livewire?' })
+          @izzy.accordionItem({ title: 'Does it work with Livewire?' })
           Yes. Every value-holding element exposes .value and fires input/change, so wire:model works directly on it, and elements survive morphs.
           @end
-          @kore.accordionItem({ title: 'Can I customise the look?' })
-          Change the tokens in kore.css or edit the copied templates — classes are merged, so a class prop always wins.
+          @izzy.accordionItem({ title: 'Can I customise the look?' })
+          Change the tokens in izzy.css or edit the copied templates — classes are merged, so a class prop always wins.
           @end
-          @kore.accordionItem({ title: 'Disabled section', disabled: true })
+          @izzy.accordionItem({ title: 'Disabled section', disabled: true })
           Hidden.
           @end
         @end
@@ -94,22 +94,22 @@
       <div class="flex flex-col gap-8">
         <div>
           @!label({ text: 'Separated · multiple' })
-          @kore.accordion({ id: 'accordion-multiple', type: 'multiple', appearance: 'separated' })
-            @kore.accordionItem({ title: 'Shipping', icon: 'lucide:truck', description: 'Free over €50' })
+          @izzy.accordion({ id: 'accordion-multiple', type: 'multiple', appearance: 'separated' })
+            @izzy.accordionItem({ title: 'Shipping', icon: 'lucide:truck', description: 'Free over €50' })
             Orders ship within 2 business days from our warehouse in Lyon.
             @end
-            @kore.accordionItem({ title: 'Returns', icon: 'lucide:rotate-ccw', description: '30 days' })
+            @izzy.accordionItem({ title: 'Returns', icon: 'lucide:rotate-ccw', description: '30 days' })
             Return any item within 30 days for a full refund.
             @end
           @end
         </div>
         <div>
           @!label({ text: 'Plain' })
-          @kore.accordion({ appearance: 'plain' })
-            @kore.accordionItem({ title: 'Keyboard support' })
+          @izzy.accordion({ appearance: 'plain' })
+            @izzy.accordionItem({ title: 'Keyboard support' })
             Enter / Space toggles, ArrowUp / ArrowDown / Home / End move between headers.
             @end
-            @kore.accordionItem({ title: 'Accessibility' })
+            @izzy.accordionItem({ title: 'Accessibility' })
             Summary elements expose their expanded state to assistive technology.
             @end
           @end
@@ -119,22 +119,22 @@
   @end
 
   <div class="grid gap-14 lg:grid-cols-2">
-    @demo({ id: 'breadcrumb', title: 'Breadcrumb', description: 'nav landmark with an ordered list; the last item gets aria-current="page".', tag: '@kore.breadcrumb' })
+    @demo({ id: 'breadcrumb', title: 'Breadcrumb', description: 'nav landmark with an ordered list; the last item gets aria-current="page".', tag: '@izzy.breadcrumb' })
       <div class="flex flex-col gap-5">
-        @!kore.breadcrumb({ items: [{ label: 'Home', href: '#breadcrumb', icon: 'lucide:house' }, { label: 'Projects', href: '#breadcrumb' }, { label: 'Website redesign', href: '#breadcrumb' }, { label: 'Settings' }] })
-        @kore.breadcrumb({ separator: 'lucide:slash', label: 'Docs breadcrumb' })
-          @!kore.breadcrumbItem({ href: '#breadcrumb', label: 'Docs' })
-          @!kore.breadcrumbItem({ href: '#breadcrumb', label: 'Components' })
-          @!kore.breadcrumbItem({ label: 'Breadcrumb', current: true })
+        @!izzy.breadcrumb({ items: [{ label: 'Home', href: '#breadcrumb', icon: 'lucide:house' }, { label: 'Projects', href: '#breadcrumb' }, { label: 'Website redesign', href: '#breadcrumb' }, { label: 'Settings' }] })
+        @izzy.breadcrumb({ separator: 'lucide:slash', label: 'Docs breadcrumb' })
+          @!izzy.breadcrumbItem({ href: '#breadcrumb', label: 'Docs' })
+          @!izzy.breadcrumbItem({ href: '#breadcrumb', label: 'Components' })
+          @!izzy.breadcrumbItem({ label: 'Breadcrumb', current: true })
         @end
       </div>
     @end
 
-  @demo({ id: 'pagination', title: 'Pagination', description: 'Links that keep other query parameters, a Lucid paginator object, a Livewire mode (wire:click="gotoPage(n)") and a compact simple variant.', tag: '@kore.pagination' })
+  @demo({ id: 'pagination', title: 'Pagination', description: 'Links that keep other query parameters, a Lucid paginator object, a Livewire mode (wire:click="gotoPage(n)") and a compact simple variant.', tag: '@izzy.pagination' })
     <div class="flex flex-col gap-8">
-      @!kore.pagination({ page: 6, total: 240, perPage: 12, baseUrl: '?sort=name', summary: true })
-      @!kore.pagination({ page: 2, lastPage: 4, wire: true, size: 'sm', label: 'Livewire pagination' })
-      @!kore.pagination({ page: 3, lastPage: 9, simple: true, baseUrl: '?', label: 'Simple pagination' })
+      @!izzy.pagination({ page: 6, total: 240, perPage: 12, baseUrl: '?sort=name', summary: true })
+      @!izzy.pagination({ page: 2, lastPage: 4, wire: true, size: 'sm', label: 'Livewire pagination' })
+      @!izzy.pagination({ page: 3, lastPage: 9, simple: true, baseUrl: '?', label: 'Simple pagination' })
     </div>
   @end
 

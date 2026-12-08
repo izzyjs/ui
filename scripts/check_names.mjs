@@ -4,8 +4,8 @@
  *  1. no file outside SPEC.md mentions the forbidden third-party product name (case-insensitive);
  *  2. no element tag uses the "ui" prefix (`ui` + hyphen);
  *  3. every custom element tag (an HTML tag containing a hyphen, or a `define()` /
- *     `customElements.define()` call) starts with `kore-`;
- *  4. the Free code (package sources, templates, showcase) contains no Kore UI Pro element (PRO.md §1):
+ *     `customElements.define()` call) starts with `izzy-`;
+ *  4. the Free code (package sources, templates, showcase) contains no Izzy UI Pro element (PRO.md §1):
  *     no Pro tag in markup and no `define()` of a Pro element.
  * The forbidden name is stored base64-encoded so this file does not match itself.
  */
@@ -29,7 +29,7 @@ const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclud
 const proElements = [
   'select', 'combobox', 'command', 'calendar', 'date-picker', 'time-picker', 'editor', 'chart', 'sortable',
   'file-drop', 'color-picker', 'slider', 'otp', 'carousel', 'sidebar', 'toggle-group',
-].map((name) => `kore-${name}`)
+].map((name) => `izzy-${name}`)
 const freeCode = /^(packages\/core\/(client|registry|css|src|commands|providers)\/|showcase\/(sections|e2e|showcase\.edge|render\.ts))/
 const proTagRe = new RegExp(`<\\/?(${proElements.join('|')})[\\s>/]|define\\(\\s*['"\`](${proElements.join('|')})['"\`]`)
 
@@ -52,13 +52,13 @@ for (const file of files) {
     const where = `${file}:${index + 1}`
     if (forbiddenRe.test(line)) problems.push(`${where}: forbidden product name`)
     if (/<\/?ui-/i.test(line)) problems.push(`${where}: tag with the "ui-" prefix`)
-    if (freeCode.test(file) && proTagRe.test(line)) problems.push(`${where}: Kore UI Pro element in Free code`)
+    if (freeCode.test(file) && proTagRe.test(line)) problems.push(`${where}: Izzy UI Pro element in Free code`)
     if (!tagSources.test(file)) return
     for (const match of line.matchAll(/<\/?([a-z][a-z0-9]*-[a-z0-9-]*)[\s>/]/g)) {
-      if (!match[1].startsWith('kore-')) problems.push(`${where}: custom element <${match[1]}> must start with "kore-"`)
+      if (!match[1].startsWith('izzy-')) problems.push(`${where}: custom element <${match[1]}> must start with "izzy-"`)
     }
     for (const match of line.matchAll(/\bdefine\(\s*['"`]([a-z][a-z0-9-]*)['"`]/g)) {
-      if (!match[1].startsWith('kore-')) problems.push(`${where}: custom element "${match[1]}" must start with "kore-"`)
+      if (!match[1].startsWith('izzy-')) problems.push(`${where}: custom element "${match[1]}" must start with "izzy-"`)
     }
   })
 }

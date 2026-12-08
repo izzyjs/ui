@@ -1,10 +1,10 @@
-import { KoreElement, define, emit, prefersReducedMotion } from '../runtime.js'
+import { IzzyElement, define, emit, prefersReducedMotion } from '../runtime.js'
 
 /**
- * <kore-dismiss> — clicking a button inside it hides (or removes, with `remove`) the closest
- * `[data-kore-dismissible]` ancestor with a short fade. Cancel via `kore:close` preventDefault().
+ * <izzy-dismiss> — clicking a button inside it hides (or removes, with `remove`) the closest
+ * `[data-izzy-dismissible]` ancestor with a short fade. Cancel via `izzy:close` preventDefault().
  */
-export class KoreDismiss extends KoreElement {
+export class IzzyDismiss extends IzzyElement {
   protected setup(signal: AbortSignal) {
     this.addEventListener(
       'click',
@@ -17,8 +17,8 @@ export class KoreDismiss extends KoreElement {
   }
 
   dismiss() {
-    const target = this.closest<HTMLElement>('[data-kore-dismissible]') ?? this
-    if (!emit(target, 'kore:close', { reason: 'dismiss' })) return
+    const target = this.closest<HTMLElement>('[data-izzy-dismissible]') ?? this
+    if (!emit(target, 'izzy:close', { reason: 'dismiss' })) return
     const done = () => {
       if (this.hasAttribute('remove')) target.remove()
       else {
@@ -41,4 +41,4 @@ export class KoreDismiss extends KoreElement {
   }
 }
 
-define('kore-dismiss', KoreDismiss)
+define('izzy-dismiss', IzzyDismiss)

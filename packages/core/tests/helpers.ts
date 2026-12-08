@@ -4,30 +4,30 @@ import { fileURLToPath } from 'node:url'
 import { Edge } from 'edge.js'
 import { edgeIconify, addCollection } from 'edge-iconify'
 import { parseHTML } from 'linkedom'
-import { koreHelpers } from '../src/helpers.js'
+import { izzyHelpers } from '../src/helpers.js'
 
-export const registryDir = fileURLToPath(new URL('../registry/kore/', import.meta.url))
+export const registryDir = fileURLToPath(new URL('../registry/izzy/', import.meta.url))
 const iconsPath = fileURLToPath(
   new URL('../node_modules/@iconify-json/lucide/icons.json', import.meta.url)
 )
 let iconsLoaded = false
 
 /**
- * A views folder whose `components/kore` is a symlink to `registry/kore`.
+ * A views folder whose `components/izzy` is a symlink to `registry/izzy`.
  */
 function viewsDir() {
   const root = fileURLToPath(new URL('./.views/', import.meta.url))
   const components = join(root, 'components')
-  if (!existsSync(join(components, 'kore'))) {
+  if (!existsSync(join(components, 'izzy'))) {
     mkdirSync(components, { recursive: true })
-    symlinkSync(registryDir, join(components, 'kore'), 'dir')
+    symlinkSync(registryDir, join(components, 'izzy'), 'dir')
   }
   return root
 }
 
 /**
- * Creates an Edge instance where `registry/kore/*.edge` is available as `components/kore/*`,
- * i.e. exactly like after `node ace kore:add`.
+ * Creates an Edge instance where `registry/izzy/*.edge` is available as `components/izzy/*`,
+ * i.e. exactly like after `node ace izzy:add`.
  */
 export function createEdge() {
   const edge = Edge.create()
@@ -36,7 +36,7 @@ export function createEdge() {
     addCollection(JSON.parse(readFileSync(iconsPath, 'utf-8')))
     iconsLoaded = true
   }
-  edge.global('$kore', koreHelpers)
+  edge.global('$izzy', izzyHelpers)
   edge.mount(viewsDir())
   return edge
 }

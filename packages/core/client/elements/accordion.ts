@@ -1,10 +1,10 @@
-import { KoreElement, define, prefersReducedMotion } from '../runtime.js'
+import { IzzyElement, define, prefersReducedMotion } from '../runtime.js'
 
 /**
- * <kore-accordion type="single|multiple"> managing child `<details data-kore-part="item">` elements
- * (`<summary data-kore-part="summary">` + `[data-kore-part=content]`). Animates height.
+ * <izzy-accordion type="single|multiple"> managing child `<details data-izzy-part="item">` elements
+ * (`<summary data-izzy-part="summary">` + `[data-izzy-part=content]`). Animates height.
  */
-export class KoreAccordion extends KoreElement {
+export class IzzyAccordion extends IzzyElement {
   #animations = new WeakMap<HTMLDetailsElement, Animation>()
 
   get single() {
@@ -13,7 +13,7 @@ export class KoreAccordion extends KoreElement {
 
   items(): HTMLDetailsElement[] {
     return Array.from(this.querySelectorAll<HTMLDetailsElement>('details')).filter(
-      (item) => item.closest('kore-accordion') === this
+      (item) => item.closest('izzy-accordion') === this
     )
   }
 
@@ -28,11 +28,11 @@ export class KoreAccordion extends KoreElement {
           !summary ||
           !item ||
           item.localName !== 'details' ||
-          item.closest('kore-accordion') !== this
+          item.closest('izzy-accordion') !== this
         )
           return
         event.preventDefault()
-        if (item.hasAttribute('data-kore-disabled')) return
+        if (item.hasAttribute('data-izzy-disabled')) return
         this.toggleItem(item, !item.open)
       },
       { signal }
@@ -41,7 +41,7 @@ export class KoreAccordion extends KoreElement {
       'keydown',
       (event) => {
         const summary = (event.target as Element).closest('summary')
-        if (!summary || summary.closest('kore-accordion') !== this) return
+        if (!summary || summary.closest('izzy-accordion') !== this) return
         const summaries = this.items()
           .map((item) => item.querySelector('summary'))
           .filter(Boolean) as HTMLElement[]
@@ -64,7 +64,7 @@ export class KoreAccordion extends KoreElement {
       'toggle',
       (event) => {
         const item = event.target as HTMLDetailsElement
-        if (item.localName === 'details' && item.closest('kore-accordion') === this) {
+        if (item.localName === 'details' && item.closest('izzy-accordion') === this) {
           if (item.open && this.single)
             for (const other of this.items())
               if (other !== item && other.open) this.toggleItem(other, false)
@@ -81,21 +81,21 @@ export class KoreAccordion extends KoreElement {
 
   protected syncItem(item: HTMLDetailsElement) {
     const summary = item.querySelector('summary')
-    if (!item.hasAttribute('data-kore-animating')) item.toggleAttribute('data-kore-open', item.open)
-    summary?.setAttribute('aria-expanded', String(item.hasAttribute('data-kore-open')))
-    if (item.hasAttribute('data-kore-disabled')) summary?.setAttribute('aria-disabled', 'true')
+    if (!item.hasAttribute('data-izzy-animating')) item.toggleAttribute('data-izzy-open', item.open)
+    summary?.setAttribute('aria-expanded', String(item.hasAttribute('data-izzy-open')))
+    if (item.hasAttribute('data-izzy-disabled')) summary?.setAttribute('aria-disabled', 'true')
   }
 
   toggleItem(item: HTMLDetailsElement, open: boolean) {
     if (open && this.single)
       for (const other of this.items())
         if (other !== item && other.open) this.toggleItem(other, false)
-    const content = item.querySelector<HTMLElement>('[data-kore-part="content"]')
+    const content = item.querySelector<HTMLElement>('[data-izzy-part="content"]')
     this.#animations.get(item)?.cancel()
     if (!content || prefersReducedMotion() || typeof content.animate !== 'function') {
       item.open = open
       this.syncItem(item)
-      this.emit(open ? 'kore:open' : 'kore:close')
+      this.emit(open ? 'izzy:open' : 'izzy:close')
       return
     }
     const start = item.open ? content.offsetHeight : 0
@@ -109,17 +109,17 @@ export class KoreAccordion extends KoreElement {
       { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
     )
     this.#animations.set(item, animation)
-    item.setAttribute('data-kore-animating', '')
+    item.setAttribute('data-izzy-animating', '')
     animation.onfinish = () => {
       item.open = open
-      item.removeAttribute('data-kore-animating')
+      item.removeAttribute('data-izzy-animating')
       this.#animations.delete(item)
       this.syncItem(item)
     }
-    item.toggleAttribute('data-kore-open', open)
+    item.toggleAttribute('data-izzy-open', open)
     this.syncItem(item)
-    this.emit(open ? 'kore:open' : 'kore:close')
+    this.emit(open ? 'izzy:open' : 'izzy:close')
   }
 }
 
-define('kore-accordion', KoreAccordion)
+define('izzy-accordion', IzzyAccordion)

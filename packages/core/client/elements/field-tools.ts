@@ -1,14 +1,14 @@
-import { KoreElement, define } from '../runtime.js'
+import { IzzyElement, define } from '../runtime.js'
 
 /**
- * <kore-field-tools> — enhancers for an input: `clear`, `reveal` (password) and `copy` buttons
- * marked with data-kore-part.
+ * <izzy-field-tools> — enhancers for an input: `clear`, `reveal` (password) and `copy` buttons
+ * marked with data-izzy-part.
  */
-export class KoreFieldTools extends KoreElement {
+export class IzzyFieldTools extends IzzyElement {
   #timer?: ReturnType<typeof setTimeout>
 
   get input() {
-    return this.querySelector<HTMLInputElement>('input[data-kore-part="control"], input, textarea')
+    return this.querySelector<HTMLInputElement>('input[data-izzy-part="control"], input, textarea')
   }
 
   protected setup(signal: AbortSignal) {
@@ -17,8 +17,8 @@ export class KoreFieldTools extends KoreElement {
     this.addEventListener(
       'click',
       (event) => {
-        const button = (event.target as Element).closest<HTMLElement>('[data-kore-part]')
-        const part = button?.getAttribute('data-kore-part')
+        const button = (event.target as Element).closest<HTMLElement>('[data-izzy-part]')
+        const part = button?.getAttribute('data-izzy-part')
         if (part === 'clear') this.clear()
         else if (part === 'reveal') this.reveal(button!)
         else if (part === 'copy') this.copy(button!)
@@ -33,7 +33,7 @@ export class KoreFieldTools extends KoreElement {
   }
 
   sync() {
-    const clear = this.querySelector<HTMLElement>('[data-kore-part="clear"]')
+    const clear = this.querySelector<HTMLElement>('[data-izzy-part="clear"]')
     const input = this.input
     if (clear && input) clear.hidden = !input.value || input.disabled || input.readOnly
   }
@@ -69,15 +69,15 @@ export class KoreFieldTools extends KoreElement {
       input.select()
       document.execCommand?.('copy')
     }
-    button.setAttribute('data-kore-copied', '')
-    const status = this.querySelector('[data-kore-part="status"]')
+    button.setAttribute('data-izzy-copied', '')
+    const status = this.querySelector('[data-izzy-part="status"]')
     if (status) status.textContent = this.text('copied', 'Copied')
     clearTimeout(this.#timer)
     this.#timer = setTimeout(() => {
-      button.removeAttribute('data-kore-copied')
+      button.removeAttribute('data-izzy-copied')
       if (status) status.textContent = ''
     }, 1500)
   }
 }
 
-define('kore-field-tools', KoreFieldTools)
+define('izzy-field-tools', IzzyFieldTools)

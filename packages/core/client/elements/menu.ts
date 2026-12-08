@@ -1,5 +1,5 @@
 import {
-  KoreElement,
+  IzzyElement,
   define,
   ensureId,
   resolveTrigger,
@@ -11,11 +11,11 @@ import {
 const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]'
 
 /**
- * <kore-menu placement="bottom-start" [trigger="context"]> — APG Menu Button.
+ * <izzy-menu placement="bottom-start" [trigger="context"]> — APG Menu Button.
  * Parts: trigger, panel (role=menu), items (role=menuitem / menuitemcheckbox / menuitemradio),
  * sub (wrapper) + sub-trigger + sub-panel for nested menus.
  */
-export class KoreMenu extends KoreElement {
+export class IzzyMenu extends IzzyElement {
   static get observedAttributes() {
     return ['open']
   }
@@ -45,8 +45,8 @@ export class KoreMenu extends KoreElement {
     const trigger = this.trigger
     const panel = this.panel
     if (trigger && panel) {
-      ensureId(trigger, 'kore-menu-trigger')
-      ensureId(panel, 'kore-menu')
+      ensureId(trigger, 'izzy-menu-trigger')
+      ensureId(panel, 'izzy-menu')
       if (!this.isContext) {
         trigger.setAttribute('aria-haspopup', 'menu')
         trigger.setAttribute('aria-controls', panel.id)
@@ -57,7 +57,7 @@ export class KoreMenu extends KoreElement {
         !panel.hasAttribute('aria-labelledby') &&
         !this.isContext
       ) {
-        panel.setAttribute('aria-labelledby', ensureId(trigger, 'kore-menu-trigger'))
+        panel.setAttribute('aria-labelledby', ensureId(trigger, 'izzy-menu-trigger'))
       }
     }
     if (this.isContext) {
@@ -146,7 +146,7 @@ export class KoreMenu extends KoreElement {
     const target = focus === 'last' ? items[items.length - 1] : items[0]
     if (focus && target) target.focus()
     else panel.focus()
-    this.emit('kore:open')
+    this.emit('izzy:open')
   }
 
   closeMenu(focusTrigger: boolean) {
@@ -158,7 +158,7 @@ export class KoreMenu extends KoreElement {
     if (!this.isContext) this.trigger?.setAttribute('aria-expanded', 'false')
     this.reflect(false)
     if (focusTrigger) this.trigger?.focus()
-    this.emit('kore:close')
+    this.emit('izzy:close')
   }
 
   protected reflect(open: boolean) {
@@ -170,8 +170,8 @@ export class KoreMenu extends KoreElement {
   protected subPanelOf(subTrigger: HTMLElement) {
     return (
       subTrigger
-        .closest('[data-kore-part="sub"]')
-        ?.querySelector<HTMLElement>(':scope > [data-kore-part="sub-panel"]') ?? null
+        .closest('[data-izzy-part="sub"]')
+        ?.querySelector<HTMLElement>(':scope > [data-izzy-part="sub-panel"]') ?? null
     )
   }
 
@@ -185,7 +185,7 @@ export class KoreMenu extends KoreElement {
         this.closeSub(open, false)
     }
     if (!this.#subs.has(subTrigger)) {
-      ensureId(panel, 'kore-submenu')
+      ensureId(panel, 'izzy-submenu')
       subTrigger.setAttribute('aria-controls', panel.id)
       for (const item of this.items(panel)) item.tabIndex = -1
       const rtl = getComputedStyle(this).direction === 'rtl'
@@ -256,7 +256,7 @@ export class KoreMenu extends KoreElement {
         focusAt(items.length - 1)
         break
       case forward:
-        if (current?.matches('[data-kore-part="sub-trigger"]')) {
+        if (current?.matches('[data-izzy-part="sub-trigger"]')) {
           event.preventDefault()
           this.openSub(current, true)
         }
@@ -283,7 +283,7 @@ export class KoreMenu extends KoreElement {
       case ' ':
         if (current) {
           event.preventDefault()
-          if (current.matches('[data-kore-part="sub-trigger"]')) this.openSub(current, true)
+          if (current.matches('[data-izzy-part="sub-trigger"]')) this.openSub(current, true)
           else current.click()
         }
         break
@@ -305,8 +305,8 @@ export class KoreMenu extends KoreElement {
     for (const [trigger] of this.#subs) if (this.subPanelOf(trigger) === menu) return trigger
     return (
       menu
-        .closest('[data-kore-part="sub"]')
-        ?.querySelector<HTMLElement>('[data-kore-part="sub-trigger"]') ?? null
+        .closest('[data-izzy-part="sub"]')
+        ?.querySelector<HTMLElement>('[data-izzy-part="sub-trigger"]') ?? null
     )
   }
 
@@ -324,7 +324,7 @@ export class KoreMenu extends KoreElement {
     const menu = item.closest<HTMLElement>('[role="menu"]')
     this.#hoverTimer = setTimeout(() => {
       if (!this.isOpen || document.activeElement !== item) return
-      if (item.matches('[data-kore-part="sub-trigger"]')) this.openSub(item, false)
+      if (item.matches('[data-izzy-part="sub-trigger"]')) this.openSub(item, false)
       else
         for (const [open] of [...this.#subs])
           if (open.closest('[role="menu"]') === menu) this.closeSub(open, false)
@@ -338,7 +338,7 @@ export class KoreMenu extends KoreElement {
       event.preventDefault()
       return
     }
-    if (item.matches('[data-kore-part="sub-trigger"]')) {
+    if (item.matches('[data-izzy-part="sub-trigger"]')) {
       this.openSub(item, true)
       return
     }
@@ -347,7 +347,7 @@ export class KoreMenu extends KoreElement {
     if (role === 'menuitemcheckbox') {
       const checked = item.getAttribute('aria-checked') !== 'true'
       item.setAttribute('aria-checked', String(checked))
-      this.emit('kore:select', { value, checked })
+      this.emit('izzy:select', { value, checked })
       item.dispatchEvent(new Event('change', { bubbles: true }))
       return
     }
@@ -355,13 +355,13 @@ export class KoreMenu extends KoreElement {
       const group = item.closest('[role="group"]') ?? item.closest('[role="menu"]')
       for (const radio of group?.querySelectorAll('[role="menuitemradio"]') ?? [])
         radio.setAttribute('aria-checked', String(radio === item))
-      this.emit('kore:select', { value, checked: true })
+      this.emit('izzy:select', { value, checked: true })
       item.dispatchEvent(new Event('change', { bubbles: true }))
       return
     }
-    this.emit('kore:select', { value })
+    this.emit('izzy:select', { value })
     this.closeMenu(!this.isContext)
   }
 }
 
-define('kore-menu', KoreMenu)
+define('izzy-menu', IzzyMenu)

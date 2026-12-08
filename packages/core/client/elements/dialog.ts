@@ -1,4 +1,4 @@
-import { KoreElement, define, emit, focusables, installGlobal } from '../runtime.js'
+import { IzzyElement, define, emit, focusables, installGlobal } from '../runtime.js'
 
 let locks = 0
 let previousOverflow = ''
@@ -15,10 +15,10 @@ function unlockScroll() {
 }
 
 /**
- * <kore-dialog id="..." [persistent] [variant="modal|drawer"] [side="start|end|bottom"] [open]>
- * wrapping a native `<dialog data-kore-part="dialog">`. Listens to `kore:dialog-open/close` on window.
+ * <izzy-dialog id="..." [persistent] [variant="modal|drawer"] [side="start|end|bottom"] [open]>
+ * wrapping a native `<dialog data-izzy-part="dialog">`. Listens to `izzy:dialog-open/close` on window.
  */
-export class KoreDialog extends KoreElement {
+export class IzzyDialog extends IzzyElement {
   static get observedAttributes() {
     return ['open']
   }
@@ -42,14 +42,14 @@ export class KoreDialog extends KoreElement {
     const dialog = this.dialog
     if (!dialog) return
     window.addEventListener(
-      'kore:dialog-open',
+      'izzy:dialog-open',
       (event) => {
         if ((event as CustomEvent).detail?.id === this.id) this.show()
       },
       { signal }
     )
     window.addEventListener(
-      'kore:dialog-close',
+      'izzy:dialog-close',
       (event) => {
         if ((event as CustomEvent).detail?.id === this.id) this.close()
       },
@@ -74,7 +74,7 @@ export class KoreDialog extends KoreElement {
     dialog.addEventListener(
       'click',
       (event) => {
-        if ((event.target as Element).closest('[data-kore-part="close"]')) {
+        if ((event.target as Element).closest('[data-izzy-part="close"]')) {
           this.close()
           return
         }
@@ -121,10 +121,10 @@ export class KoreDialog extends KoreElement {
     this.reflect(true)
     const autofocus =
       dialog.querySelector<HTMLElement>('[autofocus]') ??
-      focusables(dialog).find((el) => !el.matches('[data-kore-part="close"]')) ??
+      focusables(dialog).find((el) => !el.matches('[data-izzy-part="close"]')) ??
       focusables(dialog)[0]
     autofocus?.focus()
-    this.emit('kore:open', { id: this.id })
+    this.emit('izzy:open', { id: this.id })
   }
 
   close(returnValue?: string) {
@@ -148,8 +148,8 @@ export class KoreDialog extends KoreElement {
     const restore = this.#restore
     this.#restore = null
     if (restore?.isConnected) restore.focus({ preventScroll: true })
-    this.emit('kore:close', { id: this.id })
-    emit(window, 'kore:dialog-closed', { id: this.id })
+    this.emit('izzy:close', { id: this.id })
+    emit(window, 'izzy:dialog-closed', { id: this.id })
   }
 
   protected reflect(open: boolean) {
@@ -159,4 +159,4 @@ export class KoreDialog extends KoreElement {
   }
 }
 
-define('kore-dialog', KoreDialog)
+define('izzy-dialog', IzzyDialog)

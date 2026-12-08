@@ -1,27 +1,27 @@
 /*
- * Kore UI — server-side helpers exposed to Edge templates as `$kore`.
+ * Izzy UI — server-side helpers exposed to Edge templates as `$izzy`.
  */
 import { randomBytes } from 'node:crypto'
 import { cnMerge, createTV } from 'tailwind-variants'
 
 /**
- * tailwind-merge configuration that knows about the Kore design tokens, so
- * `rounded-kore-control` and `rounded-full` (or `shadow-kore-raised` and
+ * tailwind-merge configuration that knows about the Izzy design tokens, so
+ * `rounded-izzy-control` and `rounded-full` (or `shadow-izzy-raised` and
  * `shadow-none`) are recognised as conflicting classes.
  */
-export const koreMergeConfig = {
+export const izzyMergeConfig = {
   extend: {
     theme: {
-      radius: ['kore-control', 'kore-panel'],
-      shadow: ['kore-raised', 'kore-overlay'],
+      radius: ['izzy-control', 'izzy-panel'],
+      shadow: ['izzy-raised', 'izzy-overlay'],
     },
   },
 }
 
 /**
- * `tv` from tailwind-variants, configured with tailwind-merge and the Kore tokens.
+ * `tv` from tailwind-variants, configured with tailwind-merge and the Izzy tokens.
  */
-export const tv = createTV({ twMerge: true, twMergeConfig: koreMergeConfig })
+export const tv = createTV({ twMerge: true, twMergeConfig: izzyMergeConfig })
 
 type ClassInput =
   string | number | null | undefined | false | ClassInput[] | Record<string, unknown>
@@ -52,13 +52,13 @@ export function cx(...inputs: ClassInput[]): string {
   for (const value of inputs) flatten(value, parts)
   const joined = parts.join(' ').replace(/\s+/g, ' ').trim()
   if (!joined) return ''
-  return String(cnMerge(joined)({ twMergeConfig: koreMergeConfig }) ?? '')
+  return String(cnMerge(joined)({ twMergeConfig: izzyMergeConfig }) ?? '')
 }
 
 /**
- * Generates a unique id for the current render, e.g. `kore-field-3f9a2c`.
+ * Generates a unique id for the current render, e.g. `izzy-field-3f9a2c`.
  */
-export function id(prefix: string = 'kore'): string {
+export function id(prefix: string = 'izzy'): string {
   return `${prefix}-${randomBytes(3).toString('hex')}`
 }
 
@@ -202,7 +202,7 @@ export function pageUrl(base: string | null | undefined, n: number, name = 'page
   return `${pathname}?${params.toString()}${hash ? `#${hash}` : ''}`
 }
 
-export const koreHelpers = {
+export const izzyHelpers = {
   tv,
   cx,
   id,
@@ -217,4 +217,4 @@ export const koreHelpers = {
   pages,
   pageUrl,
 }
-export type KoreHelpers = typeof koreHelpers
+export type IzzyHelpers = typeof izzyHelpers

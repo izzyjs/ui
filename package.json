@@ -1,5 +1,5 @@
 {
-  "name": "kore-ui-workspace",
+  "name": "izzy-ui-workspace",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,9 +11,9 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
-    "test": "pnpm --filter @kore-ui/core test",
-    "showcase": "pnpm --filter @kore-ui/showcase build",
-    "e2e": "pnpm --filter @kore-ui/showcase e2e",
+    "test": "pnpm --filter @izzyjs/ui test",
+    "showcase": "pnpm --filter @izzyjs/ui-showcase build",
+    "e2e": "pnpm --filter @izzyjs/ui-showcase e2e",
     "ci": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm e2e && pnpm check:names",
     "check:names": "node scripts/check_names.mjs"
   }

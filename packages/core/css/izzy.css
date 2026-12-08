@@ -1,0 +1,270 @@
+/*
+ * Izzy UI — design tokens and base layer ("warm & rounded").
+ *
+ * Usage (Tailwind CSS v4):
+ *   @import "tailwindcss";
+ *   @import "@izzyjs/ui/css";
+ *   @source "../views";
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Surfaces & text */
+  --color-izzy-canvas: oklch(0.985 0.006 75);
+  --color-izzy-surface: oklch(1 0 0);
+  --color-izzy-sunken: oklch(0.955 0.01 75);
+  --color-izzy-ink: oklch(0.24 0.02 55);
+  --color-izzy-ink-soft: oklch(0.5 0.02 60);
+  --color-izzy-line: oklch(0.89 0.015 70);
+
+  /* Tones. `-ink` = text on a filled tone, `-soft` = tinted background,
+     `-solid` = fill used by the solid appearance, `-text` = tone-coloured text on surfaces
+     (`-solid` / `-text` keep WCAG AA contrast; see README "Design tokens"). */
+  --color-izzy-brand: oklch(0.66 0.19 42);
+  --color-izzy-brand-ink: oklch(1 0 0);
+  --color-izzy-brand-soft: color-mix(in oklab, var(--color-izzy-brand) 12%, var(--color-izzy-surface));
+  --color-izzy-brand-solid: oklch(0.56 0.18 40);
+  --color-izzy-brand-text: oklch(0.52 0.17 40);
+
+  --color-izzy-danger: oklch(0.6 0.21 25);
+  --color-izzy-danger-ink: oklch(1 0 0);
+  --color-izzy-danger-soft: color-mix(in oklab, var(--color-izzy-danger) 12%, var(--color-izzy-surface));
+  --color-izzy-danger-solid: oklch(0.55 0.21 26);
+  --color-izzy-danger-text: oklch(0.52 0.2 26);
+
+  --color-izzy-success: oklch(0.62 0.15 150);
+  --color-izzy-success-ink: oklch(1 0 0);
+  --color-izzy-success-soft: color-mix(in oklab, var(--color-izzy-success) 12%, var(--color-izzy-surface));
+  --color-izzy-success-solid: oklch(0.52 0.135 150);
+  --color-izzy-success-text: oklch(0.48 0.13 150);
+
+  --color-izzy-warning: oklch(0.78 0.16 80);
+  --color-izzy-warning-ink: oklch(0.26 0.04 60);
+  --color-izzy-warning-soft: color-mix(in oklab, var(--color-izzy-warning) 14%, var(--color-izzy-surface));
+  --color-izzy-warning-solid: oklch(0.78 0.16 80);
+  --color-izzy-warning-text: oklch(0.5 0.11 70);
+
+  --color-izzy-info: oklch(0.62 0.13 240);
+  --color-izzy-info-ink: oklch(1 0 0);
+  --color-izzy-info-soft: color-mix(in oklab, var(--color-izzy-info) 12%, var(--color-izzy-surface));
+  --color-izzy-info-solid: oklch(0.53 0.13 240);
+  --color-izzy-info-text: oklch(0.5 0.12 240);
+
+  /* Shape */
+  --radius-izzy-control: 0.875rem;
+  --radius-izzy-panel: 1.25rem;
+
+  /* Elevation: soft, warm drop shadows only */
+  --shadow-izzy-raised: 0 1px 2px oklch(0.4 0.05 50 / 0.06), 0 6px 16px -6px oklch(0.4 0.05 50 / 0.18);
+  --shadow-izzy-overlay: 0 2px 6px oklch(0.4 0.05 50 / 0.08), 0 18px 40px -12px oklch(0.4 0.05 50 / 0.3);
+
+  /* Type */
+  --font-izzy: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-izzy: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-izzy-pop: izzy-pop 150ms ease-out;
+  --animate-izzy-shimmer: izzy-shimmer 1.6s ease-in-out infinite;
+  --animate-izzy-indeterminate: izzy-indeterminate 1.4s ease-in-out infinite;
+
+  @keyframes izzy-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes izzy-shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes izzy-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+/* Dark palette. Re-declares the derived colours so `.dark` also works on a subtree. */
+.dark {
+  --color-izzy-canvas: oklch(0.19 0.012 60);
+  --color-izzy-surface: oklch(0.235 0.013 60);
+  --color-izzy-sunken: oklch(0.28 0.014 60);
+  --color-izzy-ink: oklch(0.96 0.008 75);
+  --color-izzy-ink-soft: oklch(0.74 0.015 70);
+  --color-izzy-line: oklch(0.34 0.015 60);
+
+  --color-izzy-brand: oklch(0.72 0.17 45);
+  --color-izzy-brand-ink: oklch(0.2 0.02 50);
+  --color-izzy-brand-soft: color-mix(in oklab, var(--color-izzy-brand) 14%, var(--color-izzy-surface));
+  --color-izzy-brand-solid: oklch(0.72 0.17 45);
+  --color-izzy-brand-text: oklch(0.8 0.13 50);
+
+  --color-izzy-danger: oklch(0.6 0.21 25);
+  --color-izzy-danger-ink: oklch(0.2 0.02 50);
+  --color-izzy-danger-soft: color-mix(in oklab, var(--color-izzy-danger) 16%, var(--color-izzy-surface));
+  --color-izzy-danger-solid: oklch(0.68 0.19 25);
+  --color-izzy-danger-text: oklch(0.78 0.15 25);
+
+  --color-izzy-success: oklch(0.62 0.15 150);
+  --color-izzy-success-ink: oklch(0.2 0.02 50);
+  --color-izzy-success-soft: color-mix(in oklab, var(--color-izzy-success) 14%, var(--color-izzy-surface));
+  --color-izzy-success-solid: oklch(0.7 0.15 150);
+  --color-izzy-success-text: oklch(0.8 0.13 150);
+
+  --color-izzy-warning: oklch(0.78 0.16 80);
+  --color-izzy-warning-ink: oklch(0.22 0.03 60);
+  --color-izzy-warning-soft: color-mix(in oklab, var(--color-izzy-warning) 14%, var(--color-izzy-surface));
+  --color-izzy-warning-solid: oklch(0.78 0.16 80);
+  --color-izzy-warning-text: oklch(0.85 0.13 85);
+
+  --color-izzy-info: oklch(0.62 0.13 240);
+  --color-izzy-info-ink: oklch(0.2 0.02 50);
+  --color-izzy-info-soft: color-mix(in oklab, var(--color-izzy-info) 16%, var(--color-izzy-surface));
+  --color-izzy-info-solid: oklch(0.7 0.12 240);
+  --color-izzy-info-text: oklch(0.8 0.1 240);
+
+  --shadow-izzy-raised: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 20px -8px oklch(0 0 0 / 0.55);
+  --shadow-izzy-overlay: 0 2px 6px oklch(0 0 0 / 0.35), 0 20px 44px -12px oklch(0 0 0 / 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-izzy-canvas);
+    color: var(--color-izzy-ink);
+    font-family: var(--font-izzy);
+    -webkit-font-smoothing: antialiased;
+  }
+  [x-cloak] {
+    display: none !important;
+  }
+
+  /* Focus ring */
+  :where([data-izzy], [data-izzy] *, izzy-menu *, izzy-dialog *):focus-visible {
+    outline: 3px solid color-mix(in oklch, var(--color-izzy-brand) 55%, transparent);
+    outline-offset: 2px;
+  }
+  /* Controls that draw their own ring on a wrapper */
+  :where([data-izzy-part="control"]):focus-visible {
+    outline: none;
+  }
+
+  /* Custom elements are layout-neutral until a template gives them a class */
+  :where(izzy-menu, izzy-popover, izzy-tooltip, izzy-copy) {
+    display: inline-block;
+  }
+  :where(izzy-dialog, izzy-dismiss, izzy-field-tools) {
+    display: contents;
+  }
+  :where(izzy-tabs, izzy-accordion, izzy-toaster, izzy-autosize) {
+    display: block;
+  }
+
+  /* Floating panels rendered in the top layer via popover="manual" */
+  [data-izzy-floating] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    max-width: calc(100vw - 16px);
+  }
+  [data-izzy-floating][hidden] {
+    display: none;
+  }
+
+  /* Native <dialog> reset used by izzy-dialog */
+  dialog[data-izzy-part="dialog"] {
+    background: transparent;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+  dialog[data-izzy-part="dialog"]::backdrop {
+    background: oklch(0.22 0.03 50 / 0.42);
+    backdrop-filter: blur(3px);
+  }
+  dialog[data-izzy-part="dialog"][open] > [data-izzy-part="panel"] {
+    animation: izzy-pop 160ms ease-out;
+  }
+  dialog[data-izzy-part="dialog"][data-izzy-variant="drawer"][open] > [data-izzy-part="panel"] {
+    animation: izzy-slide-in 220ms var(--ease-izzy);
+  }
+
+  /* Accordion height animation (izzy-accordion toggles these) */
+  [data-izzy-part="accordion-content"] {
+    overflow: hidden;
+  }
+
+  /* Scrollbars inside floating lists */
+  [data-izzy-part="listbox"],
+  [data-izzy-part="list"] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-izzy-line) transparent;
+  }
+
+}
+
+@keyframes izzy-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes izzy-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--izzy-slide-x, 0), var(--izzy-slide-y, 0));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes izzy-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes izzy-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-izzy],
+  [data-izzy] *,
+  [data-izzy-floating],
+  [data-izzy-floating] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

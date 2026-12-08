@@ -1,10 +1,10 @@
-import { KoreElement, define } from '../runtime.js'
+import { IzzyElement, define } from '../runtime.js'
 
 /**
- * <kore-copy value="..." | target="#selector"> — copies text to the clipboard, sets
- * `data-kore-copied` for 1.5s (templates swap the icon) and announces "Copied".
+ * <izzy-copy value="..." | target="#selector"> — copies text to the clipboard, sets
+ * `data-izzy-copied` for 1.5s (templates swap the icon) and announces "Copied".
  */
-export class KoreCopy extends KoreElement {
+export class IzzyCopy extends IzzyElement {
   #timer?: ReturnType<typeof setTimeout>
 
   protected setup(signal: AbortSignal) {
@@ -41,13 +41,13 @@ export class KoreCopy extends KoreElement {
       ok = fallbackCopy(text)
     }
     if (!ok) return
-    this.setAttribute('data-kore-copied', '')
-    const status = this.querySelector('[data-kore-part="status"]')
+    this.setAttribute('data-izzy-copied', '')
+    const status = this.querySelector('[data-izzy-part="status"]')
     if (status) status.textContent = this.text('copied', 'Copied')
-    this.emit('kore:select', { value: text })
+    this.emit('izzy:select', { value: text })
     clearTimeout(this.#timer)
     this.#timer = setTimeout(() => {
-      this.removeAttribute('data-kore-copied')
+      this.removeAttribute('data-izzy-copied')
       if (status) status.textContent = ''
     }, 1500)
   }
@@ -71,4 +71,4 @@ function fallbackCopy(text: string) {
   return ok
 }
 
-define('kore-copy', KoreCopy)
+define('izzy-copy', IzzyCopy)

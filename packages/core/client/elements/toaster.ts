@@ -1,5 +1,5 @@
 import {
-  KoreElement,
+  IzzyElement,
   define,
   prefersReducedMotion,
   installGlobal,
@@ -13,11 +13,11 @@ export interface ToastData extends ToastOptions {
 const TONES = ['neutral', 'brand', 'danger', 'success', 'warning', 'info']
 
 /**
- * <kore-toaster max="5" duration="5000" data-initial='[{"message":"Saved","tone":"success"}]'>
- * with `<ol data-kore-part="list">` and `<template data-kore-part="template">` (one toast `<li>` with parts
- * `title`, `message`, `close` and `[data-kore-tone-icon=<tone>]` icons). Listens to `kore:toast` on window.
+ * <izzy-toaster max="5" duration="5000" data-initial='[{"message":"Saved","tone":"success"}]'>
+ * with `<ol data-izzy-part="list">` and `<template data-izzy-part="template">` (one toast `<li>` with parts
+ * `title`, `message`, `close` and `[data-izzy-tone-icon=<tone>]` icons). Listens to `izzy:toast` on window.
  */
-export class KoreToaster extends KoreElement {
+export class IzzyToaster extends IzzyElement {
   #timers = new WeakMap<
     HTMLElement,
     { remaining: number; started: number; id?: ReturnType<typeof setTimeout> }
@@ -28,7 +28,7 @@ export class KoreToaster extends KoreElement {
     return this.getPart<HTMLElement>('list')
   }
   get template() {
-    return this.querySelector<HTMLTemplateElement>('template[data-kore-part="template"]')
+    return this.querySelector<HTMLTemplateElement>('template[data-izzy-part="template"]')
   }
   get max() {
     return Math.max(1, Number(this.getAttribute('max') ?? 5))
@@ -37,7 +37,7 @@ export class KoreToaster extends KoreElement {
   protected setup(signal: AbortSignal) {
     installGlobal()
     window.addEventListener(
-      'kore:toast',
+      'izzy:toast',
       (event) => {
         const detail = (event as CustomEvent).detail
         // Livewire 3 dispatches named params as detail; accept arrays ([{...}]) too.
@@ -50,8 +50,8 @@ export class KoreToaster extends KoreElement {
     list?.addEventListener(
       'click',
       (event) => {
-        const close = (event.target as Element).closest('[data-kore-part="close"]')
-        const toast = close?.closest<HTMLElement>('[data-kore-part="toast"]')
+        const close = (event.target as Element).closest('[data-izzy-part="close"]')
+        const toast = close?.closest<HTMLElement>('[data-izzy-part="toast"]')
         if (toast) this.dismiss(toast)
       },
       { signal }
@@ -69,7 +69,7 @@ export class KoreToaster extends KoreElement {
     list?.addEventListener(
       'keydown',
       (event) => {
-        const toast = (event.target as Element).closest<HTMLElement>('[data-kore-part="toast"]')
+        const toast = (event.target as Element).closest<HTMLElement>('[data-izzy-part="toast"]')
         if (event.key === 'Escape' && toast) this.dismiss(toast)
       },
       { signal }
@@ -96,7 +96,7 @@ export class KoreToaster extends KoreElement {
   toasts(): HTMLElement[] {
     return Array.from(
       this.list?.querySelectorAll<HTMLElement>(
-        '[data-kore-part="toast"]:not([data-kore-leaving])'
+        '[data-izzy-part="toast"]:not([data-izzy-leaving])'
       ) ?? []
     )
   }
@@ -106,16 +106,16 @@ export class KoreToaster extends KoreElement {
     const list = this.list
     if (!template || !list) return null
     const fragment = template.content.cloneNode(true) as DocumentFragment
-    const toast = fragment.querySelector<HTMLElement>('[data-kore-part="toast"]')
+    const toast = fragment.querySelector<HTMLElement>('[data-izzy-part="toast"]')
     if (!toast) return null
     const tone = TONES.includes(data.tone ?? '') ? data.tone! : 'neutral'
     toast.setAttribute('data-tone', tone)
     if (tone === 'danger') toast.setAttribute('role', 'alert')
-    for (const icon of toast.querySelectorAll('[data-kore-tone-icon]')) {
-      if (icon.getAttribute('data-kore-tone-icon') !== tone) icon.remove()
+    for (const icon of toast.querySelectorAll('[data-izzy-tone-icon]')) {
+      if (icon.getAttribute('data-izzy-tone-icon') !== tone) icon.remove()
     }
-    const title = toast.querySelector<HTMLElement>('[data-kore-part="title"]')
-    const message = toast.querySelector<HTMLElement>('[data-kore-part="message"]')
+    const title = toast.querySelector<HTMLElement>('[data-izzy-part="title"]')
+    const message = toast.querySelector<HTMLElement>('[data-izzy-part="message"]')
     if (title) {
       if (data.title) title.textContent = data.title
       else title.remove()
@@ -134,21 +134,21 @@ export class KoreToaster extends KoreElement {
       this.#timers.set(toast, { remaining: duration, started: Date.now() })
       if (!list.matches(':hover') && !list.contains(document.activeElement)) this.resume(toast)
     }
-    this.emit('kore:open', { ...data, tone })
+    this.emit('izzy:open', { ...data, tone })
     return toast
   }
 
   dismiss(toast: HTMLElement) {
-    if (toast.hasAttribute('data-kore-leaving')) return
+    if (toast.hasAttribute('data-izzy-leaving')) return
     const timer = this.#timers.get(toast)
     if (timer?.id) clearTimeout(timer.id)
     this.#timers.delete(toast)
     const hadFocus = toast.contains(document.activeElement)
-    toast.setAttribute('data-kore-leaving', '')
+    toast.setAttribute('data-izzy-leaving', '')
     const remove = () => {
       toast.remove()
       if (hadFocus)
-        this.toasts().at(-1)?.querySelector<HTMLElement>('[data-kore-part="close"]')?.focus()
+        this.toasts().at(-1)?.querySelector<HTMLElement>('[data-izzy-part="close"]')?.focus()
     }
     if (prefersReducedMotion() || typeof toast.animate !== 'function') remove()
     else {
@@ -165,7 +165,7 @@ export class KoreToaster extends KoreElement {
       animation.onfinish = remove
       animation.oncancel = remove
     }
-    this.emit('kore:close')
+    this.emit('izzy:close')
   }
 
   protected resume(toast: HTMLElement) {
@@ -184,7 +184,7 @@ export class KoreToaster extends KoreElement {
   }
 
   protected pauseAll(paused: boolean) {
-    this.toggleAttribute('data-kore-paused', paused)
+    this.toggleAttribute('data-izzy-paused', paused)
     for (const toast of this.toasts()) paused ? this.pause(toast) : this.resume(toast)
   }
 
@@ -196,7 +196,7 @@ export class KoreToaster extends KoreElement {
       'pointerdown',
       (event) => {
         if (event.pointerType !== 'touch') return
-        toast = (event.target as Element).closest<HTMLElement>('[data-kore-part="toast"]')
+        toast = (event.target as Element).closest<HTMLElement>('[data-izzy-part="toast"]')
         startX = event.clientX
         dx = 0
       },
@@ -227,4 +227,4 @@ export class KoreToaster extends KoreElement {
   }
 }
 
-define('kore-toaster', KoreToaster)
+define('izzy-toaster', IzzyToaster)

@@ -3,40 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kore UI — Showcase</title>
+  <title>Izzy UI — Showcase</title>
   <script>
     (function () {
       var params = new URLSearchParams(location.search)
-      var theme = params.get('theme') || localStorage.getItem('kore-showcase-theme')
+      var theme = params.get('theme') || localStorage.getItem('izzy-showcase-theme')
       if (theme === 'dark') document.documentElement.classList.add('dark')
     })()
   </script>
   <link rel="stylesheet" href="styles.css" />
-  <script defer src="kore.min.js"></script>
+  <script defer src="izzy.min.js"></script>
   <script defer src="alpine.min.js"></script>
 </head>
 <body class="min-h-screen antialiased">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-kore-surface focus:px-4 focus:py-2 focus:font-semibold focus:shadow-kore-overlay">Skip to content</a>
-  <header class="sticky top-0 z-40 border-b-[1.5px] border-kore-line bg-kore-canvas/85 backdrop-blur-md">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-izzy-surface focus:px-4 focus:py-2 focus:font-semibold focus:shadow-izzy-overlay">Skip to content</a>
+  <header class="sticky top-0 z-40 border-b-[1.5px] border-izzy-line bg-izzy-canvas/85 backdrop-blur-md">
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-      <a href="#" class="flex items-center gap-2.5 font-kore text-base font-extrabold tracking-[-0.02em] text-kore-ink">
-        <span aria-hidden="true" class="relative flex size-8 items-center justify-center rounded-[0.7rem] bg-kore-brand-solid text-kore-brand-ink shadow-kore-raised">
-          <span class="size-3 rounded-full bg-kore-brand-ink/90"></span>
+      <a href="#" class="flex items-center gap-2.5 font-izzy text-base font-extrabold tracking-[-0.02em] text-izzy-ink">
+        <span aria-hidden="true" class="relative flex size-8 items-center justify-center rounded-[0.7rem] bg-izzy-brand-solid text-izzy-brand-ink shadow-izzy-raised">
+          <span class="size-3 rounded-full bg-izzy-brand-ink/90"></span>
         </span>
-        Kore UI
+        Izzy UI
       </a>
-      @kore.badge({ tone: 'brand', size: 'sm' })
+      @izzy.badge({ tone: 'brand', size: 'sm' })
       v0.2
       @end
       <nav aria-label="Primary" class="ms-auto hidden items-center gap-1 md:flex">
-        <a href="#foundations" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Foundations</a>
-        <a href="#forms" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Forms</a>
-        <a href="#overlays" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Overlays</a>
-        <a href="#navigation" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Navigation</a>
-        <a href="#data" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Data</a>
-        <a href="#pro" class="rounded-full px-3 py-1.5 text-sm font-semibold text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink">Pro</a>
+        <a href="#foundations" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Foundations</a>
+        <a href="#forms" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Forms</a>
+        <a href="#overlays" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Overlays</a>
+        <a href="#navigation" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Navigation</a>
+        <a href="#data" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Data</a>
+        <a href="#pro" class="rounded-full px-3 py-1.5 text-sm font-semibold text-izzy-ink-soft hover:bg-izzy-sunken hover:text-izzy-ink">Pro</a>
       </nav>
-      <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" class="inline-flex size-10 items-center justify-center rounded-full border-[1.5px] border-kore-line bg-kore-surface text-kore-ink transition hover:bg-kore-sunken md:ms-2 ms-auto">
+      <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" class="inline-flex size-10 items-center justify-center rounded-full border-[1.5px] border-izzy-line bg-izzy-surface text-izzy-ink transition hover:bg-izzy-sunken md:ms-2 ms-auto">
         {{ svg('lucide:moon', { class: 'size-4 dark:hidden', 'aria-hidden': 'true' }) }}
         {{ svg('lucide:sun', { class: 'hidden size-4 dark:block', 'aria-hidden': 'true' }) }}
       </button>
@@ -45,18 +45,18 @@
 
   <main id="main" class="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
     <div class="py-14 sm:py-20">
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-kore-brand-soft px-3 py-1 text-xs font-semibold text-kore-brand-text">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-izzy-brand-soft px-3 py-1 text-xs font-semibold text-izzy-brand-text">
         {{ svg('lucide:flame', { class: 'size-3.5', 'aria-hidden': 'true' }) }}
         AdonisJS · Edge · Livewire · Web Components
       </p>
-      @!kore.heading({ level: 1, size: '2xl', text: 'Warm, rounded components for AdonisJS', class: 'max-w-3xl' })
-      @!kore.text({ size: 'lg', tone: 'soft', class: 'mt-4 max-w-2xl', text: 'Kore UI is a free, MIT-licensed copy-into-your-app kit of Edge templates, a dependency-free set of kore-* custom elements and one CSS file of design tokens. Every page below is rendered with the real templates.' })
+      @!izzy.heading({ level: 1, size: '2xl', text: 'Warm, rounded components for AdonisJS', class: 'max-w-3xl' })
+      @!izzy.text({ size: 'lg', tone: 'soft', class: 'mt-4 max-w-2xl', text: 'Izzy UI is a free, MIT-licensed copy-into-your-app kit of Edge templates, a dependency-free set of izzy-* custom elements and one CSS file of design tokens. Every page below is rendered with the real templates.' })
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        @kore.button({ tone: 'brand', size: 'lg', iconEnd: 'lucide:arrow-right', href: '#forms' })
+        @izzy.button({ tone: 'brand', size: 'lg', iconEnd: 'lucide:arrow-right', href: '#forms' })
         Explore components
         @end
-        @kore.button({ appearance: 'outline', size: 'lg', iconStart: 'lucide:terminal' })
-        node ace kore:add --all
+        @izzy.button({ appearance: 'outline', size: 'lg', iconStart: 'lucide:terminal' })
+        node ace izzy:add --all
         @end
       </div>
     </div>
@@ -68,25 +68,25 @@
       @include('sections/navigation')
       @include('sections/data')
 
-      <section id="pro" aria-labelledby="pro-heading" class="scroll-mt-24 rounded-kore-card border-[1.5px] border-kore-line bg-kore-surface p-8 shadow-kore-raised">
-        <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI Pro</p>
-        @!kore.heading({ level: 2, size: 'xl', text: 'Need more? Pro components install with the same CLI', id: 'pro-heading' })
-        @!kore.text({ tone: 'soft', class: 'mt-3 max-w-3xl', text: 'Select, combobox, command palette, date & time pickers, calendar, rich-text editor, charts, data tables, sliders, OTP, file drop, colour picker, carousel, drawers, sidebar & app shell, and more. They build on the same runtime as the Free elements.' })
-        <pre class="mt-5 overflow-x-auto rounded-kore-control bg-kore-sunken p-4 text-sm text-kore-ink"><code>node ace kore:login
-node ace kore:add select date-picker</code></pre>
+      <section id="pro" aria-labelledby="pro-heading" class="scroll-mt-24 rounded-izzy-card border-[1.5px] border-izzy-line bg-izzy-surface p-8 shadow-izzy-raised">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI Pro</p>
+        @!izzy.heading({ level: 2, size: 'xl', text: 'Need more? Pro components install with the same CLI', id: 'pro-heading' })
+        @!izzy.text({ tone: 'soft', class: 'mt-3 max-w-3xl', text: 'Select, combobox, command palette, date & time pickers, calendar, rich-text editor, charts, data tables, sliders, OTP, file drop, colour picker, carousel, drawers, sidebar & app shell, and more. They build on the same runtime as the Free elements.' })
+        <pre class="mt-5 overflow-x-auto rounded-izzy-control bg-izzy-sunken p-4 text-sm text-izzy-ink"><code>node ace izzy:login
+node ace izzy:add select date-picker</code></pre>
         <div class="mt-5">
-          @kore.button({ href: 'https://koreui.dev/pricing', appearance: 'outline', iconEnd: 'lucide:arrow-up-right' })
-          See Kore UI Pro
+          @izzy.button({ href: 'https://ui.izzyjs.com/pricing', appearance: 'outline', iconEnd: 'lucide:arrow-up-right' })
+          See Izzy UI Pro
           @end
         </div>
       </section>
     </div>
   </main>
 
-  @!kore.toaster()
+  @!izzy.toaster()
 
-  <footer class="border-t-[1.5px] border-kore-line py-10 text-center text-sm text-kore-ink-soft">
-    Kore UI · MIT licensed · Made with Edge, Tailwind CSS v4 and native Web Components.
+  <footer class="border-t-[1.5px] border-izzy-line py-10 text-center text-sm text-izzy-ink-soft">
+    Izzy UI · MIT licensed · Made with Edge, Tailwind CSS v4 and native Web Components.
   </footer>
 
   <script>
@@ -96,7 +96,7 @@ node ace kore:add select date-picker</code></pre>
       sync()
       button.addEventListener('click', function () {
         var dark = document.documentElement.classList.toggle('dark')
-        localStorage.setItem('kore-showcase-theme', dark ? 'dark' : 'light')
+        localStorage.setItem('izzy-showcase-theme', dark ? 'dark' : 'light')
         sync()
       })
     })()

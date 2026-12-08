@@ -8,19 +8,19 @@ export type IconsLoader = () =>
   | { default: IconCollection }
   | Promise<IconCollection | { default: IconCollection }>
 
-export interface KoreConfig {
+export interface IzzyConfig {
   /**
-   * Directory (relative to the app root) where `kore:add` writes component templates.
+   * Directory (relative to the app root) where `izzy:add` writes component templates.
    */
   componentsDir: string
   /**
-   * Directory (relative to the app root) where `kore:add` writes the JavaScript of
+   * Directory (relative to the app root) where `izzy:add` writes the JavaScript of
    * Pro elements. The CLI keeps `<jsDir>/pro.js` up to date; import it once from your JS entry.
    */
   jsDir: string
   /**
-   * Base URL of the Kore UI registry used for Pro components and `kore:login`.
-   * The `KORE_REGISTRY_URL` environment variable takes precedence.
+   * Base URL of the Izzy UI registry used for Pro components and `izzy:login`.
+   * The `IZZY_REGISTRY_URL` environment variable takes precedence.
    */
   registryUrl: string
   /**
@@ -30,24 +30,24 @@ export interface KoreConfig {
   icons: IconsLoader | false
 }
 
-export const defaultKoreConfig: KoreConfig = {
-  componentsDir: 'resources/views/components/kore',
-  jsDir: 'resources/js/kore',
-  registryUrl: 'https://koreui.dev',
+export const defaultIzzyConfig: IzzyConfig = {
+  componentsDir: 'resources/views/components/izzy',
+  jsDir: 'resources/js/izzy',
+  registryUrl: 'https://ui.izzyjs.com',
   icons: () => import('@iconify-json/lucide/icons.json' as string, { with: { type: 'json' } }),
 }
 
 /**
- * Define the Kore UI configuration (used by `config/kore.ts`).
+ * Define the Izzy UI configuration (used by `config/izzy.ts`).
  */
-export function defineConfig(config: Partial<KoreConfig> = {}): KoreConfig {
-  return { ...defaultKoreConfig, ...config }
+export function defineConfig(config: Partial<IzzyConfig> = {}): IzzyConfig {
+  return { ...defaultIzzyConfig, ...config }
 }
 
 /**
  * Resolves the loaded collection, unwrapping ES module namespaces.
  */
-export async function resolveIcons(loader: KoreConfig['icons']): Promise<IconCollection | null> {
+export async function resolveIcons(loader: IzzyConfig['icons']): Promise<IconCollection | null> {
   if (!loader) return null
   const loaded: any = await loader()
   if (!loaded) return null

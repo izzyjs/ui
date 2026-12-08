@@ -1,5 +1,5 @@
 /**
- * Shared base classes for Kore custom elements (light DOM, morph-safe).
+ * Shared base classes for Izzy custom elements (light DOM, morph-safe).
  */
 
 /** Registers a custom element once (idempotent). */
@@ -23,7 +23,7 @@ export function fireValueEvents(
 }
 
 let uid = 0
-export function uniqueId(prefix = 'kore') {
+export function uniqueId(prefix = 'izzy') {
   uid += 1
   return `${prefix}-${Math.random().toString(36).slice(2, 6)}${uid}`
 }
@@ -53,7 +53,7 @@ export function boolAttr(el: Element, name: string) {
   return value !== null && value !== 'false'
 }
 
-export class KoreElement extends HTMLElement {
+export class IzzyElement extends HTMLElement {
   #abort?: AbortController
 
   /** Abort signal for listeners registered during the current connection. */
@@ -82,7 +82,7 @@ export class KoreElement extends HTMLElement {
   /** Parts owned by this element (ignores parts of nested elements of the same tag). */
   getParts<T extends HTMLElement = HTMLElement>(name: string, root: ParentNode = this): T[] {
     const tag = this.localName
-    return Array.from(root.querySelectorAll<T>(`[data-kore-part="${name}"]`)).filter(
+    return Array.from(root.querySelectorAll<T>(`[data-izzy-part="${name}"]`)).filter(
       (el) => el.closest(tag) === this
     )
   }
@@ -117,7 +117,7 @@ export class KoreElement extends HTMLElement {
  * Base for value-holding, form-associated elements.
  * Subclasses implement `serialize()` / `deserialize()` and `render()`.
  */
-export abstract class KoreFormElement<V> extends KoreElement {
+export abstract class IzzyFormElement<V> extends IzzyElement {
   static formAssociated = true
   static get observedAttributes() {
     return ['value', 'disabled', 'required']
@@ -189,7 +189,7 @@ export abstract class KoreFormElement<V> extends KoreElement {
     return this.internals?.form ?? null
   }
   get disabled() {
-    return boolAttr(this, 'disabled') || this.hasAttribute('data-kore-form-disabled')
+    return boolAttr(this, 'disabled') || this.hasAttribute('data-izzy-form-disabled')
   }
   set disabled(value: boolean) {
     this.toggleAttribute('disabled', Boolean(value))
@@ -273,7 +273,7 @@ export abstract class KoreFormElement<V> extends KoreElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.toggleAttribute('data-kore-form-disabled', disabled)
+    this.toggleAttribute('data-izzy-form-disabled', disabled)
     this.render()
   }
 
@@ -285,7 +285,7 @@ export abstract class KoreFormElement<V> extends KoreElement {
 const INTERACTIVE = 'button,a[href],input,select,textarea,summary,[tabindex]'
 
 /**
- * Resolves the actual interactive trigger of a `[data-kore-part=trigger]` wrapper
+ * Resolves the actual interactive trigger of a `[data-izzy-part=trigger]` wrapper
  * (templates wrap user-provided slot content, e.g. a `button` component).
  */
 export function resolveTrigger(part: HTMLElement | null): HTMLElement | null {

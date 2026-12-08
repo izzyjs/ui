@@ -1,8 +1,8 @@
 export { configure } from './configure.js'
 export { stubsRoot } from './stubs/main.js'
-export { defineConfig, defaultKoreConfig } from './src/define_config.js'
-export type { KoreConfig } from './src/define_config.js'
-export { koreHelpers, tv, cx, id, bool, fieldError } from './src/helpers.js'
+export { defineConfig, defaultIzzyConfig } from './src/define_config.js'
+export type { IzzyConfig } from './src/define_config.js'
+export { izzyHelpers, tv, cx, id, bool, fieldError } from './src/helpers.js'
 export {
   registry,
   freeRegistry,

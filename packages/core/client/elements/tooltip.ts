@@ -1,5 +1,5 @@
 import {
-  KoreElement,
+  IzzyElement,
   define,
   ensureId,
   resolveTrigger,
@@ -8,10 +8,10 @@ import {
 } from '../runtime.js'
 
 /**
- * <kore-tooltip placement="top"> — shows `[data-kore-part=bubble]` (role=tooltip) on hover (150 ms)
+ * <izzy-tooltip placement="top"> — shows `[data-izzy-part=bubble]` (role=tooltip) on hover (150 ms)
  * or focus of the trigger; Escape hides it. The trigger is described by the bubble.
  */
-export class KoreTooltip extends KoreElement {
+export class IzzyTooltip extends IzzyElement {
   #handle?: FloatingHandle
   #timer?: ReturnType<typeof setTimeout>
 
@@ -32,7 +32,7 @@ export class KoreTooltip extends KoreElement {
     const trigger = this.trigger
     if (!bubble || !trigger) return
     bubble.setAttribute('role', 'tooltip')
-    const id = ensureId(bubble, 'kore-tooltip')
+    const id = ensureId(bubble, 'izzy-tooltip')
     const describedBy = (trigger.getAttribute('aria-describedby') ?? '')
       .split(/\s+/)
       .filter(Boolean)
@@ -82,7 +82,7 @@ export class KoreTooltip extends KoreElement {
       placement: this.getAttribute('placement') ?? 'top',
       offset: 8,
     })
-    this.setAttribute('data-kore-open', '')
+    this.setAttribute('data-izzy-open', '')
   }
 
   hide() {
@@ -90,8 +90,8 @@ export class KoreTooltip extends KoreElement {
     if (!this.#handle) return
     this.#handle.close()
     this.#handle = undefined
-    this.removeAttribute('data-kore-open')
+    this.removeAttribute('data-izzy-open')
   }
 }
 
-define('kore-tooltip', KoreTooltip)
+define('izzy-tooltip', IzzyTooltip)

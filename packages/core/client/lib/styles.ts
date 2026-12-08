@@ -7,11 +7,11 @@ export function adoptStyles(key: string, css: string, root?: Document): HTMLStyl
   root ??= typeof document === 'undefined' ? undefined : document
   if (!root || !root.head) return null
   const existing = root.head.querySelector<HTMLStyleElement>(
-    `style[data-kore-styles="${key.replace(/["\\]/g, '')}"]`
+    `style[data-izzy-styles="${key.replace(/["\\]/g, '')}"]`
   )
   if (existing) return existing
   const style = root.createElement('style')
-  style.setAttribute('data-kore-styles', key)
+  style.setAttribute('data-izzy-styles', key)
   style.textContent = `@layer base {\n${css}\n}`
   root.head.append(style)
   return style

@@ -1,17 +1,17 @@
 import { test } from '@japa/runner'
-import { defineConfig, defaultKoreConfig, resolveIcons } from '../src/define_config.js'
-import KoreProvider from '../providers/kore_provider.js'
+import { defineConfig, defaultIzzyConfig, resolveIcons } from '../src/define_config.js'
+import IzzyProvider from '../providers/izzy_provider.js'
 import { getCommand, getMetaData } from '../commands/main.js'
 
 test.group('config & provider', () => {
   test('defineConfig merges defaults', ({ assert }) => {
-    assert.equal(defineConfig().componentsDir, 'resources/views/components/kore')
+    assert.equal(defineConfig().componentsDir, 'resources/views/components/izzy')
     assert.equal(defineConfig({ componentsDir: 'x' }).componentsDir, 'x')
-    assert.equal(defaultKoreConfig.componentsDir, 'resources/views/components/kore')
+    assert.equal(defaultIzzyConfig.componentsDir, 'resources/views/components/izzy')
   })
 
   test('resolveIcons unwraps JSON module namespaces', async ({ assert }) => {
-    const icons = await resolveIcons(defaultKoreConfig.icons)
+    const icons = await resolveIcons(defaultIzzyConfig.icons)
     assert.equal(icons?.prefix, 'lucide')
     assert.isNull(await resolveIcons(false))
     assert.deepEqual(await resolveIcons(() => ({ default: { prefix: 'x', icons: {} } })), {
@@ -20,13 +20,13 @@ test.group('config & provider', () => {
     })
   })
 
-  test('provider registers $kore and does not throw without config', async ({ assert }) => {
+  test('provider registers $izzy and does not throw without config', async ({ assert }) => {
     const { default: edge } = await import('edge.js')
     const app = { config: { get: () => undefined }, inDev: false } as any
-    await new KoreProvider(app).boot()
-    assert.property(edge.globals, '$kore')
+    await new IzzyProvider(app).boot()
+    assert.property(edge.globals, '$izzy')
     const html = await edge.renderRaw(
-      `{{ $kore.cx('px-2', 'px-4') }} {{ svg('lucide:plus', { class: 'i' }) }}`
+      `{{ $izzy.cx('px-2', 'px-4') }} {{ svg('lucide:plus', { class: 'i' }) }}`
     )
     assert.include(html, 'px-4')
     assert.include(html, '<svg')
@@ -37,16 +37,16 @@ test.group('config & provider', () => {
       config: { get: () => ({ icons: () => Promise.reject(new Error('nope')) }) },
       inDev: false,
     } as any
-    await assert.doesNotReject(() => new KoreProvider(app).boot())
+    await assert.doesNotReject(() => new IzzyProvider(app).boot())
   })
 
-  test('commands loader exposes the kore commands', async ({ assert }) => {
+  test('commands loader exposes the izzy commands', async ({ assert }) => {
     const metas = await getMetaData()
     assert.deepEqual(
       metas.map((m) => m.commandName),
-      ['kore:add', 'kore:login', 'kore:logout', 'kore:whoami']
+      ['izzy:add', 'izzy:login', 'izzy:logout', 'izzy:whoami']
     )
-    assert.equal((await getCommand(metas[0]))?.commandName, 'kore:add')
+    assert.equal((await getCommand(metas[0]))?.commandName, 'izzy:add')
     assert.isNull(await getCommand({ ...metas[0], commandName: 'other' }))
   })
 })

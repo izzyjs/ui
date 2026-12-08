@@ -11,7 +11,7 @@ export default configPkg(
     },
   },
   {
-    // custom element modules are named after their tag (kore-field-tools → field-tools.ts)
+    // custom element modules are named after their tag (izzy-field-tools → field-tools.ts)
     files: ['client/elements/**/*.ts'],
     rules: { '@unicorn/filename-case': 'off' },
   },

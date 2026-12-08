@@ -12,7 +12,7 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     trace: 'off',
     viewport: { width: 1280, height: 900 },
-    launchOptions: process.env.KORE_CHROMIUM ? { executablePath: process.env.KORE_CHROMIUM } : {},
+    launchOptions: process.env.IZZY_CHROMIUM ? { executablePath: process.env.IZZY_CHROMIUM } : {},
   },
   webServer: {
     command: 'node serve.mjs',

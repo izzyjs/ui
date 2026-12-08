@@ -25,7 +25,7 @@ export function openFloating(
   anchor: Element,
   options: FloatingOptions = {}
 ): FloatingHandle {
-  panel.setAttribute('data-kore-floating', '')
+  panel.setAttribute('data-izzy-floating', '')
   panel.removeAttribute('hidden')
   if (supportsPopover) {
     if (!panel.hasAttribute('popover')) panel.setAttribute('popover', 'manual')
@@ -55,7 +55,7 @@ export function openFloating(
     })
     panel.style.left = `${result.x}px`
     panel.style.top = `${result.y}px`
-    panel.setAttribute('data-kore-side', result.side)
+    panel.setAttribute('data-izzy-side', result.side)
     panel.style.transformOrigin =
       { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[result.side] + ' center'
   }

@@ -3,10 +3,10 @@ import { recordEvents, remount, value } from './utils.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('kore-tabs') && (window as any).Kore)
+  await page.waitForFunction(() => customElements.get('izzy-tabs') && (window as any).Izzy)
 })
 
-test.describe('kore-tabs', () => {
+test.describe('izzy-tabs', () => {
   test('APG tabs: automatic activation, wrap, Home/End, disabled skipped, roving tabindex, .value + events, x-model', async ({
     page,
   }) => {
@@ -96,7 +96,7 @@ test.describe('kore-tabs', () => {
   })
 })
 
-test.describe('kore-accordion', () => {
+test.describe('izzy-accordion', () => {
   test('single: opening one closes the others; keyboard moves between headers; disabled stays closed', async ({
     page,
   }) => {

@@ -1,8 +1,8 @@
 /**
- * Kore UI client: registers every Free `kore-*` custom element and installs `window.Kore`.
- *   import '@kore-ui/core/client'
- * Per-element entry points are available for lazy loading, e.g. `@kore-ui/core/client/menu`.
- * Pro elements (installed with `node ace kore:add`) build on `@kore-ui/core/client/runtime`.
+ * Izzy UI client: registers every Free `izzy-*` custom element and installs `window.Izzy`.
+ *   import '@izzyjs/ui/client'
+ * Per-element entry points are available for lazy loading, e.g. `@izzyjs/ui/client/menu`.
+ * Pro elements (installed with `node ace izzy:add`) build on `@izzyjs/ui/client/runtime`.
  */
 import { installGlobal } from './runtime.js'
 

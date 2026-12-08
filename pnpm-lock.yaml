@@ -80,7 +80,7 @@ importers:
       '@iconify-json/lucide':
         specifier: ^1.2.164
         version: 1.2.164
-      '@kore-ui/core':
+      '@izzyjs/ui':
         specifier: workspace:*
         version: link:../packages/core
       '@playwright/test':

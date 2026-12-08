@@ -3,17 +3,17 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Captures showcase screenshots (light + dark) into showcase/screenshots/.
- * Run with `pnpm --filter @kore-ui/showcase screenshots`.
+ * Run with `pnpm --filter @izzyjs/ui-showcase screenshots`.
  */
 const out = (name: string) => fileURLToPath(new URL(`../screenshots/${name}.png`, import.meta.url))
 
 async function open(page: Page, path: string, theme: 'light' | 'dark') {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${path}?theme=${theme}`)
-  await page.waitForFunction(() => customElements.get('kore-menu') && (window as any).Kore)
+  await page.waitForFunction(() => customElements.get('izzy-menu') && (window as any).Izzy)
   // the flash toast is fixed-position: dismiss it so it does not float over the page
   await page
-    .locator('kore-toaster [data-kore-part="close"]')
+    .locator('izzy-toaster [data-izzy-part="close"]')
     .first()
     .click({ timeout: 2000 })
     .catch(() => {})
@@ -43,7 +43,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.screenshot({ path: out(`overlay-menu-${theme}`) })
       await page.keyboard.press('Escape')
 
-      await page.locator('[data-kore-open="dialog-demo"]').first().click()
+      await page.locator('[data-izzy-open="dialog-demo"]').first().click()
       await page.waitForTimeout(250)
       await page.screenshot({ path: out(`overlay-dialog-${theme}`) })
       await page.keyboard.press('Escape')

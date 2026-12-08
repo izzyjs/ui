@@ -1,6 +1,6 @@
 /*
- * Kore UI component registry. Each entry lists the Edge templates it ships
- * (relative to `registry/kore/`), the entries it depends on and the custom
+ * Izzy UI component registry. Each entry lists the Edge templates it ships
+ * (relative to `registry/izzy/`), the entries it depends on and the custom
  * elements it needs at runtime.
  */
 import { fileURLToPath } from 'node:url'
@@ -10,9 +10,9 @@ export type Tier = 'free' | 'pro'
 export interface RegistryEntry {
   name: string
   description: string
-  /** `free` entries ship inside this package; `pro` entries are fetched from the Kore UI registry. */
+  /** `free` entries ship inside this package; `pro` entries are fetched from the Izzy UI registry. */
   tier: Tier
-  /** Edge templates (relative to `registry/kore/` for Free entries, to `componentsDir` once installed). */
+  /** Edge templates (relative to `registry/izzy/` for Free entries, to `componentsDir` once installed). */
   files: string[]
   deps: string[]
   elements: string[]
@@ -46,10 +46,10 @@ export const registry: RegistryEntry[] = [
   free('button', 'Pill button or link with tones, appearances, icons and loading state'),
   free('button-row', 'Joins buttons into a single group'),
   free('badge', 'Small pill label with tone, icon, status dot and remove button', {
-    elements: ['kore-dismiss'],
+    elements: ['izzy-dismiss'],
   }),
   free('alert', 'Inline or banner message with tone, icon, actions and dismiss', {
-    elements: ['kore-dismiss'],
+    elements: ['izzy-dismiss'],
   }),
   free('card', 'Surface with optional header, description and footer'),
   free('heading', 'Semantic heading with independent visual size'),
@@ -61,14 +61,14 @@ export const registry: RegistryEntry[] = [
   free('fieldset', 'Groups related fields with a legend and description'),
   free('input', 'Text input with icons, add-ons, clear, reveal and copy tools', {
     deps: ['form-field'],
-    elements: ['kore-field-tools'],
+    elements: ['izzy-field-tools'],
   }),
   free('input-group', 'Joins an input with buttons, selects and add-ons', {
     files: ['input-addon'],
   }),
   free('textarea', 'Multi-line input with autosize and counter', {
     deps: ['form-field'],
-    elements: ['kore-autosize'],
+    elements: ['izzy-autosize'],
   }),
   free('native-select', 'Styled native <select>', { deps: ['form-field'] }),
   free('checkbox', 'Single checkbox with indeterminate state'),
@@ -88,27 +88,27 @@ export const registry: RegistryEntry[] = [
       'menu-sub',
     ],
     deps: ['kbd', 'button'],
-    elements: ['kore-menu'],
+    elements: ['izzy-menu'],
   }),
-  free('popover', 'Non-modal floating panel anchored to a trigger', { elements: ['kore-popover'] }),
-  free('tooltip', 'Short description shown on hover and focus', { elements: ['kore-tooltip'] }),
+  free('popover', 'Non-modal floating panel anchored to a trigger', { elements: ['izzy-popover'] }),
+  free('tooltip', 'Short description shown on hover and focus', { elements: ['izzy-tooltip'] }),
   free('dialog', 'Modal dialog on native <dialog>', {
     files: ['dialog-trigger'],
     deps: ['button'],
-    elements: ['kore-dialog'],
+    elements: ['izzy-dialog'],
   }),
   free('confirm-dialog', 'Preset confirmation dialog', {
     deps: ['dialog', 'button'],
-    elements: ['kore-dialog'],
+    elements: ['izzy-dialog'],
   }),
-  free('toaster', 'Notification region for toasts', { elements: ['kore-toaster'] }),
+  free('toaster', 'Notification region for toasts', { elements: ['izzy-toaster'] }),
   free('tabs', 'Tabs with line, pill or boxed appearance', {
     files: ['tab-panel'],
-    elements: ['kore-tabs'],
+    elements: ['izzy-tabs'],
   }),
   free('accordion', 'Stack of disclosure sections', {
     files: ['accordion-item'],
-    elements: ['kore-accordion'],
+    elements: ['izzy-accordion'],
   }),
   free('breadcrumb', 'Breadcrumb trail', { files: ['breadcrumb-item'] }),
   free('pagination', 'Page navigation (links or Livewire)'),
@@ -119,9 +119,9 @@ export const registry: RegistryEntry[] = [
   free('skeleton', 'Loading placeholders'),
   free('spinner', 'Animated loading indicator'),
   free('empty-state', 'Centered empty state with actions'),
-  free('copy-button', 'Copy to clipboard button', { elements: ['kore-copy'] }),
+  free('copy-button', 'Copy to clipboard button', { elements: ['izzy-copy'] }),
 
-  /* Pro — fetched from the registry with a license key (`node ace kore:login`) */
+  /* Pro — fetched from the registry with a license key (`node ace izzy:login`) */
   pro('select', 'Custom listbox select: single/multiple, searchable, clearable', {
     files: ['select-option'],
     deps: ['form-field'],
@@ -213,7 +213,7 @@ export function resolveComponents(names: string[]): RegistryEntry[] {
         .map((item) => item.name)
         .join(', ')}`
     )
-    ;(error as any).code = 'E_UNKNOWN_KORE_COMPONENT'
+    ;(error as any).code = 'E_UNKNOWN_IZZY_COMPONENT'
     throw error
   }
 

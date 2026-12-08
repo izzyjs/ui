@@ -1,14 +1,14 @@
 /*
- * Tiny in-process HTTP server implementing the Kore UI registry API (PRO.md §3) for tests.
+ * Tiny in-process HTTP server implementing the Izzy UI registry API (PRO.md §3) for tests.
  */
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 
-export const VALID_KEY = 'kore_pro_0123456789abcdef0123456789abcdef'
-export const EXPIRED_KEY = 'kore_pro_ffffffffffffffffffffffffffffffff'
+export const VALID_KEY = 'izzy_pro_0123456789abcdef0123456789abcdef'
+export const EXPIRED_KEY = 'izzy_pro_ffffffffffffffffffffffffffffffff'
 
 const element = (name: string, tag: string) =>
-  `import { KoreElement, define } from '@kore-ui/core/client/runtime'\nclass El extends KoreElement {}\ndefine('${tag}', El)\n// ${name}\n`
+  `import { IzzyElement, define } from '@izzyjs/ui/client/runtime'\nclass El extends IzzyElement {}\ndefine('${tag}', El)\n// ${name}\n`
 
 export const PRO_ITEMS: Record<string, any> = {
   'calendar': {
@@ -20,12 +20,12 @@ export const PRO_ITEMS: Record<string, any> = {
       {
         path: 'calendar.edge',
         target: 'views',
-        content: '<div data-kore="calendar"></div>\n',
+        content: '<div data-izzy="calendar"></div>\n',
       },
       {
         path: 'elements/calendar.js',
         target: 'js',
-        content: element('calendar', 'kore-x-calendar'),
+        content: element('calendar', 'izzy-x-calendar'),
       },
     ],
   },
@@ -38,12 +38,12 @@ export const PRO_ITEMS: Record<string, any> = {
       {
         path: 'date-picker.edge',
         target: 'views',
-        content: '<div data-kore="date-picker"></div>\n',
+        content: '<div data-izzy="date-picker"></div>\n',
       },
       {
         path: 'elements/date-picker.js',
         target: 'js',
-        content: element('date-picker', 'kore-x-date-picker'),
+        content: element('date-picker', 'izzy-x-date-picker'),
       },
     ],
   },
@@ -56,10 +56,10 @@ export const PRO_ITEMS: Record<string, any> = {
       {
         path: 'select.edge',
         target: 'views',
-        content: '<div data-kore="select"></div>\n',
+        content: '<div data-izzy="select"></div>\n',
       },
       { path: 'select-option.edge', target: 'views', content: '<div role="option"></div>\n' },
-      { path: 'elements/select.js', target: 'js', content: element('select', 'kore-x-select') },
+      { path: 'elements/select.js', target: 'js', content: element('select', 'izzy-x-select') },
     ],
   },
   'stat': {

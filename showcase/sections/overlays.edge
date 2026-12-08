@@ -1,97 +1,97 @@
 <div id="overlays" class="scroll-mt-24 space-y-14">
-  <div class="border-b-[1.5px] border-kore-line pb-4">
-    <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI · Free</p>
-    @!kore.heading({ level: 2, size: 'xl', text: 'Overlays' })
+  <div class="border-b-[1.5px] border-izzy-line pb-4">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
+    @!izzy.heading({ level: 2, size: 'xl', text: 'Overlays' })
   </div>
 
-  @demo({ id: 'menu', title: 'Menu', description: 'APG menu button: arrow keys wrap, Home/End, type-ahead, Escape returns focus. Items support icons, shortcuts, danger tone, links, checkboxes, radios and nested submenus.', tag: '@kore.menu' })
+  @demo({ id: 'menu', title: 'Menu', description: 'APG menu button: arrow keys wrap, Home/End, type-ahead, Escape returns focus. Items support icons, shortcuts, danger tone, links, checkboxes, radios and nested submenus.', tag: '@izzy.menu' })
     <div class="flex flex-wrap items-start gap-4">
-      @kore.menu({ id: 'menu-actions', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Actions' })
-        @kore.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
+      @izzy.menu({ id: 'menu-actions', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Actions' })
+        @izzy.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
         Edit
         @end
-        @kore.menuItem({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
+        @izzy.menuItem({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
         Duplicate
         @end
-        @kore.menuItem({ icon: 'lucide:archive', value: 'archive', disabled: true })
+        @izzy.menuItem({ icon: 'lucide:archive', value: 'archive', disabled: true })
         Archive
         @end
-        @kore.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-          @kore.menuItem({ icon: 'lucide:mail', value: 'email' })
+        @izzy.menuSub({ label: 'Share', icon: 'lucide:share-2' })
+          @izzy.menuItem({ icon: 'lucide:mail', value: 'email' })
           Email link
           @end
-          @kore.menuItem({ icon: 'lucide:message-circle', value: 'message' })
+          @izzy.menuItem({ icon: 'lucide:message-circle', value: 'message' })
           Message
           @end
-          @kore.menuSub({ label: 'Export as', icon: 'lucide:download' })
-            @kore.menuItem({ value: 'pdf' })
+          @izzy.menuSub({ label: 'Export as', icon: 'lucide:download' })
+            @izzy.menuItem({ value: 'pdf' })
             PDF
             @end
-            @kore.menuItem({ value: 'csv' })
+            @izzy.menuItem({ value: 'csv' })
             CSV
             @end
           @end
         @end
-        @!kore.menuDivider()
-        @kore.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
+        @!izzy.menuDivider()
+        @izzy.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
         Delete
         @end
       @end
 
-      @kore.menu({ id: 'menu-view', trigger: 'View', icon: 'lucide:layout-grid', appearance: 'soft', label: 'View options' })
-        @!kore.menuLabel({ text: 'Show' })
-        @kore.menuCheck({ value: 'toolbar', checked: true })
+      @izzy.menu({ id: 'menu-view', trigger: 'View', icon: 'lucide:layout-grid', appearance: 'soft', label: 'View options' })
+        @!izzy.menuLabel({ text: 'Show' })
+        @izzy.menuCheck({ value: 'toolbar', checked: true })
         Toolbar
         @end
-        @kore.menuCheck({ value: 'sidebar' })
+        @izzy.menuCheck({ value: 'sidebar' })
         Sidebar
         @end
-        @!kore.menuDivider()
-        @kore.menuRadioGroup({ label: 'Density' })
-          @kore.menuRadio({ value: 'compact' })
+        @!izzy.menuDivider()
+        @izzy.menuRadioGroup({ label: 'Density' })
+          @izzy.menuRadio({ value: 'compact' })
           Compact
           @end
-          @kore.menuRadio({ value: 'comfortable', checked: true })
+          @izzy.menuRadio({ value: 'comfortable', checked: true })
           Comfortable
           @end
-          @kore.menuRadio({ value: 'spacious' })
+          @izzy.menuRadio({ value: 'spacious' })
           Spacious
           @end
         @end
       @end
 
-      @kore.menu({ id: 'menu-account', placement: 'bottom-end', label: 'Account' })
+      @izzy.menu({ id: 'menu-account', placement: 'bottom-end', label: 'Account' })
         @slot('trigger')
-          <button type="button" class="flex w-64 items-center gap-3 rounded-kore-control border-[1.5px] border-kore-line bg-kore-surface p-2 text-start hover:bg-kore-sunken">
-            @!kore.avatar({ name: 'Amélie Laurent', size: 'sm' })
-            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-kore-ink">Amélie Laurent</span><span class="block truncate text-xs text-kore-ink-soft">amelie@kore.dev</span></span>
-            {{ svg('lucide:chevrons-up-down', { class: 'size-4 text-kore-ink-soft', 'aria-hidden': 'true' }) }}
+          <button type="button" class="flex w-64 items-center gap-3 rounded-izzy-control border-[1.5px] border-izzy-line bg-izzy-surface p-2 text-start hover:bg-izzy-sunken">
+            @!izzy.avatar({ name: 'Amélie Laurent', size: 'sm' })
+            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-izzy-ink">Amélie Laurent</span><span class="block truncate text-xs text-izzy-ink-soft">amelie@izzy.dev</span></span>
+            {{ svg('lucide:chevrons-up-down', { class: 'size-4 text-izzy-ink-soft', 'aria-hidden': 'true' }) }}
           </button>
         @end
-        @kore.menuItem({ icon: 'lucide:user', href: '#menu' })
+        @izzy.menuItem({ icon: 'lucide:user', href: '#menu' })
         Profile
         @end
-        @kore.menuItem({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
+        @izzy.menuItem({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
         Settings
         @end
-        @!kore.menuDivider()
-        @kore.menuItem({ icon: 'lucide:log-out' })
+        @!izzy.menuDivider()
+        @izzy.menuItem({ icon: 'lucide:log-out' })
         Sign out
         @end
       @end
 
-      @kore.menu({ icon: 'lucide:ellipsis', appearance: 'plain', label: 'More actions' })
-        @kore.menuItem({ icon: 'lucide:pin' })
+      @izzy.menu({ icon: 'lucide:ellipsis', appearance: 'plain', label: 'More actions' })
+        @izzy.menuItem({ icon: 'lucide:pin' })
         Pin
         @end
-        @kore.menuItem({ icon: 'lucide:bell-off' })
+        @izzy.menuItem({ icon: 'lucide:bell-off' })
         Mute
         @end
       @end
     </div>
-    <p class="mt-5 text-sm text-kore-ink-soft">Last selection: <output id="menu-output" class="font-semibold text-kore-ink">—</output></p>
+    <p class="mt-5 text-sm text-izzy-ink-soft">Last selection: <output id="menu-output" class="font-semibold text-izzy-ink">—</output></p>
     <script>
-      document.addEventListener('kore:select', function (event) {
+      document.addEventListener('izzy:select', function (event) {
         if (event.target.closest && event.target.closest('#menu-actions, #menu-view')) {
           var detail = event.detail || {}
           document.getElementById('menu-output').textContent = detail.value + (detail.checked === undefined ? '' : detail.checked ? ' ✓' : ' ✗')
@@ -101,99 +101,99 @@
   @end
 
   <div class="grid gap-14 lg:grid-cols-2">
-    @demo({ id: 'popover', title: 'Popover', description: 'Non-modal panel anchored to its trigger; focus moves inside, Escape or an outside click closes it.', tag: '@kore.popover' })
+    @demo({ id: 'popover', title: 'Popover', description: 'Non-modal panel anchored to its trigger; focus moves inside, Escape or an outside click closes it.', tag: '@izzy.popover' })
       <div class="flex flex-wrap gap-3">
-        @kore.popover({ id: 'popover-demo', title: 'Share this document', placement: 'bottom-start', width: 'w-80' })
+        @izzy.popover({ id: 'popover-demo', title: 'Share this document', placement: 'bottom-start', width: 'w-80' })
           @slot('trigger')
-            @kore.button({ appearance: 'outline', iconStart: 'lucide:share-2' })
+            @izzy.button({ appearance: 'outline', iconStart: 'lucide:share-2' })
             Share
             @end
           @end
-          <p class="mb-3 text-kore-ink-soft">Anyone with the link can view.</p>
-          @!kore.input({ value: 'https://kore.dev/d/8f2k', readonly: true, copyable: true, 'aria-label': 'Share link', size: 'sm' })
+          <p class="mb-3 text-izzy-ink-soft">Anyone with the link can view.</p>
+          @!izzy.input({ value: 'https://izzy.dev/d/8f2k', readonly: true, copyable: true, 'aria-label': 'Share link', size: 'sm' })
         @end
-        @kore.popover({ placement: 'top-center', label: 'Quick tip', width: 'w-64' })
+        @izzy.popover({ placement: 'top-center', label: 'Quick tip', width: 'w-64' })
           @slot('trigger')
-            @!kore.button({ appearance: 'soft', iconOnly: true, iconStart: 'lucide:lightbulb', 'aria-label': 'Show tip' })
+            @!izzy.button({ appearance: 'soft', iconOnly: true, iconStart: 'lucide:lightbulb', 'aria-label': 'Show tip' })
           @end
-          <p class="text-kore-ink-soft">Popovers flip and shift to stay inside the viewport.</p>
+          <p class="text-izzy-ink-soft">Popovers flip and shift to stay inside the viewport.</p>
         @end
       </div>
     @end
 
-    @demo({ id: 'tooltip', title: 'Tooltip', description: 'Shown after 150 ms on hover or immediately on focus; Escape hides it. Linked with aria-describedby.', tag: '@kore.tooltip' })
+    @demo({ id: 'tooltip', title: 'Tooltip', description: 'Shown after 150 ms on hover or immediately on focus; Escape hides it. Linked with aria-describedby.', tag: '@izzy.tooltip' })
       <div class="flex flex-wrap items-center gap-3">
-        @kore.tooltip({ id: 'tooltip-save', text: 'Save changes', shortcut: '⌘S' })
-          @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:save', 'aria-label': 'Save' })
+        @izzy.tooltip({ id: 'tooltip-save', text: 'Save changes', shortcut: '⌘S' })
+          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:save', 'aria-label': 'Save' })
         @end
-        @kore.tooltip({ text: 'Shown below', placement: 'bottom' })
-          @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-down', 'aria-label': 'Bottom tooltip' })
+        @izzy.tooltip({ text: 'Shown below', placement: 'bottom' })
+          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-down', 'aria-label': 'Bottom tooltip' })
         @end
-        @kore.tooltip({ text: 'Shown at the end', placement: 'right' })
-          @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-right', 'aria-label': 'Right tooltip' })
+        @izzy.tooltip({ text: 'Shown at the end', placement: 'right' })
+          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-right', 'aria-label': 'Right tooltip' })
         @end
-        @kore.tooltip({ text: 'Tooltips work on any focusable element' })
-          @!kore.link({ href: '#tooltip', text: 'Hover this link' })
+        @izzy.tooltip({ text: 'Tooltips work on any focusable element' })
+          @!izzy.link({ href: '#tooltip', text: 'Hover this link' })
         @end
       </div>
     @end
   </div>
 
-  @demo({ id: 'dialog', title: 'Dialog', description: 'Native <dialog> with showModal(): focus is trapped by the browser, restored on close, page scroll is locked. Open from a trigger, data-kore-open, Kore.dialog.open(id) or a window event.', tag: '@kore.dialog' })
+  @demo({ id: 'dialog', title: 'Dialog', description: 'Native <dialog> with showModal(): focus is trapped by the browser, restored on close, page scroll is locked. Open from a trigger, data-izzy-open, Izzy.dialog.open(id) or a window event.', tag: '@izzy.dialog' })
     <div class="flex flex-wrap gap-3">
-      @kore.dialogTrigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
+      @izzy.dialogTrigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
       Invite people
       @end
-      @kore.dialogTrigger({ target: 'dialog-persistent', appearance: 'outline' })
+      @izzy.dialogTrigger({ target: 'dialog-persistent', appearance: 'outline' })
       Persistent dialog
       @end
-      @kore.button({ appearance: 'outline', id: 'dialog-js', onclick: "Kore.dialog.open('dialog-sm')" })
-      Kore.dialog.open()
+      @izzy.button({ appearance: 'outline', id: 'dialog-js', onclick: "Izzy.dialog.open('dialog-sm')" })
+      Izzy.dialog.open()
       @end
-      @kore.dialogTrigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
+      @izzy.dialogTrigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
       Delete project
       @end
     </div>
-    <p class="mt-5 text-sm text-kore-ink-soft">Confirm result: <output id="confirm-output" class="font-semibold text-kore-ink">—</output></p>
+    <p class="mt-5 text-sm text-izzy-ink-soft">Confirm result: <output id="confirm-output" class="font-semibold text-izzy-ink">—</output></p>
 
-    @kore.dialog({ id: 'dialog-demo', title: 'Invite people', description: 'Teammates get an email with a link to join this workspace.' })
+    @izzy.dialog({ id: 'dialog-demo', title: 'Invite people', description: 'Teammates get an email with a link to join this workspace.' })
       <div class="flex flex-col gap-4">
-        @!kore.input({ id: 'invite-email', label: 'Email addresses', placeholder: 'name@company.com', iconStart: 'lucide:mail' })
-        @!kore.nativeSelect({ label: 'Role', name: 'invite_role', value: 'editor', options: [{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }, { value: 'admin', label: 'Admin' }] })
+        @!izzy.input({ id: 'invite-email', label: 'Email addresses', placeholder: 'name@company.com', iconStart: 'lucide:mail' })
+        @!izzy.nativeSelect({ label: 'Role', name: 'invite_role', value: 'editor', options: [{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }, { value: 'admin', label: 'Admin' }] })
       </div>
       @slot('footer')
-        @kore.button({ appearance: 'outline', 'data-kore-close': 'dialog-demo' })
+        @izzy.button({ appearance: 'outline', 'data-izzy-close': 'dialog-demo' })
         Cancel
         @end
-        @kore.button({ tone: 'brand', 'data-kore-close': 'dialog-demo', iconStart: 'lucide:send' })
+        @izzy.button({ tone: 'brand', 'data-izzy-close': 'dialog-demo', iconStart: 'lucide:send' })
         Send invites
         @end
       @end
     @end
 
-    @kore.dialog({ id: 'dialog-persistent', title: 'Unsaved changes', description: 'This dialog ignores Escape and backdrop clicks; use a button to close it.', persistent: true, closable: false, size: 'sm' })
+    @izzy.dialog({ id: 'dialog-persistent', title: 'Unsaved changes', description: 'This dialog ignores Escape and backdrop clicks; use a button to close it.', persistent: true, closable: false, size: 'sm' })
       @slot('footer')
-        @kore.button({ tone: 'brand', 'data-kore-close': 'dialog-persistent' })
+        @izzy.button({ tone: 'brand', 'data-izzy-close': 'dialog-persistent' })
         Got it
         @end
       @end
     @end
 
-    @kore.dialog({ id: 'dialog-sm', title: 'Opened from JavaScript', size: 'sm' })
-      <p class="text-kore-ink-soft">Call <code class="rounded bg-kore-sunken px-1.5 py-0.5 text-kore-ink">Kore.dialog.open('dialog-sm')</code> or dispatch <code class="rounded bg-kore-sunken px-1.5 py-0.5 text-kore-ink">kore:dialog-open</code> on window — handy from Livewire.</p>
+    @izzy.dialog({ id: 'dialog-sm', title: 'Opened from JavaScript', size: 'sm' })
+      <p class="text-izzy-ink-soft">Call <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">Izzy.dialog.open('dialog-sm')</code> or dispatch <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">izzy:dialog-open</code> on window — handy from Livewire.</p>
     @end
 
-    @!kore.confirmDialog({ id: 'confirm-delete', title: 'Delete “Website redesign”?', message: 'This permanently removes the project, its 24 tasks and all files. This cannot be undone.', confirmLabel: 'Delete project', onclick: "document.getElementById('confirm-output').textContent = 'confirmed'" })
+    @!izzy.confirmDialog({ id: 'confirm-delete', title: 'Delete “Website redesign”?', message: 'This permanently removes the project, its 24 tasks and all files. This cannot be undone.', confirmLabel: 'Delete project', onclick: "document.getElementById('confirm-output').textContent = 'confirmed'" })
   @end
 
-  @demo({ id: 'toaster', title: 'Toaster', description: 'Kore.toast(message, { tone, title, duration }) or a kore:toast window event (Livewire: $this->dispatch(\'kore:toast\', …)). Toasts pause while hovered or focused, max 5. The first toast came from the server flash.', tag: '@kore.toaster' })
+  @demo({ id: 'toaster', title: 'Toaster', description: 'Izzy.toast(message, { tone, title, duration }) or a izzy:toast window event (Livewire: $this->dispatch(\'izzy:toast\', …)). Toasts pause while hovered or focused, max 5. The first toast came from the server flash.', tag: '@izzy.toaster' })
     <div id="toast-buttons" class="flex flex-wrap gap-3">
       @each(toast in [{ tone: 'neutral', title: 'Reminder', message: 'Stand-up starts in 10 minutes.' }, { tone: 'brand', title: 'New feature', message: 'Command palette is now available.' }, { tone: 'danger', title: 'Payment failed', message: 'Check your card details and try again.' }, { tone: 'success', title: 'Saved', message: 'Your changes were saved.' }, { tone: 'warning', title: 'Storage almost full', message: 'You have used 92% of your plan.' }, { tone: 'info', title: 'Heads up', message: 'Maintenance is scheduled for Sunday.' }])
-      @kore.button({ appearance: 'outline', 'data-tone': toast.tone, onclick: "Kore.toast('" + toast.message + "', { tone: '" + toast.tone + "', title: '" + toast.title + "' })" })
+      @izzy.button({ appearance: 'outline', 'data-tone': toast.tone, onclick: "Izzy.toast('" + toast.message + "', { tone: '" + toast.tone + "', title: '" + toast.title + "' })" })
       {{ toast.tone.charAt(0).toUpperCase() + toast.tone.slice(1) }}
       @end
       @end
-      <button type="button" x-data x-on:click="$dispatch('kore:toast', { message: 'Dispatched from Alpine', tone: 'brand' })" class="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold text-kore-brand-text hover:bg-kore-brand-soft">Alpine $dispatch</button>
+      <button type="button" x-data x-on:click="$dispatch('izzy:toast', { message: 'Dispatched from Alpine', tone: 'brand' })" class="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold text-izzy-brand-text hover:bg-izzy-brand-soft">Alpine $dispatch</button>
     </div>
   @end
 

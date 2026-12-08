@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../packages/core/css/kore.css";
+@import "../packages/core/css/izzy.css";
 
 @source "../packages/core/registry";
 @source "./showcase.edge";

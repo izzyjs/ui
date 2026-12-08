@@ -1,5 +1,5 @@
 /*
- * Minimal client for the Kore UI registry HTTP API (see PRO.md §3).
+ * Minimal client for the Izzy UI registry HTTP API (see PRO.md §3).
  * Error messages are written for humans and never contain the license key.
  */
 import type { Tier } from './registry.js'
@@ -37,12 +37,12 @@ export interface VerifyResult {
 }
 
 export type RegistryErrorCode =
-  | 'E_KORE_UNAUTHORIZED'
-  | 'E_KORE_NOT_FOUND'
-  | 'E_KORE_RATE_LIMITED'
-  | 'E_KORE_NETWORK'
-  | 'E_KORE_HTTP'
-  | 'E_KORE_INVALID_RESPONSE'
+  | 'E_IZZY_UNAUTHORIZED'
+  | 'E_IZZY_NOT_FOUND'
+  | 'E_IZZY_RATE_LIMITED'
+  | 'E_IZZY_NETWORK'
+  | 'E_IZZY_HTTP'
+  | 'E_IZZY_INVALID_RESPONSE'
 
 export class RegistryError extends Error {
   constructor(
@@ -72,7 +72,7 @@ export class RegistryClient {
     if (!body || !Array.isArray(body.items)) {
       throw new RegistryError(
         `Unexpected response from ${this.baseUrl} (registry index)`,
-        'E_KORE_INVALID_RESPONSE'
+        'E_IZZY_INVALID_RESPONSE'
       )
     }
     return body
@@ -84,7 +84,7 @@ export class RegistryClient {
     if (!body || body.name !== name || !Array.isArray(body.files) || !Array.isArray(body.deps)) {
       throw new RegistryError(
         `Unexpected response from ${this.baseUrl} for Pro component "${name}"`,
-        'E_KORE_INVALID_RESPONSE'
+        'E_IZZY_INVALID_RESPONSE'
       )
     }
     return body
@@ -103,7 +103,7 @@ export class RegistryClient {
     if (!body || body.ok !== true || !body.user) {
       throw new RegistryError(
         `Unexpected response from ${this.baseUrl} (auth verify)`,
-        'E_KORE_INVALID_RESPONSE'
+        'E_IZZY_INVALID_RESPONSE'
       )
     }
     return body
@@ -127,8 +127,8 @@ export class RegistryClient {
     } catch (error) {
       const cause = (error as any)?.cause?.code ?? (error as Error)?.name ?? 'unknown error'
       throw new RegistryError(
-        `Could not reach the Kore UI registry at ${this.baseUrl} (${cause}). Check your connection or the registryUrl setting.`,
-        'E_KORE_NETWORK'
+        `Could not reach the Izzy UI registry at ${this.baseUrl} (${cause}). Check your connection or the registryUrl setting.`,
+        'E_IZZY_NETWORK'
       )
     }
 
@@ -142,7 +142,7 @@ export class RegistryClient {
       if (body === null) {
         throw new RegistryError(
           `Invalid JSON returned by ${this.baseUrl}${path}`,
-          'E_KORE_INVALID_RESPONSE'
+          'E_IZZY_INVALID_RESPONSE'
         )
       }
       return body
@@ -150,7 +150,7 @@ export class RegistryClient {
     if (response.status === 401 || response.status === 403) {
       throw new RegistryError(
         `The registry rejected your license key${detail}. It may be invalid, revoked or expired.`,
-        'E_KORE_UNAUTHORIZED',
+        'E_IZZY_UNAUTHORIZED',
         response.status
       )
     }
@@ -159,20 +159,20 @@ export class RegistryClient {
         item
           ? `Pro component "${item}" was not found in the registry${detail}`
           : `Not found: ${path}${detail}`,
-        'E_KORE_NOT_FOUND',
+        'E_IZZY_NOT_FOUND',
         404
       )
     }
     if (response.status === 429) {
       throw new RegistryError(
-        'Too many requests to the Kore UI registry. Wait a minute and try again.',
-        'E_KORE_RATE_LIMITED',
+        'Too many requests to the Izzy UI registry. Wait a minute and try again.',
+        'E_IZZY_RATE_LIMITED',
         429
       )
     }
     throw new RegistryError(
-      `The Kore UI registry answered HTTP ${response.status}${detail}`,
-      'E_KORE_HTTP',
+      `The Izzy UI registry answered HTTP ${response.status}${detail}`,
+      'E_IZZY_HTTP',
       response.status
     )
   }

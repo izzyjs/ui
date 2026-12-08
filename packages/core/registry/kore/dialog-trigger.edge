@@ -1,8 +1,0 @@
-{{--
-  Kore UI · dialog-trigger
-  Button that opens a dialog / drawer by id (data-kore-open). Props: target (dialog id) + every `button` prop
-  Slots: main (label)
---}}
-@kore.button(Object.assign({}, $props.except(['target']).all(), { 'data-kore-open': $props.get('target'), 'aria-haspopup': 'dialog' }))
-  {{{ await $slots.main() }}}
-@end

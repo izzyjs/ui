@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-/** Records input/change (and kore:*) events fired on the elements matching `selector`. */
+/** Records input/change (and izzy:*) events fired on the elements matching `selector`. */
 export async function recordEvents(page: Page, selector: string, types = ['input', 'change']) {
   await page.evaluate(
     ({ selector, types }) => {

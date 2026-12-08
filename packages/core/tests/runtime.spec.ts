@@ -8,12 +8,12 @@ const dom = parseHTML('<!doctype html><html><head></head><body></body></html>')
 const runtime = await import('../client/runtime.js')
 
 /**
- * The runtime is a public contract shared with Kore UI Pro (PRO.md §2):
+ * The runtime is a public contract shared with Izzy UI Pro (PRO.md §2):
  * removing or renaming an export is a breaking change.
  */
 const PUBLIC_API = [
-  'KoreElement',
-  'KoreFormElement',
+  'IzzyElement',
+  'IzzyFormElement',
   'RUNTIME_VERSION',
   'adoptStyles',
   'boolAttr',
@@ -45,9 +45,9 @@ test.group('client runtime', () => {
       assert.isFunction((runtime as any)[name], name)
   })
 
-  test('KoreFormElement extends KoreElement and is form-associated', ({ assert }) => {
-    assert.isTrue(Object.prototype.isPrototypeOf.call(runtime.KoreElement, runtime.KoreFormElement))
-    assert.isTrue((runtime.KoreFormElement as any).formAssociated)
+  test('IzzyFormElement extends IzzyElement and is form-associated', ({ assert }) => {
+    assert.isTrue(Object.prototype.isPrototypeOf.call(runtime.IzzyElement, runtime.IzzyFormElement))
+    assert.isTrue((runtime.IzzyFormElement as any).formAssociated)
   })
 
   test('helpers: attributes, ids, placement', ({ assert }) => {
@@ -64,10 +64,10 @@ test.group('client runtime', () => {
   test('adoptStyles injects one <style> per key inside @layer base', ({ assert }) => {
     assert.isNull(runtime.adoptStyles('x', 'a{}'))
     const doc = dom.document as unknown as Document
-    const first = runtime.adoptStyles('kore-test', 'kore-test { display: block }', doc)
-    const again = runtime.adoptStyles('kore-test', 'ignored', doc)
+    const first = runtime.adoptStyles('izzy-test', 'izzy-test { display: block }', doc)
+    const again = runtime.adoptStyles('izzy-test', 'ignored', doc)
     assert.strictEqual(first, again)
-    assert.lengthOf(doc.head.querySelectorAll('style[data-kore-styles="kore-test"]'), 1)
+    assert.lengthOf(doc.head.querySelectorAll('style[data-izzy-styles="izzy-test"]'), 1)
     assert.include(first!.textContent!, '@layer base {')
   })
 

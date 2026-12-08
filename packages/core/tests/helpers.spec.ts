@@ -15,31 +15,31 @@ import {
   values,
 } from '../src/helpers.js'
 
-test.group('$kore helpers', () => {
+test.group('$izzy helpers', () => {
   test('cx filters falsy values and merges tailwind conflicts', ({ assert }) => {
     assert.equal(cx('px-2 py-1', false, null, undefined, '', 'px-4'), 'py-1 px-4')
     assert.equal(cx(['a', ['b', { c: true, d: false }]]), 'a b c')
-    assert.equal(cx('rounded-kore-control', 'rounded-full'), 'rounded-full')
-    assert.equal(cx('shadow-kore-raised', 'shadow-none'), 'shadow-none')
-    assert.equal(cx('text-sm text-kore-ink', 'text-kore-brand'), 'text-sm text-kore-brand')
+    assert.equal(cx('rounded-izzy-control', 'rounded-full'), 'rounded-full')
+    assert.equal(cx('shadow-izzy-raised', 'shadow-none'), 'shadow-none')
+    assert.equal(cx('text-sm text-izzy-ink', 'text-izzy-brand'), 'text-sm text-izzy-brand')
     assert.equal(cx(), '')
   })
 
   test('tv builds variants with tailwind-merge', ({ assert }) => {
     const button = tv({
-      base: 'px-4 rounded-kore-control',
+      base: 'px-4 rounded-izzy-control',
       variants: { size: { sm: 'px-2' }, pill: { true: 'rounded-full' } },
     })
     assert.equal(button({ size: 'sm', pill: true }), 'px-2 rounded-full')
-    assert.equal(button({ class: 'px-8' }), 'rounded-kore-control px-8')
+    assert.equal(button({ class: 'px-8' }), 'rounded-izzy-control px-8')
   })
 
   test('id returns a prefixed random id, unique per call', ({ assert }) => {
-    const a = id('kore-field')
-    const b = id('kore-field')
-    assert.match(a, /^kore-field-[0-9a-f]{6}$/)
+    const a = id('izzy-field')
+    const b = id('izzy-field')
+    assert.match(a, /^izzy-field-[0-9a-f]{6}$/)
     assert.notEqual(a, b)
-    assert.match(id(), /^kore-[0-9a-f]{6}$/)
+    assert.match(id(), /^izzy-[0-9a-f]{6}$/)
   })
 
   test('bool parses template booleans', ({ assert }) => {

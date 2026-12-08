@@ -1,5 +1,5 @@
 /**
- * `window.Kore` global API + declarative `data-kore-open` / `data-kore-close` triggers.
+ * `window.Izzy` global API + declarative `data-izzy-open` / `data-izzy-close` triggers.
  */
 export interface ToastOptions {
   tone?: 'neutral' | 'brand' | 'danger' | 'success' | 'warning' | 'info'
@@ -7,7 +7,7 @@ export interface ToastOptions {
   duration?: number
 }
 
-export interface KoreApi {
+export interface IzzyApi {
   version: string
   dialog: { open(id: string): void; close(id: string): void }
   toast(message: string, options?: ToastOptions): void
@@ -15,47 +15,47 @@ export interface KoreApi {
 
 declare global {
   interface Window {
-    Kore: KoreApi
+    Izzy: IzzyApi
   }
 }
 
-const KEY = Symbol.for('kore.global')
+const KEY = Symbol.for('izzy.global')
 
-export function installGlobal(): KoreApi {
+export function installGlobal(): IzzyApi {
   const w = window as any
-  if (w[KEY]) return w.Kore
+  if (w[KEY]) return w.Izzy
   w[KEY] = true
 
-  const api: KoreApi = {
+  const api: IzzyApi = {
     version: '0.2.0',
     dialog: {
       open: (id: string) =>
-        window.dispatchEvent(new CustomEvent('kore:dialog-open', { detail: { id } })),
+        window.dispatchEvent(new CustomEvent('izzy:dialog-open', { detail: { id } })),
       close: (id: string) =>
-        window.dispatchEvent(new CustomEvent('kore:dialog-close', { detail: { id } })),
+        window.dispatchEvent(new CustomEvent('izzy:dialog-close', { detail: { id } })),
     },
     toast: (message: string, options: ToastOptions = {}) =>
-      window.dispatchEvent(new CustomEvent('kore:toast', { detail: { message, ...options } })),
+      window.dispatchEvent(new CustomEvent('izzy:toast', { detail: { message, ...options } })),
   }
-  w.Kore = Object.assign(w.Kore ?? {}, api)
+  w.Izzy = Object.assign(w.Izzy ?? {}, api)
 
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null
     if (!target?.closest) return
-    const opener = target.closest('[data-kore-open]')
+    const opener = target.closest('[data-izzy-open]')
     if (opener) {
       event.preventDefault()
-      api.dialog.open(opener.getAttribute('data-kore-open')!)
+      api.dialog.open(opener.getAttribute('data-izzy-open')!)
       return
     }
-    const closer = target.closest('[data-kore-close]')
+    const closer = target.closest('[data-izzy-close]')
     if (closer) {
       const id =
-        closer.getAttribute('data-kore-close') ||
-        closer.closest('kore-dialog')?.getAttribute('id') ||
+        closer.getAttribute('data-izzy-close') ||
+        closer.closest('izzy-dialog')?.getAttribute('id') ||
         ''
       if (id) api.dialog.close(id)
     }
   })
-  return w.Kore
+  return w.Izzy
 }

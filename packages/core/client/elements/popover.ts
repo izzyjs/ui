@@ -1,5 +1,5 @@
 import {
-  KoreElement,
+  IzzyElement,
   define,
   ensureId,
   resolveTrigger,
@@ -9,10 +9,10 @@ import {
 } from '../runtime.js'
 
 /**
- * <kore-popover placement="bottom-center"> — non-modal disclosure panel anchored to its trigger.
+ * <izzy-popover placement="bottom-center"> — non-modal disclosure panel anchored to its trigger.
  * Parts: trigger, panel, close (optional).
  */
-export class KorePopover extends KoreElement {
+export class IzzyPopover extends IzzyElement {
   static get observedAttributes() {
     return ['open']
   }
@@ -34,7 +34,7 @@ export class KorePopover extends KoreElement {
     const trigger = this.trigger
     const panel = this.panel
     if (trigger && panel) {
-      trigger.setAttribute('aria-controls', ensureId(panel, 'kore-popover'))
+      trigger.setAttribute('aria-controls', ensureId(panel, 'izzy-popover'))
       if (!trigger.hasAttribute('aria-expanded')) trigger.setAttribute('aria-expanded', 'false')
     }
     trigger?.addEventListener('click', () => (this.isOpen ? this.hide(false) : this.show()), {
@@ -54,7 +54,7 @@ export class KorePopover extends KoreElement {
     this.addEventListener(
       'click',
       (event) => {
-        if ((event.target as Element).closest('[data-kore-part="close"]')) this.hide(true)
+        if ((event.target as Element).closest('[data-izzy-part="close"]')) this.hide(true)
       },
       { signal }
     )
@@ -101,7 +101,7 @@ export class KorePopover extends KoreElement {
       const first = focusables(panel)[0]
       if (first) first.focus()
     }
-    this.emit('kore:open')
+    this.emit('izzy:open')
   }
 
   hide(focusTrigger: boolean) {
@@ -111,7 +111,7 @@ export class KorePopover extends KoreElement {
     this.trigger?.setAttribute('aria-expanded', 'false')
     this.reflect(false)
     if (focusTrigger) this.trigger?.focus()
-    this.emit('kore:close')
+    this.emit('izzy:close')
   }
 
   protected reflect(open: boolean) {
@@ -121,4 +121,4 @@ export class KorePopover extends KoreElement {
   }
 }
 
-define('kore-popover', KorePopover)
+define('izzy-popover', IzzyPopover)

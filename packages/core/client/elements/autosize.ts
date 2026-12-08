@@ -1,11 +1,11 @@
-import { KoreElement, define } from '../runtime.js'
+import { IzzyElement, define } from '../runtime.js'
 
 /**
- * <kore-autosize max-rows="8"> — grows the wrapped <textarea> with its content and keeps an
- * optional `[data-kore-part=count]` character counter up to date. `data-kore-grow="false"` keeps
+ * <izzy-autosize max-rows="8"> — grows the wrapped <textarea> with its content and keeps an
+ * optional `[data-izzy-part=count]` character counter up to date. `data-izzy-grow="false"` keeps
  * only the counter.
  */
-export class KoreAutosize extends KoreElement {
+export class IzzyAutosize extends IzzyElement {
   #observer?: ResizeObserver
   #width = 0
 
@@ -34,9 +34,9 @@ export class KoreAutosize extends KoreElement {
   update() {
     const textarea = this.textarea
     if (!textarea) return
-    const count = this.querySelector('[data-kore-part="count"]')
+    const count = this.querySelector('[data-izzy-part="count"]')
     if (count) count.textContent = String(textarea.value.length)
-    if (this.getAttribute('data-kore-grow') === 'false') return
+    if (this.getAttribute('data-izzy-grow') === 'false') return
 
     const style = getComputedStyle(textarea)
     const lineHeight =
@@ -62,4 +62,4 @@ export class KoreAutosize extends KoreElement {
   }
 }
 
-define('kore-autosize', KoreAutosize)
+define('izzy-autosize', IzzyAutosize)
