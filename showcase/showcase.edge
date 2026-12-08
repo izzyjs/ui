@@ -25,7 +25,7 @@
         </span>
         Izzy UI
       </a>
-      @izzy.badge({ tone: 'brand', size: 'sm' })
+      @ui.badge({ tone: 'brand', size: 'sm' })
       v0.2
       @end
       <nav aria-label="Primary" class="ms-auto hidden items-center gap-1 md:flex">
@@ -49,14 +49,14 @@
         {{ svg('lucide:flame', { class: 'size-3.5', 'aria-hidden': 'true' }) }}
         AdonisJS · Edge · Livewire · Web Components
       </p>
-      @!izzy.heading({ level: 1, size: '2xl', text: 'Warm, rounded components for AdonisJS', class: 'max-w-3xl' })
-      @!izzy.text({ size: 'lg', tone: 'soft', class: 'mt-4 max-w-2xl', text: 'Izzy UI is a free, MIT-licensed copy-into-your-app kit of Edge templates, a dependency-free set of izzy-* custom elements and one CSS file of design tokens. Every page below is rendered with the real templates.' })
+      @!ui.heading({ level: 1, size: '2xl', text: 'Warm, rounded components for AdonisJS', class: 'max-w-3xl' })
+      @!ui.text({ size: 'lg', tone: 'soft', class: 'mt-4 max-w-2xl', text: 'Izzy UI is a free, MIT-licensed copy-into-your-app kit of Edge templates, a dependency-free set of izzy-* custom elements and one CSS file of design tokens. Every page below is rendered with the real templates.' })
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        @izzy.button({ tone: 'brand', size: 'lg', iconEnd: 'lucide:arrow-right', href: '#forms' })
+        @ui.button({ tone: 'brand', size: 'lg', iconEnd: 'lucide:arrow-right', href: '#forms' })
         Explore components
         @end
-        @izzy.button({ appearance: 'outline', size: 'lg', iconStart: 'lucide:terminal' })
-        node ace izzy:add --all
+        @ui.button({ appearance: 'outline', size: 'lg', iconStart: 'lucide:terminal' })
+        node ace ui:add --all
         @end
       </div>
     </div>
@@ -70,12 +70,12 @@
 
       <section id="pro" aria-labelledby="pro-heading" class="scroll-mt-24 rounded-izzy-card border-[1.5px] border-izzy-line bg-izzy-surface p-8 shadow-izzy-raised">
         <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI Pro</p>
-        @!izzy.heading({ level: 2, size: 'xl', text: 'Need more? Pro components install with the same CLI', id: 'pro-heading' })
-        @!izzy.text({ tone: 'soft', class: 'mt-3 max-w-3xl', text: 'Select, combobox, command palette, date & time pickers, calendar, rich-text editor, charts, data tables, sliders, OTP, file drop, colour picker, carousel, drawers, sidebar & app shell, and more. They build on the same runtime as the Free elements.' })
-        <pre class="mt-5 overflow-x-auto rounded-izzy-control bg-izzy-sunken p-4 text-sm text-izzy-ink"><code>node ace izzy:login
-node ace izzy:add select date-picker</code></pre>
+        @!ui.heading({ level: 2, size: 'xl', text: 'Need more? Pro components install with the same CLI', id: 'pro-heading' })
+        @!ui.text({ tone: 'soft', class: 'mt-3 max-w-3xl', text: 'Select, combobox, command palette, date & time pickers, calendar, rich-text editor, charts, data tables, sliders, OTP, file drop, colour picker, carousel, drawers, sidebar & app shell, and more. They build on the same runtime as the Free elements.' })
+        <pre class="mt-5 overflow-x-auto rounded-izzy-control bg-izzy-sunken p-4 text-sm text-izzy-ink"><code>node ace ui:login
+node ace ui:add select date-picker</code></pre>
         <div class="mt-5">
-          @izzy.button({ href: 'https://ui.izzyjs.com/pricing', appearance: 'outline', iconEnd: 'lucide:arrow-up-right' })
+          @ui.button({ href: 'https://ui.izzyjs.com/pricing', appearance: 'outline', iconEnd: 'lucide:arrow-up-right' })
           See Izzy UI Pro
           @end
         </div>
@@ -83,7 +83,7 @@ node ace izzy:add select date-picker</code></pre>
     </div>
   </main>
 
-  @!izzy.toaster()
+  @!ui.toaster()
 
   <footer class="border-t-[1.5px] border-izzy-line py-10 text-center text-sm text-izzy-ink-soft">
     Izzy UI · MIT licensed · Made with Edge, Tailwind CSS v4 and native Web Components.

@@ -12,7 +12,13 @@ export {
   registryRoot,
 } from './src/registry.js'
 export type { RegistryEntry, Tier } from './src/registry.js'
-export { installComponents, syncProEntry, LicenseRequiredError } from './src/installer.js'
+export {
+  installComponents,
+  syncProEntry,
+  LicenseRequiredError,
+  edgeNamespace,
+  rewriteNamespace,
+} from './src/installer.js'
 export type { InstallOptions, InstallReport, InstallResult } from './src/installer.js'
 export { RegistryClient, RegistryError } from './src/registry_client.js'
 export type {

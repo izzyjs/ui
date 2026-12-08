@@ -1,5 +1,5 @@
 /**
- * `window.Izzy` global API + declarative `data-izzy-open` / `data-izzy-close` triggers.
+ * `window.IzzyUI` global API + declarative `data-izzy-open` / `data-izzy-close` triggers.
  */
 export interface ToastOptions {
   tone?: 'neutral' | 'brand' | 'danger' | 'success' | 'warning' | 'info'
@@ -15,7 +15,7 @@ export interface IzzyApi {
 
 declare global {
   interface Window {
-    Izzy: IzzyApi
+    IzzyUI: IzzyApi
   }
 }
 
@@ -23,7 +23,7 @@ const KEY = Symbol.for('izzy.global')
 
 export function installGlobal(): IzzyApi {
   const w = window as any
-  if (w[KEY]) return w.Izzy
+  if (w[KEY]) return w.IzzyUI
   w[KEY] = true
 
   const api: IzzyApi = {
@@ -37,7 +37,7 @@ export function installGlobal(): IzzyApi {
     toast: (message: string, options: ToastOptions = {}) =>
       window.dispatchEvent(new CustomEvent('izzy:toast', { detail: { message, ...options } })),
   }
-  w.Izzy = Object.assign(w.Izzy ?? {}, api)
+  w.IzzyUI = Object.assign(w.IzzyUI ?? {}, api)
 
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null
@@ -57,5 +57,5 @@ export function installGlobal(): IzzyApi {
       if (id) api.dialog.close(id)
     }
   })
-  return w.Izzy
+  return w.IzzyUI
 }

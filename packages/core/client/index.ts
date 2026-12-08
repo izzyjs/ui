@@ -1,8 +1,8 @@
 /**
- * Izzy UI client: registers every Free `izzy-*` custom element and installs `window.Izzy`.
+ * Izzy UI client: registers every Free `izzy-*` custom element and installs `window.IzzyUI`.
  *   import '@izzyjs/ui/client'
  * Per-element entry points are available for lazy loading, e.g. `@izzyjs/ui/client/menu`.
- * Pro elements (installed with `node ace izzy:add`) build on `@izzyjs/ui/client/runtime`.
+ * Pro elements (installed with `node ace ui:add`) build on `@izzyjs/ui/client/runtime`.
  */
 import { installGlobal } from './runtime.js'
 

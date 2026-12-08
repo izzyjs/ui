@@ -15,7 +15,7 @@ import {
   values,
 } from '../src/helpers.js'
 
-test.group('$izzy helpers', () => {
+test.group('$ui helpers', () => {
   test('cx filters falsy values and merges tailwind conflicts', ({ assert }) => {
     assert.equal(cx('px-2 py-1', false, null, undefined, '', 'px-4'), 'py-1 px-4')
     assert.equal(cx(['a', ['b', { c: true, d: false }]]), 'a b c')

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('izzy-copy') && (window as any).Izzy)
+  await page.waitForFunction(() => customElements.get('izzy-copy') && (window as any).IzzyUI)
 })
 
 test.describe('izzy-copy', () => {
@@ -16,8 +16,6 @@ test.describe('izzy-copy', () => {
     await expect(token).not.toHaveAttribute('data-izzy-copied', '', { timeout: 3000 })
 
     await page.locator('izzy-copy#copy-install').getByRole('button').click()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      'node ace izzy:add --all'
-    )
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('node ace ui:add --all')
   })
 })

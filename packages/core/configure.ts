@@ -11,10 +11,10 @@ export const JS_SNIPPET = "import '@izzyjs/ui/client'"
 export async function configure(command: ConfigureCommand) {
   const codemods = await command.createCodemods()
 
-  await codemods.makeUsingStub(stubsRoot, 'config/izzy.stub', {})
+  await codemods.makeUsingStub(stubsRoot, 'config/ui.stub', {})
 
   await codemods.updateRcFile((rcFile) => {
-    rcFile.addProvider('@izzyjs/ui/izzy_provider')
+    rcFile.addProvider('@izzyjs/ui/ui_provider')
     rcFile.addCommand('@izzyjs/ui/commands')
   })
 
@@ -44,6 +44,6 @@ export async function configure(command: ConfigureCommand) {
   command.logger.info('Register the Izzy elements in your JS entry (e.g. resources/js/app.js):')
   command.logger.log(JS_SNIPPET)
   command.logger.info(
-    'Izzy UI Pro: run "node ace izzy:login", then "node ace izzy:add <name>"; import ./izzy/pro.js once from your JS entry.'
+    'Izzy UI Pro: run "node ace ui:login", then "node ace ui:add <name>"; import ./izzy/pro.js once from your JS entry.'
   )
 }

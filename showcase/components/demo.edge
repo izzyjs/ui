@@ -11,7 +11,7 @@
     <code class="rounded-full bg-izzy-sunken px-2.5 py-1 text-xs font-semibold text-izzy-ink-soft">{{ $props.get('tag') }}</code>
     @end
   </div>
-  <div class="{{ $izzy.cx('rounded-izzy-panel border-[1.5px] border-izzy-line bg-izzy-surface p-6 shadow-izzy-raised sm:p-8', $props.get('class')) }}">
+  <div class="{{ $ui.cx('rounded-izzy-panel border-[1.5px] border-izzy-line bg-izzy-surface p-6 shadow-izzy-raised sm:p-8', $props.get('class')) }}">
     {{{ await $slots.main() }}}
   </div>
 </section>

@@ -1,90 +1,90 @@
 <div id="overlays" class="scroll-mt-24 space-y-14">
   <div class="border-b-[1.5px] border-izzy-line pb-4">
     <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
-    @!izzy.heading({ level: 2, size: 'xl', text: 'Overlays' })
+    @!ui.heading({ level: 2, size: 'xl', text: 'Overlays' })
   </div>
 
-  @demo({ id: 'menu', title: 'Menu', description: 'APG menu button: arrow keys wrap, Home/End, type-ahead, Escape returns focus. Items support icons, shortcuts, danger tone, links, checkboxes, radios and nested submenus.', tag: '@izzy.menu' })
+  @demo({ id: 'menu', title: 'Menu', description: 'APG menu button: arrow keys wrap, Home/End, type-ahead, Escape returns focus. Items support icons, shortcuts, danger tone, links, checkboxes, radios and nested submenus.', tag: '@ui.menu' })
     <div class="flex flex-wrap items-start gap-4">
-      @izzy.menu({ id: 'menu-actions', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Actions' })
-        @izzy.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
+      @ui.menu({ id: 'menu-actions', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Actions' })
+        @ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
         Edit
         @end
-        @izzy.menuItem({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
+        @ui.menuItem({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
         Duplicate
         @end
-        @izzy.menuItem({ icon: 'lucide:archive', value: 'archive', disabled: true })
+        @ui.menuItem({ icon: 'lucide:archive', value: 'archive', disabled: true })
         Archive
         @end
-        @izzy.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-          @izzy.menuItem({ icon: 'lucide:mail', value: 'email' })
+        @ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
+          @ui.menuItem({ icon: 'lucide:mail', value: 'email' })
           Email link
           @end
-          @izzy.menuItem({ icon: 'lucide:message-circle', value: 'message' })
+          @ui.menuItem({ icon: 'lucide:message-circle', value: 'message' })
           Message
           @end
-          @izzy.menuSub({ label: 'Export as', icon: 'lucide:download' })
-            @izzy.menuItem({ value: 'pdf' })
+          @ui.menuSub({ label: 'Export as', icon: 'lucide:download' })
+            @ui.menuItem({ value: 'pdf' })
             PDF
             @end
-            @izzy.menuItem({ value: 'csv' })
+            @ui.menuItem({ value: 'csv' })
             CSV
             @end
           @end
         @end
-        @!izzy.menuDivider()
-        @izzy.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
+        @!ui.menuDivider()
+        @ui.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
         Delete
         @end
       @end
 
-      @izzy.menu({ id: 'menu-view', trigger: 'View', icon: 'lucide:layout-grid', appearance: 'soft', label: 'View options' })
-        @!izzy.menuLabel({ text: 'Show' })
-        @izzy.menuCheck({ value: 'toolbar', checked: true })
+      @ui.menu({ id: 'menu-view', trigger: 'View', icon: 'lucide:layout-grid', appearance: 'soft', label: 'View options' })
+        @!ui.menuLabel({ text: 'Show' })
+        @ui.menuCheck({ value: 'toolbar', checked: true })
         Toolbar
         @end
-        @izzy.menuCheck({ value: 'sidebar' })
+        @ui.menuCheck({ value: 'sidebar' })
         Sidebar
         @end
-        @!izzy.menuDivider()
-        @izzy.menuRadioGroup({ label: 'Density' })
-          @izzy.menuRadio({ value: 'compact' })
+        @!ui.menuDivider()
+        @ui.menuRadioGroup({ label: 'Density' })
+          @ui.menuRadio({ value: 'compact' })
           Compact
           @end
-          @izzy.menuRadio({ value: 'comfortable', checked: true })
+          @ui.menuRadio({ value: 'comfortable', checked: true })
           Comfortable
           @end
-          @izzy.menuRadio({ value: 'spacious' })
+          @ui.menuRadio({ value: 'spacious' })
           Spacious
           @end
         @end
       @end
 
-      @izzy.menu({ id: 'menu-account', placement: 'bottom-end', label: 'Account' })
+      @ui.menu({ id: 'menu-account', placement: 'bottom-end', label: 'Account' })
         @slot('trigger')
           <button type="button" class="flex w-64 items-center gap-3 rounded-izzy-control border-[1.5px] border-izzy-line bg-izzy-surface p-2 text-start hover:bg-izzy-sunken">
-            @!izzy.avatar({ name: 'Amélie Laurent', size: 'sm' })
-            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-izzy-ink">Amélie Laurent</span><span class="block truncate text-xs text-izzy-ink-soft">amelie@izzy.dev</span></span>
+            @!ui.avatar({ name: 'Amélie Laurent', size: 'sm' })
+            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-izzy-ink">Amélie Laurent</span><span class="block truncate text-xs text-izzy-ink-soft">amelie@ui.dev</span></span>
             {{ svg('lucide:chevrons-up-down', { class: 'size-4 text-izzy-ink-soft', 'aria-hidden': 'true' }) }}
           </button>
         @end
-        @izzy.menuItem({ icon: 'lucide:user', href: '#menu' })
+        @ui.menuItem({ icon: 'lucide:user', href: '#menu' })
         Profile
         @end
-        @izzy.menuItem({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
+        @ui.menuItem({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
         Settings
         @end
-        @!izzy.menuDivider()
-        @izzy.menuItem({ icon: 'lucide:log-out' })
+        @!ui.menuDivider()
+        @ui.menuItem({ icon: 'lucide:log-out' })
         Sign out
         @end
       @end
 
-      @izzy.menu({ icon: 'lucide:ellipsis', appearance: 'plain', label: 'More actions' })
-        @izzy.menuItem({ icon: 'lucide:pin' })
+      @ui.menu({ icon: 'lucide:ellipsis', appearance: 'plain', label: 'More actions' })
+        @ui.menuItem({ icon: 'lucide:pin' })
         Pin
         @end
-        @izzy.menuItem({ icon: 'lucide:bell-off' })
+        @ui.menuItem({ icon: 'lucide:bell-off' })
         Mute
         @end
       @end
@@ -101,95 +101,95 @@
   @end
 
   <div class="grid gap-14 lg:grid-cols-2">
-    @demo({ id: 'popover', title: 'Popover', description: 'Non-modal panel anchored to its trigger; focus moves inside, Escape or an outside click closes it.', tag: '@izzy.popover' })
+    @demo({ id: 'popover', title: 'Popover', description: 'Non-modal panel anchored to its trigger; focus moves inside, Escape or an outside click closes it.', tag: '@ui.popover' })
       <div class="flex flex-wrap gap-3">
-        @izzy.popover({ id: 'popover-demo', title: 'Share this document', placement: 'bottom-start', width: 'w-80' })
+        @ui.popover({ id: 'popover-demo', title: 'Share this document', placement: 'bottom-start', width: 'w-80' })
           @slot('trigger')
-            @izzy.button({ appearance: 'outline', iconStart: 'lucide:share-2' })
+            @ui.button({ appearance: 'outline', iconStart: 'lucide:share-2' })
             Share
             @end
           @end
           <p class="mb-3 text-izzy-ink-soft">Anyone with the link can view.</p>
-          @!izzy.input({ value: 'https://izzy.dev/d/8f2k', readonly: true, copyable: true, 'aria-label': 'Share link', size: 'sm' })
+          @!ui.input({ value: 'https://izzy.dev/d/8f2k', readonly: true, copyable: true, 'aria-label': 'Share link', size: 'sm' })
         @end
-        @izzy.popover({ placement: 'top-center', label: 'Quick tip', width: 'w-64' })
+        @ui.popover({ placement: 'top-center', label: 'Quick tip', width: 'w-64' })
           @slot('trigger')
-            @!izzy.button({ appearance: 'soft', iconOnly: true, iconStart: 'lucide:lightbulb', 'aria-label': 'Show tip' })
+            @!ui.button({ appearance: 'soft', iconOnly: true, iconStart: 'lucide:lightbulb', 'aria-label': 'Show tip' })
           @end
           <p class="text-izzy-ink-soft">Popovers flip and shift to stay inside the viewport.</p>
         @end
       </div>
     @end
 
-    @demo({ id: 'tooltip', title: 'Tooltip', description: 'Shown after 150 ms on hover or immediately on focus; Escape hides it. Linked with aria-describedby.', tag: '@izzy.tooltip' })
+    @demo({ id: 'tooltip', title: 'Tooltip', description: 'Shown after 150 ms on hover or immediately on focus; Escape hides it. Linked with aria-describedby.', tag: '@ui.tooltip' })
       <div class="flex flex-wrap items-center gap-3">
-        @izzy.tooltip({ id: 'tooltip-save', text: 'Save changes', shortcut: '⌘S' })
-          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:save', 'aria-label': 'Save' })
+        @ui.tooltip({ id: 'tooltip-save', text: 'Save changes', shortcut: '⌘S' })
+          @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:save', 'aria-label': 'Save' })
         @end
-        @izzy.tooltip({ text: 'Shown below', placement: 'bottom' })
-          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-down', 'aria-label': 'Bottom tooltip' })
+        @ui.tooltip({ text: 'Shown below', placement: 'bottom' })
+          @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-down', 'aria-label': 'Bottom tooltip' })
         @end
-        @izzy.tooltip({ text: 'Shown at the end', placement: 'right' })
-          @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-right', 'aria-label': 'Right tooltip' })
+        @ui.tooltip({ text: 'Shown at the end', placement: 'right' })
+          @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:arrow-right', 'aria-label': 'Right tooltip' })
         @end
-        @izzy.tooltip({ text: 'Tooltips work on any focusable element' })
-          @!izzy.link({ href: '#tooltip', text: 'Hover this link' })
+        @ui.tooltip({ text: 'Tooltips work on any focusable element' })
+          @!ui.link({ href: '#tooltip', text: 'Hover this link' })
         @end
       </div>
     @end
   </div>
 
-  @demo({ id: 'dialog', title: 'Dialog', description: 'Native <dialog> with showModal(): focus is trapped by the browser, restored on close, page scroll is locked. Open from a trigger, data-izzy-open, Izzy.dialog.open(id) or a window event.', tag: '@izzy.dialog' })
+  @demo({ id: 'dialog', title: 'Dialog', description: 'Native <dialog> with showModal(): focus is trapped by the browser, restored on close, page scroll is locked. Open from a trigger, data-izzy-open, IzzyUI.dialog.open(id) or a window event.', tag: '@ui.dialog' })
     <div class="flex flex-wrap gap-3">
-      @izzy.dialogTrigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
+      @ui.dialogTrigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
       Invite people
       @end
-      @izzy.dialogTrigger({ target: 'dialog-persistent', appearance: 'outline' })
+      @ui.dialogTrigger({ target: 'dialog-persistent', appearance: 'outline' })
       Persistent dialog
       @end
-      @izzy.button({ appearance: 'outline', id: 'dialog-js', onclick: "Izzy.dialog.open('dialog-sm')" })
-      Izzy.dialog.open()
+      @ui.button({ appearance: 'outline', id: 'dialog-js', onclick: "IzzyUI.dialog.open('dialog-sm')" })
+      IzzyUI.dialog.open()
       @end
-      @izzy.dialogTrigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
+      @ui.dialogTrigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
       Delete project
       @end
     </div>
     <p class="mt-5 text-sm text-izzy-ink-soft">Confirm result: <output id="confirm-output" class="font-semibold text-izzy-ink">—</output></p>
 
-    @izzy.dialog({ id: 'dialog-demo', title: 'Invite people', description: 'Teammates get an email with a link to join this workspace.' })
+    @ui.dialog({ id: 'dialog-demo', title: 'Invite people', description: 'Teammates get an email with a link to join this workspace.' })
       <div class="flex flex-col gap-4">
-        @!izzy.input({ id: 'invite-email', label: 'Email addresses', placeholder: 'name@company.com', iconStart: 'lucide:mail' })
-        @!izzy.nativeSelect({ label: 'Role', name: 'invite_role', value: 'editor', options: [{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }, { value: 'admin', label: 'Admin' }] })
+        @!ui.input({ id: 'invite-email', label: 'Email addresses', placeholder: 'name@company.com', iconStart: 'lucide:mail' })
+        @!ui.nativeSelect({ label: 'Role', name: 'invite_role', value: 'editor', options: [{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }, { value: 'admin', label: 'Admin' }] })
       </div>
       @slot('footer')
-        @izzy.button({ appearance: 'outline', 'data-izzy-close': 'dialog-demo' })
+        @ui.button({ appearance: 'outline', 'data-izzy-close': 'dialog-demo' })
         Cancel
         @end
-        @izzy.button({ tone: 'brand', 'data-izzy-close': 'dialog-demo', iconStart: 'lucide:send' })
+        @ui.button({ tone: 'brand', 'data-izzy-close': 'dialog-demo', iconStart: 'lucide:send' })
         Send invites
         @end
       @end
     @end
 
-    @izzy.dialog({ id: 'dialog-persistent', title: 'Unsaved changes', description: 'This dialog ignores Escape and backdrop clicks; use a button to close it.', persistent: true, closable: false, size: 'sm' })
+    @ui.dialog({ id: 'dialog-persistent', title: 'Unsaved changes', description: 'This dialog ignores Escape and backdrop clicks; use a button to close it.', persistent: true, closable: false, size: 'sm' })
       @slot('footer')
-        @izzy.button({ tone: 'brand', 'data-izzy-close': 'dialog-persistent' })
+        @ui.button({ tone: 'brand', 'data-izzy-close': 'dialog-persistent' })
         Got it
         @end
       @end
     @end
 
-    @izzy.dialog({ id: 'dialog-sm', title: 'Opened from JavaScript', size: 'sm' })
-      <p class="text-izzy-ink-soft">Call <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">Izzy.dialog.open('dialog-sm')</code> or dispatch <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">izzy:dialog-open</code> on window — handy from Livewire.</p>
+    @ui.dialog({ id: 'dialog-sm', title: 'Opened from JavaScript', size: 'sm' })
+      <p class="text-izzy-ink-soft">Call <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">IzzyUI.dialog.open('dialog-sm')</code> or dispatch <code class="rounded bg-izzy-sunken px-1.5 py-0.5 text-izzy-ink">izzy:dialog-open</code> on window — handy from Livewire.</p>
     @end
 
-    @!izzy.confirmDialog({ id: 'confirm-delete', title: 'Delete “Website redesign”?', message: 'This permanently removes the project, its 24 tasks and all files. This cannot be undone.', confirmLabel: 'Delete project', onclick: "document.getElementById('confirm-output').textContent = 'confirmed'" })
+    @!ui.confirmDialog({ id: 'confirm-delete', title: 'Delete “Website redesign”?', message: 'This permanently removes the project, its 24 tasks and all files. This cannot be undone.', confirmLabel: 'Delete project', onclick: "document.getElementById('confirm-output').textContent = 'confirmed'" })
   @end
 
-  @demo({ id: 'toaster', title: 'Toaster', description: 'Izzy.toast(message, { tone, title, duration }) or a izzy:toast window event (Livewire: $this->dispatch(\'izzy:toast\', …)). Toasts pause while hovered or focused, max 5. The first toast came from the server flash.', tag: '@izzy.toaster' })
+  @demo({ id: 'toaster', title: 'Toaster', description: 'IzzyUI.toast(message, { tone, title, duration }) or a izzy:toast window event (Livewire: $this->dispatch(\'izzy:toast\', …)). Toasts pause while hovered or focused, max 5. The first toast came from the server flash.', tag: '@ui.toaster' })
     <div id="toast-buttons" class="flex flex-wrap gap-3">
       @each(toast in [{ tone: 'neutral', title: 'Reminder', message: 'Stand-up starts in 10 minutes.' }, { tone: 'brand', title: 'New feature', message: 'Command palette is now available.' }, { tone: 'danger', title: 'Payment failed', message: 'Check your card details and try again.' }, { tone: 'success', title: 'Saved', message: 'Your changes were saved.' }, { tone: 'warning', title: 'Storage almost full', message: 'You have used 92% of your plan.' }, { tone: 'info', title: 'Heads up', message: 'Maintenance is scheduled for Sunday.' }])
-      @izzy.button({ appearance: 'outline', 'data-tone': toast.tone, onclick: "Izzy.toast('" + toast.message + "', { tone: '" + toast.tone + "', title: '" + toast.title + "' })" })
+      @ui.button({ appearance: 'outline', 'data-tone': toast.tone, onclick: "IzzyUI.toast('" + toast.message + "', { tone: '" + toast.tone + "', title: '" + toast.title + "' })" })
       {{ toast.tone.charAt(0).toUpperCase() + toast.tone.slice(1) }}
       @end
       @end

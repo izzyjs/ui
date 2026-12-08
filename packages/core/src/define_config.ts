@@ -10,16 +10,16 @@ export type IconsLoader = () =>
 
 export interface IzzyConfig {
   /**
-   * Directory (relative to the app root) where `izzy:add` writes component templates.
+   * Directory (relative to the app root) where `ui:add` writes component templates.
    */
   componentsDir: string
   /**
-   * Directory (relative to the app root) where `izzy:add` writes the JavaScript of
+   * Directory (relative to the app root) where `ui:add` writes the JavaScript of
    * Pro elements. The CLI keeps `<jsDir>/pro.js` up to date; import it once from your JS entry.
    */
   jsDir: string
   /**
-   * Base URL of the Izzy UI registry used for Pro components and `izzy:login`.
+   * Base URL of the Izzy UI registry used for Pro components and `ui:login`.
    * The `IZZY_REGISTRY_URL` environment variable takes precedence.
    */
   registryUrl: string
@@ -31,14 +31,14 @@ export interface IzzyConfig {
 }
 
 export const defaultIzzyConfig: IzzyConfig = {
-  componentsDir: 'resources/views/components/izzy',
+  componentsDir: 'resources/views/components/ui',
   jsDir: 'resources/js/izzy',
   registryUrl: 'https://ui.izzyjs.com',
   icons: () => import('@iconify-json/lucide/icons.json' as string, { with: { type: 'json' } }),
 }
 
 /**
- * Define the Izzy UI configuration (used by `config/izzy.ts`).
+ * Define the Izzy UI configuration (used by `config/ui.ts`).
  */
 export function defineConfig(config: Partial<IzzyConfig> = {}): IzzyConfig {
   return { ...defaultIzzyConfig, ...config }

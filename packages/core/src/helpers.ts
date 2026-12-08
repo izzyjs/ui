@@ -1,5 +1,5 @@
 /*
- * Izzy UI — server-side helpers exposed to Edge templates as `$izzy`.
+ * Izzy UI — server-side helpers exposed to Edge templates as `$ui`.
  */
 import { randomBytes } from 'node:crypto'
 import { cnMerge, createTV } from 'tailwind-variants'

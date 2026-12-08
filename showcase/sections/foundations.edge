@@ -1,93 +1,93 @@
 <div id="foundations" class="scroll-mt-24 space-y-14">
   <div class="border-b-[1.5px] border-izzy-line pb-4">
     <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
-    @!izzy.heading({ level: 2, size: 'xl', text: 'Foundations' })
+    @!ui.heading({ level: 2, size: 'xl', text: 'Foundations' })
   </div>
 
-  @demo({ id: 'button', title: 'Button', description: 'Pill-shaped buttons in four appearances and six tones. Links render as <a>; loading swaps the start icon for a spinner.', tag: '@izzy.button' })
+  @demo({ id: 'button', title: 'Button', description: 'Pill-shaped buttons in four appearances and six tones. Links render as <a>; loading swaps the start icon for a spinner.', tag: '@ui.button' })
     <div class="space-y-6">
       @each(appearance in appearances)
       <div>
         @!label({ text: appearance })
         <div class="flex flex-wrap items-center gap-3">
           @each(tone in tones)
-          @izzy.button({ tone: tone, appearance: appearance })
+          @ui.button({ tone: tone, appearance: appearance })
           {{ tone.charAt(0).toUpperCase() + tone.slice(1) }}
           @end
           @end
         </div>
       </div>
       @end
-      @!izzy.divider()
+      @!ui.divider()
       <div>
         @!label({ text: 'Sizes, icons & states' })
         <div class="flex flex-wrap items-center gap-3">
-          @izzy.button({ size: 'sm', tone: 'brand', iconStart: 'lucide:plus' })
+          @ui.button({ size: 'sm', tone: 'brand', iconStart: 'lucide:plus' })
           Small
           @end
-          @izzy.button({ tone: 'brand', iconStart: 'lucide:plus' })
+          @ui.button({ tone: 'brand', iconStart: 'lucide:plus' })
           Medium
           @end
-          @izzy.button({ size: 'lg', tone: 'brand', iconStart: 'lucide:plus' })
+          @ui.button({ size: 'lg', tone: 'brand', iconStart: 'lucide:plus' })
           Large
           @end
-          @izzy.button({ appearance: 'outline', iconEnd: 'lucide:arrow-right', href: '#forms' })
+          @ui.button({ appearance: 'outline', iconEnd: 'lucide:arrow-right', href: '#forms' })
           Link button
           @end
-          @izzy.button({ tone: 'brand', loading: true })
+          @ui.button({ tone: 'brand', loading: true })
           Saving
           @end
-          @izzy.button({ disabled: true })
+          @ui.button({ disabled: true })
           Disabled
           @end
-          @izzy.button({ appearance: 'soft', iconStart: 'lucide:search', shortcut: '⌘K' })
+          @ui.button({ appearance: 'soft', iconStart: 'lucide:search', shortcut: '⌘K' })
           Search
           @end
-          @!izzy.button({ iconOnly: true, iconStart: 'lucide:heart', tone: 'danger', appearance: 'soft', 'aria-label': 'Like' })
-          @!izzy.button({ iconOnly: true, iconStart: 'lucide:settings', appearance: 'outline', 'aria-label': 'Settings' })
-          @!izzy.button({ iconOnly: true, iconStart: 'lucide:x', appearance: 'plain', size: 'sm', 'aria-label': 'Close' })
+          @!ui.button({ iconOnly: true, iconStart: 'lucide:heart', tone: 'danger', appearance: 'soft', 'aria-label': 'Like' })
+          @!ui.button({ iconOnly: true, iconStart: 'lucide:settings', appearance: 'outline', 'aria-label': 'Settings' })
+          @!ui.button({ iconOnly: true, iconStart: 'lucide:x', appearance: 'plain', size: 'sm', 'aria-label': 'Close' })
         </div>
       </div>
       <div class="max-w-sm">
-        @izzy.button({ tone: 'brand', block: true, iconStart: 'lucide:rocket' })
+        @ui.button({ tone: 'brand', block: true, iconStart: 'lucide:rocket' })
         Full-width block
         @end
       </div>
     </div>
   @end
 
-  @demo({ id: 'button-row', title: 'Button row', description: 'Buttons joined into a single group.', tag: '@izzy.buttonRow' })
+  @demo({ id: 'button-row', title: 'Button row', description: 'Buttons joined into a single group.', tag: '@ui.buttonRow' })
     <div class="flex flex-wrap items-center gap-6">
-      @izzy.buttonRow({ label: 'Text alignment' })
-        @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-left', 'aria-label': 'Align left' })
-        @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-center', 'aria-label': 'Align center' })
-        @!izzy.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-right', 'aria-label': 'Align right' })
+      @ui.buttonRow({ label: 'Text alignment' })
+        @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-left', 'aria-label': 'Align left' })
+        @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-center', 'aria-label': 'Align center' })
+        @!ui.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-right', 'aria-label': 'Align right' })
       @end
-      @izzy.buttonRow({ label: 'History' })
-        @izzy.button({ appearance: 'outline', iconStart: 'lucide:undo-2' })
+      @ui.buttonRow({ label: 'History' })
+        @ui.button({ appearance: 'outline', iconStart: 'lucide:undo-2' })
         Undo
         @end
-        @izzy.button({ appearance: 'outline', iconStart: 'lucide:redo-2' })
+        @ui.button({ appearance: 'outline', iconStart: 'lucide:redo-2' })
         Redo
         @end
       @end
-      @izzy.buttonRow({ label: 'Publish' })
-        @izzy.button({ tone: 'brand' })
+      @ui.buttonRow({ label: 'Publish' })
+        @ui.button({ tone: 'brand' })
         Publish
         @end
-        @!izzy.button({ tone: 'brand', iconOnly: true, iconStart: 'lucide:chevron-down', 'aria-label': 'More publish options', class: 'border-s-izzy-brand-ink/25' })
+        @!ui.button({ tone: 'brand', iconOnly: true, iconStart: 'lucide:chevron-down', 'aria-label': 'More publish options', class: 'border-s-izzy-brand-ink/25' })
       @end
     </div>
   @end
 
-  @demo({ id: 'badge', title: 'Badge', description: 'Pill labels with a status dot, icon or remove button.', tag: '@izzy.badge' })
+  @demo({ id: 'badge', title: 'Badge', description: 'Pill labels with a status dot, icon or remove button.', tag: '@ui.badge' })
     <div class="space-y-5">
       @each(appearance in ['solid', 'soft', 'outline'])
       <div>
         @!label({ text: appearance })
         <div class="flex flex-wrap items-center gap-2">
           @each(tone in tones)
-          @izzy.badge({ tone: tone, appearance: appearance })
+          @ui.badge({ tone: tone, appearance: appearance })
           {{ tone }}
           @end
           @end
@@ -97,22 +97,22 @@
       <div>
         @!label({ text: 'Dots, icons, sizes & removable' })
         <div class="flex flex-wrap items-center gap-2">
-          @izzy.badge({ tone: 'success', dot: true })
+          @ui.badge({ tone: 'success', dot: true })
           Online
           @end
-          @izzy.badge({ tone: 'warning', dot: true })
+          @ui.badge({ tone: 'warning', dot: true })
           Pending
           @end
-          @izzy.badge({ tone: 'info', icon: 'lucide:sparkles' })
+          @ui.badge({ tone: 'info', icon: 'lucide:sparkles' })
           New
           @end
-          @izzy.badge({ tone: 'brand', size: 'sm' })
+          @ui.badge({ tone: 'brand', size: 'sm' })
           Small
           @end
-          @izzy.badge({ tone: 'brand', removable: true, id: 'badge-removable' })
+          @ui.badge({ tone: 'brand', removable: true, id: 'badge-removable' })
           Design
           @end
-          @izzy.badge({ removable: true })
+          @ui.badge({ removable: true })
           Engineering
           @end
         </div>
@@ -120,59 +120,59 @@
     </div>
   @end
 
-  @demo({ id: 'alert', title: 'Alert', description: 'Status messages with a tone icon, optional actions and dismiss. danger/warning use role=alert.', tag: '@izzy.alert' })
+  @demo({ id: 'alert', title: 'Alert', description: 'Status messages with a tone icon, optional actions and dismiss. danger/warning use role=alert.', tag: '@ui.alert' })
     <div class="space-y-4">
-      @izzy.alert({ tone: 'info', title: 'Heads up' })
+      @ui.alert({ tone: 'info', title: 'Heads up' })
         Your trial ends in 5 days. Upgrade to keep your projects.
       @end
-      @izzy.alert({ tone: 'success', title: 'Payment received', dismissible: true, id: 'alert-dismissible' })
+      @ui.alert({ tone: 'success', title: 'Payment received', dismissible: true, id: 'alert-dismissible' })
         We emailed you a receipt for invoice #1024.
       @end
-      @izzy.alert({ tone: 'warning', title: 'Storage almost full' })
+      @ui.alert({ tone: 'warning', title: 'Storage almost full' })
         You have used 92% of your storage.
         @slot('actions')
-          @izzy.button({ size: 'sm', tone: 'warning' })
+          @ui.button({ size: 'sm', tone: 'warning' })
           Upgrade
           @end
-          @izzy.button({ size: 'sm', appearance: 'plain' })
+          @ui.button({ size: 'sm', appearance: 'plain' })
           Manage files
           @end
         @end
       @end
-      @izzy.alert({ tone: 'danger', title: 'Deployment failed', dismissible: true })
+      @ui.alert({ tone: 'danger', title: 'Deployment failed', dismissible: true })
         The build exited with code 1. Check the logs for details.
       @end
-      @izzy.alert({ tone: 'brand', icon: 'lucide:gift' })
+      @ui.alert({ tone: 'brand', icon: 'lucide:gift' })
         Invite a teammate and get a free month.
       @end
-      @izzy.alert({ tone: 'neutral', title: 'Scheduled maintenance', icon: 'lucide:wrench' })
+      @ui.alert({ tone: 'neutral', title: 'Scheduled maintenance', icon: 'lucide:wrench' })
         Sunday 02:00–03:00 UTC.
       @end
       <div class="overflow-hidden rounded-izzy-control border-[1.5px] border-izzy-line">
-        @izzy.alert({ tone: 'brand', variant: 'banner', dismissible: true })
+        @ui.alert({ tone: 'brand', variant: 'banner', dismissible: true })
           <strong class="font-semibold">Izzy UI 0.2 is out</strong> — 60+ components and native web components.
           @slot('actions')
-            @!izzy.link({ href: '#', text: 'Read more' })
+            @!ui.link({ href: '#', text: 'Read more' })
           @end
         @end
       </div>
     </div>
   @end
 
-  @demo({ id: 'card', title: 'Card', description: 'Panels with header, body and a separated footer.', tag: '@izzy.card' })
+  @demo({ id: 'card', title: 'Card', description: 'Panels with header, body and a separated footer.', tag: '@ui.card' })
     <div class="grid gap-6 md:grid-cols-3">
-      @izzy.card({ title: 'Monthly plan', description: 'Everything you need to start.' })
+      @ui.card({ title: 'Monthly plan', description: 'Everything you need to start.' })
         <p class="text-3xl font-extrabold tracking-[-0.02em] text-izzy-ink">€12<span class="text-base font-medium text-izzy-ink-soft">/mo</span></p>
         @slot('footer')
-          @izzy.button({ tone: 'brand', block: true })
+          @ui.button({ tone: 'brand', block: true })
           Choose plan
           @end
         @end
       @end
-      @izzy.card({ as: 'article', padding: 'sm' })
+      @ui.card({ as: 'article', padding: 'sm' })
         @slot('header')
           <div class="flex items-center gap-3">
-            @!izzy.avatar({ name: 'Amélie Laurent', size: 'md', status: 'online' })
+            @!ui.avatar({ name: 'Amélie Laurent', size: 'md', status: 'online' })
             <div>
               <p class="text-sm font-semibold text-izzy-ink">Amélie Laurent</p>
               <p class="text-xs text-izzy-ink-soft">2 hours ago</p>
@@ -181,56 +181,56 @@
         @end
         <p class="text-sm leading-6 text-izzy-ink-soft">Shipped the new onboarding flow. Conversion is up 18% week over week. 🎉</p>
       @end
-      @izzy.card({ title: 'Compact card', padding: 'lg', as: 'div' })
+      @ui.card({ title: 'Compact card', padding: 'lg', as: 'div' })
         <p class="text-sm text-izzy-ink-soft">Large padding, rendered as a div.</p>
       @end
     </div>
   @end
 
-  @demo({ id: 'typography', title: 'Heading, text, link & kbd', description: 'Semantic heading levels with independent sizes, text tones and weights.', tag: '@izzy.heading · @izzy.text · @izzy.link · @izzy.kbd' })
+  @demo({ id: 'typography', title: 'Heading, text, link & kbd', description: 'Semantic heading levels with independent sizes, text tones and weights.', tag: '@ui.heading · @ui.text · @ui.link · @ui.kbd' })
     <div class="grid gap-8 md:grid-cols-2">
       <div class="space-y-3">
         @each(size in ['2xl', 'xl', 'lg', 'md', 'sm', 'xs'])
-        @!izzy.heading({ level: 3, size: size, text: 'Heading ' + size })
+        @!ui.heading({ level: 3, size: size, text: 'Heading ' + size })
         @end
       </div>
       <div class="space-y-3">
-        @!izzy.text({ text: 'Default body text for long-form reading.' })
-        @!izzy.text({ tone: 'soft', size: 'sm', text: 'Soft, small supporting copy.' })
-        @!izzy.text({ tone: 'brand', weight: 'semibold', text: 'Brand tone, semibold.' })
-        @!izzy.text({ tone: 'danger', weight: 'medium', text: 'Danger tone for destructive context.' })
-        @!izzy.text({ tone: 'success', weight: 'medium', text: 'Success tone for confirmations.' })
+        @!ui.text({ text: 'Default body text for long-form reading.' })
+        @!ui.text({ tone: 'soft', size: 'sm', text: 'Soft, small supporting copy.' })
+        @!ui.text({ tone: 'brand', weight: 'semibold', text: 'Brand tone, semibold.' })
+        @!ui.text({ tone: 'danger', weight: 'medium', text: 'Danger tone for destructive context.' })
+        @!ui.text({ tone: 'success', weight: 'medium', text: 'Success tone for confirmations.' })
         <p class="text-sm text-izzy-ink">
           Read the
-          @izzy.link({ href: '#button' })
+          @ui.link({ href: '#button' })
           button docs
           @end
           or the
-          @izzy.link({ href: 'https://edgejs.dev', external: true })
+          @ui.link({ href: 'https://edgejs.dev', external: true })
           Edge docs
           @end
         </p>
         <p class="flex flex-wrap items-center gap-1.5 text-sm text-izzy-ink-soft">
           Press
-          @!izzy.kbd({ text: '⌘' })
-          @!izzy.kbd({ text: 'K' })
+          @!ui.kbd({ text: '⌘' })
+          @!ui.kbd({ text: 'K' })
           to search,
-          @!izzy.kbd({ text: 'Esc', size: 'sm' })
+          @!ui.kbd({ text: 'Esc', size: 'sm' })
           to close.
         </p>
       </div>
     </div>
   @end
 
-  @demo({ id: 'divider', title: 'Divider', description: 'Horizontal and vertical separators, optionally labelled.', tag: '@izzy.divider' })
+  @demo({ id: 'divider', title: 'Divider', description: 'Horizontal and vertical separators, optionally labelled.', tag: '@ui.divider' })
     <div class="space-y-6">
-      @!izzy.divider()
-      @!izzy.divider({ label: 'or continue with' })
+      @!ui.divider()
+      @!ui.divider({ label: 'or continue with' })
       <div class="flex h-6 items-center gap-3 text-sm text-izzy-ink-soft">
         <span>Docs</span>
-        @!izzy.divider({ orientation: 'vertical' })
+        @!ui.divider({ orientation: 'vertical' })
         <span>Changelog</span>
-        @!izzy.divider({ orientation: 'vertical' })
+        @!ui.divider({ orientation: 'vertical' })
         <span>Support</span>
       </div>
     </div>

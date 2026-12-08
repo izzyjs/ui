@@ -4,10 +4,10 @@
 import type { CommandMetaData } from '@adonisjs/core/types/ace'
 
 const loaders: Record<string, () => Promise<{ default: any }>> = {
-  'izzy:add': () => import('./izzy_add.js'),
-  'izzy:login': () => import('./izzy_login.js'),
-  'izzy:logout': () => import('./izzy_logout.js'),
-  'izzy:whoami': () => import('./izzy_whoami.js'),
+  'ui:add': () => import('./ui_add.js'),
+  'ui:login': () => import('./ui_login.js'),
+  'ui:logout': () => import('./ui_logout.js'),
+  'ui:whoami': () => import('./ui_whoami.js'),
 }
 
 export async function getMetaData(): Promise<CommandMetaData[]> {

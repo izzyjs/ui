@@ -6,7 +6,7 @@ Izzy UI is a copy-into-your-app kit made of three parts:
 
 | part | what it is |
 |---|---|
-| **Edge templates** (`registry/izzy/*.edge`) | 49 server-rendered templates (36 components) that you copy into `resources/views/components/izzy` with `node ace izzy:add` and own from then on. Called as `@izzy.button(...)` / `@!izzy.input(...)`. |
+| **Edge templates** (`registry/ui/*.edge`) | 49 server-rendered templates (36 components) that you copy into `resources/views/components/ui` with `node ace ui:add` and own from then on. Called as `@ui.button(...)` / `@!ui.input(...)`. |
 | **Web Components** (`@izzyjs/ui/client`) | 11 dependency-free `izzy-*` custom elements (light DOM, morph-safe) that add behaviour to the markup: menus, popovers, tooltips, dialogs, toasts, tabs, accordion, copy and input tools. **9.3 KB min+gzip** for everything, built on a small stable runtime (`@izzyjs/ui/client/runtime`). |
 | **One CSS file** (`@izzyjs/ui/css`) | Tailwind CSS v4 `@theme` tokens (`bg-izzy-surface`, `text-izzy-ink`, `rounded-izzy-control`…) in OKLCH, light + dark, plus a small base layer. |
 
@@ -24,8 +24,8 @@ palette, date pickers, editor, charts, data tables, app shell…) that install w
 - [Install](#install)
 - [Usage basics](#usage-basics)
 - [Livewire & Alpine](#livewire--alpine)
-- [Client API (`window.Izzy`)](#client-api-windowizzy)
-- [Server helper (`$izzy`)](#server-helper-izzy)
+- [Client API (`window.IzzyUI`)](#client-api-windowizzy)
+- [Server helper (`$ui`)](#server-helper-izzy)
 - [Design tokens](#design-tokens)
 - [Components](#components) — [foundations & forms](#foundations--forms), [overlays & navigation](#overlays--navigation), [data display](#data-display)
 - [Izzy UI Pro](#izzy-ui-pro)
@@ -47,19 +47,26 @@ node ace configure @izzyjs/ui
 `configure`:
 
 - installs the missing peers (`tailwind-variants`, `tailwind-merge`, `@iconify-json/lucide`, and `tailwindcss@^4` if absent);
-- registers the provider `@izzyjs/ui/izzy_provider` and the commands `@izzyjs/ui/commands` in `adonisrc.ts`;
-- creates `config/izzy.ts`:
+- registers the provider `@izzyjs/ui/ui_provider` and the commands `@izzyjs/ui/commands` in `adonisrc.ts`;
+- creates `config/ui.ts`:
 
   ```ts
   import { defineConfig } from '@izzyjs/ui'
 
   export default defineConfig({
-    componentsDir: 'resources/views/components/izzy',
+    componentsDir: 'resources/views/components/ui',
     jsDir: 'resources/js/izzy',            // where Pro element JS goes
     registryUrl: 'https://ui.izzyjs.com',      // Pro registry (IZZY_REGISTRY_URL overrides)
     icons: () => import('@iconify-json/lucide/icons.json', { with: { type: 'json' } }),
   })
   ```
+
+  Components land in `componentsDir`, and Edge names them after that folder: the default
+  `resources/views/components/ui` gives `@ui.button(...)`. If your app already has a `ui` folder,
+  pick another one (for example `resources/views/components/kit` → `@kit.button(...)`); `ui:add`
+  rewrites the references between templates to match. Only the Edge tags follow this setting:
+  custom elements (`izzy-*`), CSS tokens (`--color-izzy-*`), `data-izzy` attributes, `izzy:*` events
+  and `window.IzzyUI` always keep their prefix, because they are global to the page.
 
 - prints the two lines you add yourself:
 
@@ -71,7 +78,7 @@ node ace configure @izzyjs/ui
   ```
 
   ```js
-  // resources/js/app.js — registers every izzy-* element and window.Izzy
+  // resources/js/app.js — registers every izzy-* element and window.IzzyUI
   import '@izzyjs/ui/client'
   ```
 
@@ -81,25 +88,25 @@ node ace configure @izzyjs/ui
 Then copy the components you need (dependencies are resolved for you):
 
 ```sh
-node ace izzy:add button input dialog          # + their deps (form-field…)
-node ace izzy:add --all                        # everything
-node ace izzy:add input --force                # overwrite files you already have
+node ace ui:add button input dialog          # + their deps (form-field…)
+node ace ui:add --all                        # everything
+node ace ui:add input --force                # overwrite files you already have
 ```
 
 Existing files are skipped (`skipped (exists)`) unless `--force` is given; unknown names exit with code 1 and list the
 valid names. Free templates are read from the installed package: no network access.
 
-The provider registers the `$izzy` Edge global and `edge-iconify` with the configured collection. It works without
-`config/izzy.ts` (defaults are used).
+The provider registers the `$ui` Edge global and `edge-iconify` with the configured collection. It works without
+`config/ui.ts` (defaults are used).
 
 ## Usage basics
 
 ```edge
-@izzy.button({ tone: 'brand', iconStart: 'lucide:plus' })
+@ui.button({ tone: 'brand', iconStart: 'lucide:plus' })
   New project
 @end
 
-@!izzy.input({ label: 'Email', name: 'email', type: 'email', required: true, hint: 'We never share it.' })
+@!ui.input({ label: 'Email', name: 'email', type: 'email', required: true, hint: 'We never share it.' })
 ```
 
 Rules shared by every template:
@@ -112,36 +119,36 @@ Rules shared by every template:
   `appearance`: `solid | soft | outline | plain`. Icons are Iconify names (`lucide:plus`).
 - Form controls take `label`, `hint`, `error`, wire `for`/`id`, `aria-describedby` and `aria-invalid`. When `error` is
   omitted it is read from the VineJS flash messages (`errors.<name>`) automatically. `required` shows an `aria-hidden` `*`.
-- Hyphenated component files are called with camelCase tags: `menu-item.edge` → `@izzy.menuItem(...)`,
-  `confirm-dialog.edge` → `@izzy.confirmDialog(...)`.
+- Hyphenated component files are called with camelCase tags: `menu-item.edge` → `@ui.menuItem(...)`,
+  `confirm-dialog.edge` → `@ui.confirmDialog(...)`.
 
 ## Livewire & Alpine
 
 Pass `wire:*` / `x-*` attributes as props; they land on the element that owns the value:
 
 ```edge
-@!izzy.input({ label: 'Email', name: 'email', 'wire:model.live': 'email' })
-@!izzy.nativeSelect({ label: 'Country', name: 'country', options: countries, 'wire:model': 'country' })
-@!izzy.textarea({ label: 'Notes', name: 'notes', autosize: true, 'wire:model': 'notes' })
-@izzy.tabs({ items: ['Overview', 'Activity'], 'wire:model': 'tab' }) … @end
-@!izzy.switch({ label: 'Notifications', name: 'notify', 'x-model': 'notify' })
+@!ui.input({ label: 'Email', name: 'email', 'wire:model.live': 'email' })
+@!ui.nativeSelect({ label: 'Country', name: 'country', options: countries, 'wire:model': 'country' })
+@!ui.textarea({ label: 'Notes', name: 'notes', autosize: true, 'wire:model': 'notes' })
+@ui.tabs({ items: ['Overview', 'Activity'], 'wire:model': 'tab' }) … @end
+@!ui.switch({ label: 'Notifications', name: 'notify', 'x-model': 'notify' })
 ```
 
 - **Morph-safe**: elements set up in `connectedCallback` and tear down in `disconnectedCallback` (AbortController).
   State that must survive a morph (`open`, `value`, `collapsed`, `index`, `sort`…) is reflected to attributes.
 - **Toasts from PHP or Alpine**: `$this->dispatch('izzy:toast', message: 'Saved', tone: 'success')` or
   `x-on:click="$dispatch('izzy:toast', { message: 'Saved' })"`. Server flash: put an array under the `izzy.toasts` flash key
-  and `@!izzy.toaster()` shows it on load.
+  and `@!ui.toaster()` shows it on load.
 - **Dialogs**: `$this->dispatch('izzy:dialog-open', id: 'invite')`.
-- **Pagination**: `@!izzy.pagination({ paginator, wire: true })` renders `wire:click="gotoPage(n)"` buttons.
+- **Pagination**: `@!ui.pagination({ paginator, wire: true })` renders `wire:click="gotoPage(n)"` buttons.
 
-## Client API (`window.Izzy`)
+## Client API (`window.IzzyUI`)
 
 ```js
-Izzy.dialog.open('invite')          // or any element with data-izzy-open="invite"
-Izzy.dialog.close('invite')         // or data-izzy-close="invite" (empty: closest dialog)
-Izzy.toast('Saved', { tone: 'success', title: 'Done', duration: 4000 })  // duration 0 = sticky
-Izzy.version                        // '0.2.0'
+IzzyUI.dialog.open('invite')          // or any element with data-izzy-open="invite"
+IzzyUI.dialog.close('invite')         // or data-izzy-close="invite" (empty: closest dialog)
+IzzyUI.toast('Saved', { tone: 'success', title: 'Done', duration: 4000 })  // duration 0 = sticky
+IzzyUI.version                        // '0.2.0'
 ```
 
 Window events listened to: `izzy:toast` `{ message, tone, title, duration }` (an array is accepted too),
@@ -152,18 +159,18 @@ and native `input` / `change` on every value change made by the user.
 Every user-facing string of an element can be overridden with a `label-*` attribute (e.g. `label-copied="Copié"`,
 `label-selected="{n} jours"`), and templates expose the visible texts as props.
 
-## Server helper (`$izzy`)
+## Server helper (`$ui`)
 
 | member | purpose |
 |---|---|
-| `$izzy.tv` | `tv` from tailwind-variants (wired to tailwind-merge) |
-| `$izzy.cx(...values)` | merge classes: strings, arrays, `{ class: condition }`; falsy dropped; conflicts resolved |
-| `$izzy.id(prefix)` | unique id per call, e.g. `izzy-field-3f9a2c` |
-| `$izzy.bool(v)` | `true/'true'/''/'1'` → true; `false/'false'/undefined/null/'0'` → false |
-| `$izzy.fieldError(ctx, name)` | first message of `ctx.flashMessages.get('errors.' + name)` or `null` |
-| `$izzy.options(list)` / `groups` / `values` / `includes` | normalise option lists (`['a']`, `{ a: 'A' }`, `[{ value, label, group, disabled }]`) |
-| `$izzy.initials(name)` / `json(v)` | avatar initials, safe JSON for attributes |
-| `$izzy.pages(current, last, siblings)` / `pageUrl(base, n)` | pagination windows (`[1, null, 4, 5, 6, null, 10]`) and URLs keeping the query string |
+| `$ui.tv` | `tv` from tailwind-variants (wired to tailwind-merge) |
+| `$ui.cx(...values)` | merge classes: strings, arrays, `{ class: condition }`; falsy dropped; conflicts resolved |
+| `$ui.id(prefix)` | unique id per call, e.g. `izzy-field-3f9a2c` |
+| `$ui.bool(v)` | `true/'true'/''/'1'` → true; `false/'false'/undefined/null/'0'` → false |
+| `$ui.fieldError(ctx, name)` | first message of `ctx.flashMessages.get('errors.' + name)` or `null` |
+| `$ui.options(list)` / `groups` / `values` / `includes` | normalise option lists (`['a']`, `{ a: 'A' }`, `[{ value, label, group, disabled }]`) |
+| `$ui.initials(name)` / `json(v)` | avatar initials, safe JSON for attributes |
+| `$ui.pages(current, last, siblings)` / `pageUrl(base, n)` | pagination windows (`[1, null, 4, 5, 6, null, 10]`) and URLs keeping the query string |
 
 ## Design tokens
 
@@ -195,67 +202,67 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 
 | component | example |
 |---|---|
-| `button` — tones, appearances, sizes, `iconStart`/`iconEnd`/`iconOnly`, `loading`, `disabled`, `href`, `block`, `shortcut` | `@izzy.button({ tone: 'brand', iconStart: 'lucide:plus', loading: saving }) Save @end` |
-| `button-row` — joins buttons | `@izzy.buttonRow({ label: 'Text alignment' }) … @end` |
-| `badge` — tone, appearance (solid/soft/outline), size, icon, `dot`, `removable` | `@izzy.badge({ tone: 'success', dot: true }) Active @end` |
-| `alert` — tone, title, icon, `variant="inline\|banner"`, actions slot, `dismissible` (`<izzy-dismiss>`) | `@izzy.alert({ tone: 'warning', title: 'Trial ends soon', dismissible: true }) Upgrade to keep your data. @end` |
-| `card` — `title`, `description`, `padding`, `as`, header/footer slots | `@izzy.card({ title: 'Billing', description: 'Manage your plan' }) … @end` |
-| `heading` / `text` / `link` / `kbd` / `divider` | `@!izzy.heading({ level: 2, size: 'xl', text: 'Settings' })` · `@!izzy.text({ tone: 'soft', text: '…' })` · `@izzy.link({ href: '/docs', external: true }) Docs @end` · `@!izzy.kbd({ text: '⌘K' })` · `@!izzy.divider({ label: 'or' })` |
-| `form-field` — wrapper for custom controls | `@izzy.formField({ label: 'Name', for: 'name', error }) <input id="name"> @end` |
-| `fieldset` | `@izzy.fieldset({ legend: 'Profile', description: 'Public information' }) … @end` |
-| `input` — `iconStart`/`iconEnd`, `prefix`/`suffix`, `clearable`, `revealable`, `copyable` (`<izzy-field-tools>`), `layout="inline"` | `@!izzy.input({ label: 'Search', name: 'q', iconStart: 'lucide:search', clearable: true, 'wire:model.live': 'q' })` |
-| `input-group` (+ `input-addon`) | `@izzy.inputGroup({ label: 'Website' }) @!izzy.inputAddon({ text: 'https://' }) @!izzy.input({ name: 'domain' }) @end` |
-| `textarea` — `autosize` (`<izzy-autosize>`), `maxRows`, `counter` | `@!izzy.textarea({ label: 'Bio', name: 'bio', autosize: true, maxlength: 280, counter: true })` |
-| `native-select` | `@!izzy.nativeSelect({ label: 'Role', name: 'role', options: ['Admin', 'Editor'] })` |
-| `checkbox` — `indeterminate`, `description` | `@!izzy.checkbox({ label: 'Accept the terms', name: 'terms', required: true })` |
-| `checkbox-group` — `variant="list\|cards\|chips"`, `direction` | `@!izzy.checkboxGroup({ legend: 'Channels', name: 'channels', options: ['Email', 'SMS'], variant: 'chips' })` |
-| `radio-group` — `variant="list\|cards\|segmented"`, `direction` | `@!izzy.radioGroup({ legend: 'Plan', name: 'plan', options: plans, variant: 'cards' })` |
-| `switch` — checkbox with `role=switch` | `@!izzy.switch({ label: 'Email notifications', name: 'notify', checked: true })` |
+| `button` — tones, appearances, sizes, `iconStart`/`iconEnd`/`iconOnly`, `loading`, `disabled`, `href`, `block`, `shortcut` | `@ui.button({ tone: 'brand', iconStart: 'lucide:plus', loading: saving }) Save @end` |
+| `button-row` — joins buttons | `@ui.buttonRow({ label: 'Text alignment' }) … @end` |
+| `badge` — tone, appearance (solid/soft/outline), size, icon, `dot`, `removable` | `@ui.badge({ tone: 'success', dot: true }) Active @end` |
+| `alert` — tone, title, icon, `variant="inline\|banner"`, actions slot, `dismissible` (`<izzy-dismiss>`) | `@ui.alert({ tone: 'warning', title: 'Trial ends soon', dismissible: true }) Upgrade to keep your data. @end` |
+| `card` — `title`, `description`, `padding`, `as`, header/footer slots | `@ui.card({ title: 'Billing', description: 'Manage your plan' }) … @end` |
+| `heading` / `text` / `link` / `kbd` / `divider` | `@!ui.heading({ level: 2, size: 'xl', text: 'Settings' })` · `@!ui.text({ tone: 'soft', text: '…' })` · `@ui.link({ href: '/docs', external: true }) Docs @end` · `@!ui.kbd({ text: '⌘K' })` · `@!ui.divider({ label: 'or' })` |
+| `form-field` — wrapper for custom controls | `@ui.formField({ label: 'Name', for: 'name', error }) <input id="name"> @end` |
+| `fieldset` | `@ui.fieldset({ legend: 'Profile', description: 'Public information' }) … @end` |
+| `input` — `iconStart`/`iconEnd`, `prefix`/`suffix`, `clearable`, `revealable`, `copyable` (`<izzy-field-tools>`), `layout="inline"` | `@!ui.input({ label: 'Search', name: 'q', iconStart: 'lucide:search', clearable: true, 'wire:model.live': 'q' })` |
+| `input-group` (+ `input-addon`) | `@ui.inputGroup({ label: 'Website' }) @!ui.inputAddon({ text: 'https://' }) @!ui.input({ name: 'domain' }) @end` |
+| `textarea` — `autosize` (`<izzy-autosize>`), `maxRows`, `counter` | `@!ui.textarea({ label: 'Bio', name: 'bio', autosize: true, maxlength: 280, counter: true })` |
+| `native-select` | `@!ui.nativeSelect({ label: 'Role', name: 'role', options: ['Admin', 'Editor'] })` |
+| `checkbox` — `indeterminate`, `description` | `@!ui.checkbox({ label: 'Accept the terms', name: 'terms', required: true })` |
+| `checkbox-group` — `variant="list\|cards\|chips"`, `direction` | `@!ui.checkboxGroup({ legend: 'Channels', name: 'channels', options: ['Email', 'SMS'], variant: 'chips' })` |
+| `radio-group` — `variant="list\|cards\|segmented"`, `direction` | `@!ui.radioGroup({ legend: 'Plan', name: 'plan', options: plans, variant: 'cards' })` |
+| `switch` — checkbox with `role=switch` | `@!ui.switch({ label: 'Email notifications', name: 'notify', checked: true })` |
 
 ### Overlays & navigation
 
 | component | example |
 |---|---|
 | `menu` + `menu-item`, `menu-check`, `menu-radio-group`, `menu-radio`, `menu-label`, `menu-divider`, `menu-sub` — `<izzy-menu>` | see below |
-| `popover` — `<izzy-popover>`, `placement`, `title`, `width`, trigger slot | `@izzy.popover({ title: 'Filters', placement: 'bottom-start' }) @slot('trigger') @izzy.button() Filters @end @end … @end` |
-| `tooltip` — `<izzy-tooltip>`, `text`, `shortcut`, `placement` (and `delay` on the element) | `@izzy.tooltip({ text: 'Save changes', shortcut: '⌘S' }) @!izzy.button({ iconStart: 'lucide:save', iconOnly: true, 'aria-label': 'Save' }) @end` |
+| `popover` — `<izzy-popover>`, `placement`, `title`, `width`, trigger slot | `@ui.popover({ title: 'Filters', placement: 'bottom-start' }) @slot('trigger') @ui.button() Filters @end @end … @end` |
+| `tooltip` — `<izzy-tooltip>`, `text`, `shortcut`, `placement` (and `delay` on the element) | `@ui.tooltip({ text: 'Save changes', shortcut: '⌘S' }) @!ui.button({ iconStart: 'lucide:save', iconOnly: true, 'aria-label': 'Save' }) @end` |
 | `dialog` + `dialog-trigger` — `<izzy-dialog>` on native `<dialog>`, `size`, `persistent`, `closable`, `role`, footer slot | see below |
-| `confirm-dialog` — `role=alertdialog`, `tone`, confirm/cancel labels | `@!izzy.confirmDialog({ id: 'delete', title: 'Delete project?', message: 'This cannot be undone.', confirmLabel: 'Delete', tone: 'danger', 'wire:click': 'destroy' })` |
-| `toaster` — `<izzy-toaster>`, `position`, `max`, `duration`, `toasts`, server flash `izzy.toasts` | `@!izzy.toaster({ position: 'bottom-end' })` once per layout |
-| `tabs` + `tab-panel` — `<izzy-tabs>`, `appearance="line\|pill\|boxed"`, `orientation`, form-associated | `@izzy.tabs({ items: ['Overview', 'Activity'], value: 'Overview', label: 'Project', 'wire:model': 'tab' }) @izzy.tabPanel({ value: 'Overview' }) … @end @end` |
-| `accordion` + `accordion-item` — `<izzy-accordion>` over `<details>`, `type="single\|multiple"`, `appearance` | `@izzy.accordion({ type: 'single' }) @izzy.accordionItem({ title: 'Is it free?', open: true }) Yes. @end @end` |
-| `breadcrumb` + `breadcrumb-item` | `@!izzy.breadcrumb({ items: [{ label: 'Home', href: '/', icon: 'lucide:house' }, { label: 'Settings' }] })` |
-| `pagination` — links, `simple`, `summary`, Lucid paginator or Livewire (`wire: true`) | `@!izzy.pagination({ paginator: posts, summary: true })` · `@!izzy.pagination({ page: 3, lastPage: 12, wire: true })` |
+| `confirm-dialog` — `role=alertdialog`, `tone`, confirm/cancel labels | `@!ui.confirmDialog({ id: 'delete', title: 'Delete project?', message: 'This cannot be undone.', confirmLabel: 'Delete', tone: 'danger', 'wire:click': 'destroy' })` |
+| `toaster` — `<izzy-toaster>`, `position`, `max`, `duration`, `toasts`, server flash `izzy.toasts` | `@!ui.toaster({ position: 'bottom-end' })` once per layout |
+| `tabs` + `tab-panel` — `<izzy-tabs>`, `appearance="line\|pill\|boxed"`, `orientation`, form-associated | `@ui.tabs({ items: ['Overview', 'Activity'], value: 'Overview', label: 'Project', 'wire:model': 'tab' }) @ui.tabPanel({ value: 'Overview' }) … @end @end` |
+| `accordion` + `accordion-item` — `<izzy-accordion>` over `<details>`, `type="single\|multiple"`, `appearance` | `@ui.accordion({ type: 'single' }) @ui.accordionItem({ title: 'Is it free?', open: true }) Yes. @end @end` |
+| `breadcrumb` + `breadcrumb-item` | `@!ui.breadcrumb({ items: [{ label: 'Home', href: '/', icon: 'lucide:house' }, { label: 'Settings' }] })` |
+| `pagination` — links, `simple`, `summary`, Lucid paginator or Livewire (`wire: true`) | `@!ui.pagination({ paginator: posts, summary: true })` · `@!ui.pagination({ page: 3, lastPage: 12, wire: true })` |
 
 ```edge
-@izzy.menu({ id: 'project-menu', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Project actions' })
-  @izzy.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
+@ui.menu({ id: 'project-menu', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Project actions' })
+  @ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
     Edit
   @end
-  @izzy.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-    @izzy.menuItem({ value: 'link' })
+  @ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
+    @ui.menuItem({ value: 'link' })
       Copy link
     @end
   @end
-  @izzy.menuCheck({ value: 'pinned', checked: true })
+  @ui.menuCheck({ value: 'pinned', checked: true })
     Pinned
   @end
-  @!izzy.menuDivider()
-  @izzy.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
+  @!ui.menuDivider()
+  @ui.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
     Delete
   @end
 @end
 
-@izzy.dialogTrigger({ target: 'invite', tone: 'brand' })
+@ui.dialogTrigger({ target: 'invite', tone: 'brand' })
   Invite people
 @end
-@izzy.dialog({ id: 'invite', title: 'Invite people', description: 'They will get an email.' })
-  @!izzy.input({ label: 'Email', name: 'email', autofocus: true })
+@ui.dialog({ id: 'invite', title: 'Invite people', description: 'They will get an email.' })
+  @!ui.input({ label: 'Email', name: 'email', autofocus: true })
   @slot('footer')
-    @izzy.button({ appearance: 'outline', 'data-izzy-close': 'invite' })
+    @ui.button({ appearance: 'outline', 'data-izzy-close': 'invite' })
       Cancel
     @end
-    @izzy.button({ tone: 'brand', 'wire:click': 'invite' })
+    @ui.button({ tone: 'brand', 'wire:click': 'invite' })
       Send invite
     @end
   @end
@@ -267,19 +274,19 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 
 | component | example |
 |---|---|
-| `avatar` — `src`, `name` (initials), `size`, `shape`, `status` | `@!izzy.avatar({ name: 'Amélie Laurent', status: 'online', size: 'lg' })` |
-| `progress` / `progress-ring` — `value`, `max`, indeterminate, `tone`, `label`, `showValue` | `@!izzy.progress({ label: 'Upload', value: 64, showValue: true })` · `@!izzy.progressRing({ value: 72, label: 'Storage' })` |
-| `skeleton` — `shape="line\|block\|circle"`, `lines` | `@!izzy.skeleton({ lines: 3, label: 'Loading comments' })` |
-| `spinner` — `size`, `label` | `@!izzy.spinner({ size: 'lg' })` |
-| `empty-state` — `icon`, `title`, `description`, actions slot | `@izzy.emptyState({ icon: 'lucide:inbox', title: 'No messages' }) @slot('actions') … @end @end` |
-| `copy-button` — `<izzy-copy>`, `value` or `target`, `iconOnly` | `@!izzy.copyButton({ value: apiKey, label: 'Copy API key' })` |
+| `avatar` — `src`, `name` (initials), `size`, `shape`, `status` | `@!ui.avatar({ name: 'Amélie Laurent', status: 'online', size: 'lg' })` |
+| `progress` / `progress-ring` — `value`, `max`, indeterminate, `tone`, `label`, `showValue` | `@!ui.progress({ label: 'Upload', value: 64, showValue: true })` · `@!ui.progressRing({ value: 72, label: 'Storage' })` |
+| `skeleton` — `shape="line\|block\|circle"`, `lines` | `@!ui.skeleton({ lines: 3, label: 'Loading comments' })` |
+| `spinner` — `size`, `label` | `@!ui.spinner({ size: 'lg' })` |
+| `empty-state` — `icon`, `title`, `description`, actions slot | `@ui.emptyState({ icon: 'lucide:inbox', title: 'No messages' }) @slot('actions') … @end @end` |
+| `copy-button` — `<izzy-copy>`, `value` or `target`, `iconOnly` | `@!ui.copyButton({ value: apiKey, label: 'Copy API key' })` |
 
 ---
 
 ## Izzy UI Pro
 
 Izzy UI Pro is a commercial add-on with advanced components. Pro components are **not** part of this repository or of
-the npm package: the same `izzy:add` command downloads them from the Izzy UI registry with your license key, writes the
+the npm package: the same `ui:add` command downloads them from the Izzy UI registry with your license key, writes the
 templates next to the Free ones and the element JavaScript under `jsDir`.
 
 Pro components: select, combobox, command palette, calendar, date-picker, time-picker, rich-text editor, chart, data
@@ -287,13 +294,13 @@ table (sortable), file-drop, color-picker, slider, otp, carousel, context-menu, 
 top-nav, user-chip, stat, timeline, toggle-group and avatar-stack, with 16 additional custom elements.
 
 ```sh
-node ace izzy:login                 # prompts for your key (hidden input) and verifies it
-node ace izzy:add select date-picker   # Pro items + their deps, Free (form-field) or Pro (calendar)
-node ace izzy:whoami                # license status; the key is only ever shown as izzy_pro_…abcd
-node ace izzy:logout
+node ace ui:login                 # prompts for your key (hidden input) and verifies it
+node ace ui:add select date-picker   # Pro items + their deps, Free (form-field) or Pro (calendar)
+node ace ui:whoami                # license status; the key is only ever shown as izzy_pro_…abcd
+node ace ui:logout
 ```
 
-- `izzy:login` accepts `--key <key>` for scripts. The key is stored in `~/.config/izzy-ui/auth.json` (mode 0600);
+- `ui:login` accepts `--key <key>` for scripts. The key is stored in `~/.config/izzy-ui/auth.json` (mode 0600);
   `IZZY_LICENSE_KEY` overrides it (CI). `IZZY_REGISTRY_URL` overrides `registryUrl`.
 - Pro element files go to `resources/js/izzy/elements/<name>.js` and the CLI keeps `resources/js/izzy/pro.js` up to date
   (one import per installed Pro element). Import it once, after the Free elements:
@@ -306,7 +313,7 @@ node ace izzy:logout
 
   Pro elements import only from `@izzyjs/ui/client/runtime`, so a bundler (Vite) resolves them against the same
   runtime instance as the Free elements.
-- Without a valid key, `izzy:add` names the Pro components you asked for, points to `izzy:login` and
+- Without a valid key, `ui:add` names the Pro components you asked for, points to `ui:login` and
   [the pricing page](https://ui.izzyjs.com/pricing), exits with code 1 and writes nothing. `--all` without a key installs the
   Free components only. Network and HTTP errors (401, 404, 429) produce readable messages; the key is never printed.
 
@@ -342,7 +349,7 @@ pnpm install
 pnpm build            # pnpm -r build: core (tsc + esbuild client) and showcase (Edge render + Tailwind)
 pnpm typecheck        # pnpm -r typecheck
 pnpm lint             # pnpm -r lint (ESLint, @adonisjs/eslint-config + Prettier)
-pnpm test             # Japa: helpers, registry, izzy:add/login/whoami/logout (mock registry), runtime, render tests
+pnpm test             # Japa: helpers, registry, ui:add/login/whoami/logout (mock registry), runtime, render tests
 pnpm e2e              # Playwright (chromium) + axe-core, light and dark
 pnpm check:names      # name hygiene check
 pnpm --filter @izzyjs/ui-showcase screenshots   # writes showcase/screenshots/*.png
@@ -354,7 +361,7 @@ Layout:
 packages/core/
   index.ts, configure.ts, providers/, commands/, stubs/
   src/helpers.ts, src/registry.ts (Free + Pro catalog), src/installer.ts, src/auth.ts, src/registry_client.ts
-  registry/izzy/*.edge     # the templates copied into apps
+  registry/ui/*.edge     # the templates copied into apps
   client/elements/*.ts     # one module per izzy-* element
   client/runtime.ts        # public runtime API (@izzyjs/ui/client/runtime)
   client/lib/*.ts          # runtime internals (base classes, positioning, filter, keys, global API, styles)
@@ -368,7 +375,7 @@ showcase/                  # static showcase, Playwright e2e and screenshots
 - **Extra tokens**: besides the palette of the spec, `css/izzy.css` defines `--color-izzy-<tone>-solid` and
   `--color-izzy-<tone>-text` (contrast-safe fills and text for every tone), `--shadow-izzy-overlay` and `--animate-izzy-*`
   keyframes. They are needed to pass WCAG AA in both themes.
-- **camelCase tags** for hyphenated component files (`@izzy.confirmDialog`), which is how Edge resolves them.
+- **camelCase tags** for hyphenated component files (`@ui.confirmDialog`), which is how Edge resolves them.
 - Toasts are `<div role="status">` items (danger toasts use `role="alert"`) in a live region rather than list items.
 - `dialog-trigger` is an extra convenience template (a `button` with `data-izzy-open`).
 - Empty values are not submitted by form-associated elements (like an unchecked checkbox), rather than as `""`.

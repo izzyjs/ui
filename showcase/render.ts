@@ -1,6 +1,6 @@
 /**
  * Renders the Izzy UI showcase (showcase.edge) with the registry templates mounted as
- * `components/izzy`, exactly as they would be after `node ace izzy:add --all`.
+ * `components/ui`, exactly as they would be after `node ace ui:add --all`.
  */
 import {
   copyFileSync,
@@ -21,17 +21,17 @@ import { demoData, demoFlash } from './data.js'
 const require = createRequire(import.meta.url)
 const root = fileURLToPath(new URL('./', import.meta.url))
 const dist = join(root, 'dist')
-const registry = fileURLToPath(new URL('../packages/core/registry/izzy', import.meta.url))
+const registry = fileURLToPath(new URL('../packages/core/registry/ui', import.meta.url))
 
 mkdirSync(join(root, 'components'), { recursive: true })
-if (!existsSync(join(root, 'components/izzy')))
-  symlinkSync(registry, join(root, 'components/izzy'), 'dir')
+if (!existsSync(join(root, 'components/ui')))
+  symlinkSync(registry, join(root, 'components/ui'), 'dir')
 mkdirSync(dist, { recursive: true })
 
 const edge = Edge.create()
 edge.use(edgeIconify)
 addCollection(JSON.parse(readFileSync(require.resolve('@iconify-json/lucide/icons.json'), 'utf-8')))
-edge.global('$izzy', izzyHelpers)
+edge.global('$ui', izzyHelpers)
 edge.mount(root)
 
 const renderer = edge.createRenderer()

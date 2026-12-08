@@ -69,7 +69,7 @@ export const demoData = {
   people: [
     {
       name: 'Amélie Laurent',
-      email: 'amelie@izzy.dev',
+      email: 'amelie@ui.dev',
       role: 'Owner',
       status: 'Active',
       joined: '2024-03-12',
@@ -77,7 +77,7 @@ export const demoData = {
     },
     {
       name: 'Kenji Watanabe',
-      email: 'kenji@izzy.dev',
+      email: 'kenji@ui.dev',
       role: 'Admin',
       status: 'Active',
       joined: '2024-06-02',
@@ -85,7 +85,7 @@ export const demoData = {
     },
     {
       name: 'Sofia Martínez',
-      email: 'sofia@izzy.dev',
+      email: 'sofia@ui.dev',
       role: 'Editor',
       status: 'Invited',
       joined: '2025-01-19',
@@ -93,7 +93,7 @@ export const demoData = {
     },
     {
       name: 'Noah Becker',
-      email: 'noah@izzy.dev',
+      email: 'noah@ui.dev',
       role: 'Viewer',
       status: 'Suspended',
       joined: '2023-11-30',
@@ -101,7 +101,7 @@ export const demoData = {
     },
     {
       name: 'Priya Raman',
-      email: 'priya@izzy.dev',
+      email: 'priya@ui.dev',
       role: 'Editor',
       status: 'Active',
       joined: '2025-08-07',

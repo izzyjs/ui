@@ -17,7 +17,7 @@
  *   `parsePlacement`.
  * - Keyboard & filtering: `matchesShortcut`, `typeahead`, `normalize`, `score`, `matches`, `filterItems`.
  * - Styles: `adoptStyles(key, css)` (one `<style>` per key, inside `@layer base`).
- * - Global API: `installGlobal` (`window.Izzy`: dialogs, toasts, `data-izzy-open` / `data-izzy-close`).
+ * - Global API: `installGlobal` (`window.IzzyUI`: dialogs, toasts, `data-izzy-open` / `data-izzy-close`).
  */
 export {
   IzzyElement,

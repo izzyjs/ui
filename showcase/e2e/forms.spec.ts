@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('izzy-field-tools') && (window as any).Izzy)
+  await page.waitForFunction(() => customElements.get('izzy-field-tools') && (window as any).IzzyUI)
 })
 
 test.describe('field tools, autosize, dismiss', () => {
@@ -69,7 +69,7 @@ test.describe('native forms', () => {
       )
     expect(await data()).toEqual(
       expect.arrayContaining([
-        ['email', 'ada@izzy.dev'],
+        ['email', 'ada@ui.dev'],
         ['country', 'fr'],
         ['size', 'm'],
         ['newsletter', 'on'],

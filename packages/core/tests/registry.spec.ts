@@ -49,7 +49,7 @@ test.group('registry', () => {
       if (entry.tier === 'free')
         for (const file of entry.files)
           assert.isTrue(
-            existsSync(join(registryRoot, 'izzy', file)),
+            existsSync(join(registryRoot, 'ui', file)),
             `${entry.name}: ${file} missing`
           )
     }
@@ -63,11 +63,11 @@ test.group('registry', () => {
     )
     for (const entry of proRegistry)
       for (const file of entry.files)
-        assert.isFalse(existsSync(join(registryRoot, 'izzy', file)), `${file} must not be bundled`)
+        assert.isFalse(existsSync(join(registryRoot, 'ui', file)), `${file} must not be bundled`)
   })
 
   test('every bundled template belongs to exactly one Free entry', ({ assert }) => {
-    const files = readdirSync(join(registryRoot, 'izzy')).filter((file) => file.endsWith('.edge'))
+    const files = readdirSync(join(registryRoot, 'ui')).filter((file) => file.endsWith('.edge'))
     for (const file of files) {
       const owners = freeRegistry.filter((entry) => entry.files.includes(file))
       assert.lengthOf(
@@ -94,7 +94,7 @@ test.group('registry', () => {
     for (const entry of freeRegistry) {
       const own = new Set(resolveComponents([entry.name]).flatMap((item) => item.files))
       for (const file of entry.files) {
-        const source = readFileSync(join(registryRoot, 'izzy', file), 'utf-8')
+        const source = readFileSync(join(registryRoot, 'ui', file), 'utf-8')
         for (const match of source.matchAll(/@!?izzy\.([a-zA-Z]+)\(/g)) {
           const kebab = match[1].replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)
           assert.isTrue(own.has(`${kebab}.edge`), `${file} uses ${kebab} which is not in its deps`)

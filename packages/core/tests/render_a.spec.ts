@@ -7,7 +7,7 @@ import { fakeFlash, render } from './helpers.js'
 test.group('render · foundations & forms', () => {
   test('button', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.button({ tone: 'brand', iconStart: 'lucide:plus', 'wire:click': 'save', class: 'px-9', shortcut: 'S' })
+      await render(`@ui.button({ tone: 'brand', iconStart: 'lucide:plus', 'wire:click': 'save', class: 'px-9', shortcut: 'S' })
 Save
 @end`)
     const button = $('[data-izzy="button"]')
@@ -23,7 +23,7 @@ Save
 
     const link = (
       await render(
-        `@!izzy.button({ href: '/docs', iconOnly: true, iconStart: 'lucide:x', 'aria-label': 'Close', loading: true })`
+        `@!ui.button({ href: '/docs', iconOnly: true, iconStart: 'lucide:x', 'aria-label': 'Close', loading: true })`
       )
     ).$('[data-izzy="button"]')
     assert.equal(link.tagName, 'A')
@@ -32,18 +32,16 @@ Save
     assert.equal(link.getAttribute('aria-disabled'), 'true')
     assert.exists(link.querySelector('[data-izzy-part="spinner"]'))
 
-    const disabled = (await render(`@!izzy.button({ disabled: 'true', type: 'submit' })`)).$(
-      'button'
-    )
+    const disabled = (await render(`@!ui.button({ disabled: 'true', type: 'submit' })`)).$('button')
     assert.isTrue(disabled.hasAttribute('disabled'))
     assert.equal(disabled.getAttribute('type'), 'submit')
-    const notDisabled = (await render(`@!izzy.button({ disabled: 'false' })`)).$('button')
+    const notDisabled = (await render(`@!ui.button({ disabled: 'false' })`)).$('button')
     assert.isFalse(notDisabled.hasAttribute('disabled'))
   })
 
   test('button-row', async ({ assert }) => {
-    const { $ } = await render(`@izzy.buttonRow({ label: 'Actions', class: 'gap-1' })
-@!izzy.button()
+    const { $ } = await render(`@ui.buttonRow({ label: 'Actions', class: 'gap-1' })
+@!ui.button()
 @end`)
     const row = $('[data-izzy="button-row"]')
     assert.equal(row.getAttribute('role'), 'group')
@@ -53,7 +51,7 @@ Save
 
   test('badge', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.badge({ tone: 'success', dot: true, removable: true, 'data-id': '7', class: 'ms-2' })
+      await render(`@ui.badge({ tone: 'success', dot: true, removable: true, 'data-id': '7', class: 'ms-2' })
 Live
 @end`)
     const badge = $('[data-izzy="badge"]')
@@ -67,7 +65,7 @@ Live
 
   test('alert', async ({ assert }) => {
     const danger = (
-      await render(`@izzy.alert({ tone: 'danger', title: 'Oops', dismissible: true, id: 'a1' })
+      await render(`@ui.alert({ tone: 'danger', title: 'Oops', dismissible: true, id: 'a1' })
 Broken
 @slot('actions')
 <button>Retry</button>
@@ -80,7 +78,7 @@ Broken
     assert.include(danger.querySelector('[data-izzy-part="description"]').textContent, 'Broken')
     assert.exists(danger.querySelector('[data-izzy-part="actions"] button'))
     assert.equal(danger.querySelector('izzy-dismiss button').getAttribute('aria-label'), 'Dismiss')
-    const info = (await render(`@!izzy.alert({ title: 'Hi', icon: 'none', variant: 'banner' })`)).$(
+    const info = (await render(`@!ui.alert({ title: 'Hi', icon: 'none', variant: 'banner' })`)).$(
       '[data-izzy="alert"]'
     )
     assert.equal(info.getAttribute('role'), 'status')
@@ -91,7 +89,7 @@ Broken
 
   test('card', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.card({ title: 'Plan', description: 'Desc', as: 'article', class: 'p-0' })
+      await render(`@ui.card({ title: 'Plan', description: 'Desc', as: 'article', class: 'p-0' })
 Body
 @slot('footer')
 Foot
@@ -107,38 +105,38 @@ Foot
 
   test('heading, text, link, kbd, divider', async ({ assert }) => {
     const heading = (
-      await render(`@!izzy.heading({ level: 4, size: '2xl', text: 'Hello', id: 'h' })`)
+      await render(`@!ui.heading({ level: 4, size: '2xl', text: 'Hello', id: 'h' })`)
     ).$('[data-izzy="heading"]')
     assert.equal(heading.tagName, 'H4')
     assert.include(heading.className, 'text-3xl')
     assert.equal(heading.id, 'h')
-    const text = (await render(`@!izzy.text({ as: 'span', tone: 'soft', text: 'Hi' })`)).$(
+    const text = (await render(`@!ui.text({ as: 'span', tone: 'soft', text: 'Hi' })`)).$(
       '[data-izzy="text"]'
     )
     assert.equal(text.tagName, 'SPAN')
     assert.include(text.className, 'text-izzy-ink-soft')
     const link = (
-      await render(`@izzy.link({ href: 'https://x.dev', external: true })
+      await render(`@ui.link({ href: 'https://x.dev', external: true })
 Docs
 @end`)
     ).$('[data-izzy="link"]')
     assert.equal(link.getAttribute('target'), '_blank')
     assert.equal(link.getAttribute('rel'), 'noopener noreferrer')
     assert.include(link.textContent, 'opens in a new tab')
-    const kbd = (await render(`@!izzy.kbd({ text: 'K' })`)).$('[data-izzy="kbd"]')
+    const kbd = (await render(`@!ui.kbd({ text: 'K' })`)).$('[data-izzy="kbd"]')
     assert.equal(kbd.tagName, 'KBD')
-    const divider = (await render(`@!izzy.divider({ orientation: 'vertical' })`)).$(
+    const divider = (await render(`@!ui.divider({ orientation: 'vertical' })`)).$(
       '[data-izzy="divider"]'
     )
     assert.equal(divider.getAttribute('role'), 'separator')
     assert.equal(divider.getAttribute('aria-orientation'), 'vertical')
-    const labelled = (await render(`@!izzy.divider({ label: 'or' })`)).$('[data-izzy="divider"]')
+    const labelled = (await render(`@!ui.divider({ label: 'or' })`)).$('[data-izzy="divider"]')
     assert.equal(labelled.getAttribute('aria-label'), 'or')
   })
 
   test('form-field and fieldset', async ({ assert }) => {
     const { $ } = await render(
-      `@izzy.formField({ label: 'Name', for: 'n', hint: 'Hint', name: 'name', required: true, class: 'mt-4' })
+      `@ui.formField({ label: 'Name', for: 'n', hint: 'Hint', name: 'name', required: true, class: 'mt-4' })
 <input id="n">
 @end`,
       { flashMessages: fakeFlash({ name: ['Name is required'] }) }
@@ -152,7 +150,7 @@ Docs
     assert.include($('#n-error').textContent, 'Name is required')
 
     const fieldset = (
-      await render(`@izzy.fieldset({ legend: 'Profile', description: 'Public', disabled: true })
+      await render(`@ui.fieldset({ legend: 'Profile', description: 'Public', disabled: true })
 x
 @end`)
     ).$('fieldset[data-izzy="fieldset"]')
@@ -166,7 +164,7 @@ x
 
   test('input', async ({ assert }) => {
     const { $ } = await render(
-      `@!izzy.input({ label: 'Email', name: 'email', 'wire:model.live': 'email', hint: 'Work email', required: true, class: 'max-w-sm', clearable: true, iconStart: 'lucide:mail' })`,
+      `@!ui.input({ label: 'Email', name: 'email', 'wire:model.live': 'email', hint: 'Work email', required: true, class: 'max-w-sm', clearable: true, iconStart: 'lucide:mail' })`,
       {
         flashMessages: fakeFlash({ email: ['Invalid email', 'Other'] }),
       }
@@ -185,7 +183,7 @@ x
     assert.exists($('izzy-field-tools [data-izzy-part="clear"][hidden]'))
 
     const explicit = await render(
-      `@!izzy.input({ name: 'email', error: 'Custom', type: 'password', revealable: true, prefix: 'https://', suffix: '.dev', id: 'pw' })`,
+      `@!ui.input({ name: 'email', error: 'Custom', type: 'password', revealable: true, prefix: 'https://', suffix: '.dev', id: 'pw' })`,
       {
         flashMessages: fakeFlash({ email: ['Invalid email'] }),
       }
@@ -194,15 +192,15 @@ x
     assert.equal(explicit.$('#pw').getAttribute('type'), 'password')
     assert.equal(explicit.$('[data-izzy-part="reveal"]').getAttribute('aria-pressed'), 'false')
     assert.equal(explicit.$('[data-izzy-part="prefix"]').textContent, 'https://')
-    const clean = await render(`@!izzy.input({ label: 'X', name: 'x' })`)
+    const clean = await render(`@!ui.input({ label: 'X', name: 'x' })`)
     assert.isNull(clean.$('input').getAttribute('aria-invalid'))
     assert.isNull(clean.$('input').getAttribute('aria-describedby'))
   })
 
   test('input-group and input-addon', async ({ assert }) => {
-    const { $ } = await render(`@izzy.inputGroup({ label: 'Price' })
-@!izzy.inputAddon({ text: '€' })
-@!izzy.input({ 'aria-label': 'Amount' })
+    const { $ } = await render(`@ui.inputGroup({ label: 'Price' })
+@!ui.inputAddon({ text: '€' })
+@!ui.input({ 'aria-label': 'Amount' })
 @end`)
     const group = $('[data-izzy="input-group"]')
     assert.equal(group.getAttribute('role'), 'group')
@@ -213,7 +211,7 @@ x
 
   test('textarea', async ({ assert }) => {
     const { $ } = await render(
-      `@izzy.textarea({ label: 'Bio', name: 'bio', autosize: true, maxRows: 5, counter: true, maxlength: 100, 'wire:model': 'bio' })
+      `@ui.textarea({ label: 'Bio', name: 'bio', autosize: true, maxRows: 5, counter: true, maxlength: 100, 'wire:model': 'bio' })
 Hello
 @end`,
       { flashMessages: fakeFlash({ bio: 'Too short' }) }
@@ -231,7 +229,7 @@ Hello
 
   test('native-select', async ({ assert }) => {
     const { $, $$ } = await render(
-      `@!izzy.nativeSelect({ label: 'Role', name: 'role', options: ['a', { value: 'b', label: 'B', disabled: true }], value: 'a', placeholder: 'Pick', 'wire:model': 'role' })`
+      `@!ui.nativeSelect({ label: 'Role', name: 'role', options: ['a', { value: 'b', label: 'B', disabled: true }], value: 'a', placeholder: 'Pick', 'wire:model': 'role' })`
     )
     const select = $('select')
     assert.exists($('[data-izzy="native-select"]'))
@@ -246,7 +244,7 @@ Hello
 
   test('checkbox', async ({ assert }) => {
     const { $ } = await render(
-      `@!izzy.checkbox({ label: 'Accept', name: 'terms', value: 'yes', 'wire:model': 'terms', required: true, indeterminate: true, class: 'mt-1' })`,
+      `@!ui.checkbox({ label: 'Accept', name: 'terms', value: 'yes', 'wire:model': 'terms', required: true, indeterminate: true, class: 'mt-1' })`,
       {
         flashMessages: fakeFlash({ terms: ['Must accept'] }),
       }
@@ -260,14 +258,14 @@ Hello
     assert.equal($('label').getAttribute('for'), input.id)
     assert.include($(`#${input.id}-error`).textContent, 'Must accept')
     assert.include($('script').textContent, 'indeterminate = true')
-    const bare = await render(`@!izzy.checkbox({ 'aria-label': 'Row 1' })`)
+    const bare = await render(`@!ui.checkbox({ 'aria-label': 'Row 1' })`)
     assert.notExists(bare.$('label'))
   })
 
   test('checkbox-group', async ({ assert }) => {
     for (const variant of ['list', 'cards', 'chips']) {
       const { $, $$ } = await render(
-        `@!izzy.checkboxGroup({ legend: 'Pick', name: 'tags[]', options: ['a', 'b'], value: ['b'], variant: '${variant}', 'wire:model': 'tags' })`,
+        `@!ui.checkboxGroup({ legend: 'Pick', name: 'tags[]', options: ['a', 'b'], value: ['b'], variant: '${variant}', 'wire:model': 'tags' })`,
         {
           flashMessages: fakeFlash({ tags: 'Choose at least one' }),
         }
@@ -288,7 +286,7 @@ Hello
   test('radio-group', async ({ assert }) => {
     for (const variant of ['list', 'cards', 'segmented']) {
       const { $, $$ } = await render(
-        `@!izzy.radioGroup({ legend: 'Plan', name: 'plan', options: ['free', { value: 'pro', label: 'Pro', disabled: true }], value: 'free', variant: '${variant}', 'wire:model': 'plan', required: true })`
+        `@!ui.radioGroup({ legend: 'Plan', name: 'plan', options: ['free', { value: 'pro', label: 'Pro', disabled: true }], value: 'free', variant: '${variant}', 'wire:model': 'plan', required: true })`
       )
       assert.equal(
         $('fieldset[data-izzy="radio-group"]').getAttribute('data-izzy-variant'),
@@ -307,7 +305,7 @@ Hello
 
   test('switch', async ({ assert }) => {
     const { $ } = await render(
-      `@!izzy.switch({ label: 'Notify', name: 'notify', checked: true, 'wire:model.live': 'notify', labelPosition: 'start' })`
+      `@!ui.switch({ label: 'Notify', name: 'notify', checked: true, 'wire:model.live': 'notify', labelPosition: 'start' })`
     )
     const input = $('input')
     assert.equal(input.getAttribute('type'), 'checkbox')

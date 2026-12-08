@@ -1,6 +1,6 @@
 /*
  * Izzy UI component registry. Each entry lists the Edge templates it ships
- * (relative to `registry/izzy/`), the entries it depends on and the custom
+ * (relative to `registry/ui/`), the entries it depends on and the custom
  * elements it needs at runtime.
  */
 import { fileURLToPath } from 'node:url'
@@ -12,7 +12,7 @@ export interface RegistryEntry {
   description: string
   /** `free` entries ship inside this package; `pro` entries are fetched from the Izzy UI registry. */
   tier: Tier
-  /** Edge templates (relative to `registry/izzy/` for Free entries, to `componentsDir` once installed). */
+  /** Edge templates (relative to `registry/ui/` for Free entries, to `componentsDir` once installed). */
   files: string[]
   deps: string[]
   elements: string[]
@@ -121,7 +121,7 @@ export const registry: RegistryEntry[] = [
   free('empty-state', 'Centered empty state with actions'),
   free('copy-button', 'Copy to clipboard button', { elements: ['izzy-copy'] }),
 
-  /* Pro — fetched from the registry with a license key (`node ace izzy:login`) */
+  /* Pro — fetched from the registry with a license key (`node ace ui:login`) */
   pro('select', 'Custom listbox select: single/multiple, searchable, clearable', {
     files: ['select-option'],
     deps: ['form-field'],

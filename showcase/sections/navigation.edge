@@ -1,23 +1,23 @@
 <div id="navigation" class="scroll-mt-24 space-y-14">
   <div class="border-b-[1.5px] border-izzy-line pb-4">
     <p class="text-xs font-bold uppercase tracking-[0.14em] text-izzy-brand-text">Izzy UI · Free</p>
-    @!izzy.heading({ level: 2, size: 'xl', text: 'Navigation' })
+    @!ui.heading({ level: 2, size: 'xl', text: 'Navigation' })
   </div>
 
-  @demo({ id: 'tabs', title: 'Tabs', description: 'APG tabs with automatic activation and roving tabindex. izzy-tabs exposes .value and fires input/change, so x-model and wire:model work on it.', tag: '@izzy.tabs' })
+  @demo({ id: 'tabs', title: 'Tabs', description: 'APG tabs with automatic activation and roving tabindex. izzy-tabs exposes .value and fires input/change, so x-model and wire:model work on it.', tag: '@ui.tabs' })
     <div class="flex flex-col gap-10">
       <div x-data="{ tab: 'activity' }">
-        @izzy.tabs({ id: 'tabs-line', label: 'Project sections', value: 'activity', 'x-model': 'tab', items: [{ value: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' }, { value: 'activity', label: 'Activity', icon: 'lucide:activity', badge: 4 }, { value: 'settings', label: 'Settings', icon: 'lucide:settings' }, { value: 'billing', label: 'Billing', icon: 'lucide:credit-card', disabled: true }] })
-          @izzy.tabPanel({ value: 'overview' })
+        @ui.tabs({ id: 'tabs-line', label: 'Project sections', value: 'activity', 'x-model': 'tab', items: [{ value: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' }, { value: 'activity', label: 'Activity', icon: 'lucide:activity', badge: 4 }, { value: 'settings', label: 'Settings', icon: 'lucide:settings' }, { value: 'billing', label: 'Billing', icon: 'lucide:credit-card', disabled: true }] })
+          @ui.tabPanel({ value: 'overview' })
           <p class="text-izzy-ink-soft">A summary of the project: goals, owners and the next milestone.</p>
           @end
-          @izzy.tabPanel({ value: 'activity' })
+          @ui.tabPanel({ value: 'activity' })
           <p class="text-izzy-ink-soft">4 new events since your last visit.</p>
           @end
-          @izzy.tabPanel({ value: 'settings' })
+          @ui.tabPanel({ value: 'settings' })
           <p class="text-izzy-ink-soft">Rename the project, change its visibility or archive it.</p>
           @end
-          @izzy.tabPanel({ value: 'billing' })
+          @ui.tabPanel({ value: 'billing' })
           <p class="text-izzy-ink-soft">Billing is disabled.</p>
           @end
         @end
@@ -26,28 +26,28 @@
       <div class="grid gap-10 md:grid-cols-2">
         <div>
           @!label({ text: 'Pill' })
-          @izzy.tabs({ id: 'tabs-pill', appearance: 'pill', label: 'Plan period', items: ['Monthly', 'Yearly', 'Lifetime'] })
-            @izzy.tabPanel({ value: 'Monthly' })
+          @ui.tabs({ id: 'tabs-pill', appearance: 'pill', label: 'Plan period', items: ['Monthly', 'Yearly', 'Lifetime'] })
+            @ui.tabPanel({ value: 'Monthly' })
             <p class="text-izzy-ink-soft">€12 per seat, billed monthly.</p>
             @end
-            @izzy.tabPanel({ value: 'Yearly' })
+            @ui.tabPanel({ value: 'Yearly' })
             <p class="text-izzy-ink-soft">€120 per seat — two months free.</p>
             @end
-            @izzy.tabPanel({ value: 'Lifetime' })
+            @ui.tabPanel({ value: 'Lifetime' })
             <p class="text-izzy-ink-soft">One payment, forever yours.</p>
             @end
           @end
         </div>
         <div>
           @!label({ text: 'Boxed · small' })
-          @izzy.tabs({ id: 'tabs-boxed', appearance: 'boxed', size: 'sm', label: 'Code sample', items: ['Edge', 'Livewire', 'Alpine'] })
-            @izzy.tabPanel({ value: 'Edge' })
-            <code class="text-izzy-ink-soft">@!izzy.input({ label: 'Email' })</code>
+          @ui.tabs({ id: 'tabs-boxed', appearance: 'boxed', size: 'sm', label: 'Code sample', items: ['Edge', 'Livewire', 'Alpine'] })
+            @ui.tabPanel({ value: 'Edge' })
+            <code class="text-izzy-ink-soft">@!ui.input({ label: 'Email' })</code>
             @end
-            @izzy.tabPanel({ value: 'Livewire' })
+            @ui.tabPanel({ value: 'Livewire' })
             <code class="text-izzy-ink-soft">'wire:model.live': 'email'</code>
             @end
-            @izzy.tabPanel({ value: 'Alpine' })
+            @ui.tabPanel({ value: 'Alpine' })
             <code class="text-izzy-ink-soft">'x-model': 'email'</code>
             @end
           @end
@@ -55,16 +55,16 @@
       </div>
       <div>
         @!label({ text: 'Vertical' })
-        @izzy.tabs({ id: 'tabs-vertical', orientation: 'vertical', label: 'Account settings', items: [{ value: 'profile', label: 'Profile', icon: 'lucide:user' }, { value: 'security', label: 'Security', icon: 'lucide:shield' }, { value: 'notifications', label: 'Notifications', icon: 'lucide:bell' }] })
-          @izzy.tabPanel({ value: 'profile' })
+        @ui.tabs({ id: 'tabs-vertical', orientation: 'vertical', label: 'Account settings', items: [{ value: 'profile', label: 'Profile', icon: 'lucide:user' }, { value: 'security', label: 'Security', icon: 'lucide:shield' }, { value: 'notifications', label: 'Notifications', icon: 'lucide:bell' }] })
+          @ui.tabPanel({ value: 'profile' })
           <div class="grid max-w-md gap-4">
-            @!izzy.input({ label: 'Display name', value: 'Amélie' })
+            @!ui.input({ label: 'Display name', value: 'Amélie' })
           </div>
           @end
-          @izzy.tabPanel({ value: 'security' })
+          @ui.tabPanel({ value: 'security' })
           <p class="text-izzy-ink-soft">Two-factor authentication is enabled.</p>
           @end
-          @izzy.tabPanel({ value: 'notifications' })
+          @ui.tabPanel({ value: 'notifications' })
           <p class="text-izzy-ink-soft">Email me about mentions and replies.</p>
           @end
         @end
@@ -72,21 +72,21 @@
     </div>
   @end
 
-  @demo({ id: 'accordion', title: 'Accordion', description: 'Built on native <details>, so content stays findable with Ctrl+F. type="single" closes siblings; height is animated unless reduced motion is requested.', tag: '@izzy.accordion' })
+  @demo({ id: 'accordion', title: 'Accordion', description: 'Built on native <details>, so content stays findable with Ctrl+F. type="single" closes siblings; height is animated unless reduced motion is requested.', tag: '@ui.accordion' })
     <div class="grid gap-8 lg:grid-cols-2">
       <div>
         @!label({ text: 'Contained · single' })
-        @izzy.accordion({ id: 'accordion-single' })
-          @izzy.accordionItem({ title: 'What is Izzy UI?', open: true })
+        @ui.accordion({ id: 'accordion-single' })
+          @ui.accordionItem({ title: 'What is Izzy UI?', open: true })
           A kit of Edge templates, native custom elements and design tokens for AdonisJS apps — copied into your project so you own the code.
           @end
-          @izzy.accordionItem({ title: 'Does it work with Livewire?' })
+          @ui.accordionItem({ title: 'Does it work with Livewire?' })
           Yes. Every value-holding element exposes .value and fires input/change, so wire:model works directly on it, and elements survive morphs.
           @end
-          @izzy.accordionItem({ title: 'Can I customise the look?' })
+          @ui.accordionItem({ title: 'Can I customise the look?' })
           Change the tokens in izzy.css or edit the copied templates — classes are merged, so a class prop always wins.
           @end
-          @izzy.accordionItem({ title: 'Disabled section', disabled: true })
+          @ui.accordionItem({ title: 'Disabled section', disabled: true })
           Hidden.
           @end
         @end
@@ -94,22 +94,22 @@
       <div class="flex flex-col gap-8">
         <div>
           @!label({ text: 'Separated · multiple' })
-          @izzy.accordion({ id: 'accordion-multiple', type: 'multiple', appearance: 'separated' })
-            @izzy.accordionItem({ title: 'Shipping', icon: 'lucide:truck', description: 'Free over €50' })
+          @ui.accordion({ id: 'accordion-multiple', type: 'multiple', appearance: 'separated' })
+            @ui.accordionItem({ title: 'Shipping', icon: 'lucide:truck', description: 'Free over €50' })
             Orders ship within 2 business days from our warehouse in Lyon.
             @end
-            @izzy.accordionItem({ title: 'Returns', icon: 'lucide:rotate-ccw', description: '30 days' })
+            @ui.accordionItem({ title: 'Returns', icon: 'lucide:rotate-ccw', description: '30 days' })
             Return any item within 30 days for a full refund.
             @end
           @end
         </div>
         <div>
           @!label({ text: 'Plain' })
-          @izzy.accordion({ appearance: 'plain' })
-            @izzy.accordionItem({ title: 'Keyboard support' })
+          @ui.accordion({ appearance: 'plain' })
+            @ui.accordionItem({ title: 'Keyboard support' })
             Enter / Space toggles, ArrowUp / ArrowDown / Home / End move between headers.
             @end
-            @izzy.accordionItem({ title: 'Accessibility' })
+            @ui.accordionItem({ title: 'Accessibility' })
             Summary elements expose their expanded state to assistive technology.
             @end
           @end
@@ -119,22 +119,22 @@
   @end
 
   <div class="grid gap-14 lg:grid-cols-2">
-    @demo({ id: 'breadcrumb', title: 'Breadcrumb', description: 'nav landmark with an ordered list; the last item gets aria-current="page".', tag: '@izzy.breadcrumb' })
+    @demo({ id: 'breadcrumb', title: 'Breadcrumb', description: 'nav landmark with an ordered list; the last item gets aria-current="page".', tag: '@ui.breadcrumb' })
       <div class="flex flex-col gap-5">
-        @!izzy.breadcrumb({ items: [{ label: 'Home', href: '#breadcrumb', icon: 'lucide:house' }, { label: 'Projects', href: '#breadcrumb' }, { label: 'Website redesign', href: '#breadcrumb' }, { label: 'Settings' }] })
-        @izzy.breadcrumb({ separator: 'lucide:slash', label: 'Docs breadcrumb' })
-          @!izzy.breadcrumbItem({ href: '#breadcrumb', label: 'Docs' })
-          @!izzy.breadcrumbItem({ href: '#breadcrumb', label: 'Components' })
-          @!izzy.breadcrumbItem({ label: 'Breadcrumb', current: true })
+        @!ui.breadcrumb({ items: [{ label: 'Home', href: '#breadcrumb', icon: 'lucide:house' }, { label: 'Projects', href: '#breadcrumb' }, { label: 'Website redesign', href: '#breadcrumb' }, { label: 'Settings' }] })
+        @ui.breadcrumb({ separator: 'lucide:slash', label: 'Docs breadcrumb' })
+          @!ui.breadcrumbItem({ href: '#breadcrumb', label: 'Docs' })
+          @!ui.breadcrumbItem({ href: '#breadcrumb', label: 'Components' })
+          @!ui.breadcrumbItem({ label: 'Breadcrumb', current: true })
         @end
       </div>
     @end
 
-  @demo({ id: 'pagination', title: 'Pagination', description: 'Links that keep other query parameters, a Lucid paginator object, a Livewire mode (wire:click="gotoPage(n)") and a compact simple variant.', tag: '@izzy.pagination' })
+  @demo({ id: 'pagination', title: 'Pagination', description: 'Links that keep other query parameters, a Lucid paginator object, a Livewire mode (wire:click="gotoPage(n)") and a compact simple variant.', tag: '@ui.pagination' })
     <div class="flex flex-col gap-8">
-      @!izzy.pagination({ page: 6, total: 240, perPage: 12, baseUrl: '?sort=name', summary: true })
-      @!izzy.pagination({ page: 2, lastPage: 4, wire: true, size: 'sm', label: 'Livewire pagination' })
-      @!izzy.pagination({ page: 3, lastPage: 9, simple: true, baseUrl: '?', label: 'Simple pagination' })
+      @!ui.pagination({ page: 6, total: 240, perPage: 12, baseUrl: '?sort=name', summary: true })
+      @!ui.pagination({ page: 2, lastPage: 4, wire: true, size: 'sm', label: 'Livewire pagination' })
+      @!ui.pagination({ page: 3, lastPage: 9, simple: true, baseUrl: '?', label: 'Simple pagination' })
     </div>
   @end
 

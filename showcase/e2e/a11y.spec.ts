@@ -39,7 +39,7 @@ for (const theme of ['light', 'dark'] as const) {
     let summary = await blockingViolations(page)
     expect(summary, JSON.stringify(summary, null, 2)).toEqual([])
     await page.keyboard.press('Escape')
-    await page.evaluate(() => (window as any).Izzy.dialog.open('dialog-demo'))
+    await page.evaluate(() => (window as any).IzzyUI.dialog.open('dialog-demo'))
     summary = await blockingViolations(page)
     expect(summary, JSON.stringify(summary, null, 2)).toEqual([])
   })

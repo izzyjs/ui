@@ -14,7 +14,7 @@
   ],
   "exports": {
     ".": "./build/index.js",
-    "./izzy_provider": "./build/providers/izzy_provider.js",
+    "./ui_provider": "./build/providers/ui_provider.js",
     "./commands": "./build/commands/main.js",
     "./commands/*": "./build/commands/*.js",
     "./helpers": "./build/src/helpers.js",

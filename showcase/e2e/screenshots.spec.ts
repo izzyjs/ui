@@ -10,7 +10,7 @@ const out = (name: string) => fileURLToPath(new URL(`../screenshots/${name}.png`
 async function open(page: Page, path: string, theme: 'light' | 'dark') {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${path}?theme=${theme}`)
-  await page.waitForFunction(() => customElements.get('izzy-menu') && (window as any).Izzy)
+  await page.waitForFunction(() => customElements.get('izzy-menu') && (window as any).IzzyUI)
   // the flash toast is fixed-position: dismiss it so it does not float over the page
   await page
     .locator('izzy-toaster [data-izzy-part="close"]')

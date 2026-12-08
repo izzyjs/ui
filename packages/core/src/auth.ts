@@ -1,5 +1,5 @@
 /*
- * Storage of the Izzy UI Pro license key used by `izzy:login`, `izzy:add` and friends.
+ * Storage of the Izzy UI Pro license key used by `ui:login`, `ui:add` and friends.
  * The key is never printed: use `maskKey()` when something has to be shown.
  */
 import { mkdir, readFile, rm, writeFile, chmod } from 'node:fs/promises'
@@ -43,7 +43,7 @@ export function normalizeRegistryUrl(url: string): string {
   return url.trim().replace(/\/+$/, '')
 }
 
-/** `IZZY_REGISTRY_URL` > `registryUrl` from `config/izzy.ts` > default. */
+/** `IZZY_REGISTRY_URL` > `registryUrl` from `config/ui.ts` > default. */
 export function resolveRegistryUrl(configured?: string, env: Env = process.env): string {
   return normalizeRegistryUrl(env.IZZY_REGISTRY_URL || configured || DEFAULT_REGISTRY_URL)
 }

@@ -8,4 +8,4 @@ cpSync(join(root, 'stubs'), join(root, 'build/stubs'), {
   recursive: true,
   filter: (src) => !src.endsWith('.ts'),
 })
-console.log(`copied ${readdirSync(join(root, 'registry/izzy')).length} templates and stubs`)
+console.log(`copied ${readdirSync(join(root, 'registry/ui')).length} templates and stubs`)

@@ -7,28 +7,28 @@ import { fakeFlash, render } from './helpers.js'
 test.group('render · overlays & navigation', () => {
   test('menu family', async ({ assert }) => {
     const { $, $$ } =
-      await render(`@izzy.menu({ id: 'm', trigger: 'Options', label: 'Options menu', placement: 'bottom-end', 'wire:key': 'menu-1', class: 'ms-2', width: 'w-64' })
-@izzy.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
+      await render(`@ui.menu({ id: 'm', trigger: 'Options', label: 'Options menu', placement: 'bottom-end', 'wire:key': 'menu-1', class: 'ms-2', width: 'w-64' })
+@ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
 Edit
 @end
-@izzy.menuItem({ href: '/x', tone: 'danger', disabled: true })
+@ui.menuItem({ href: '/x', tone: 'danger', disabled: true })
 Delete
 @end
-@izzy.menuCheck({ value: 'grid', checked: true })
+@ui.menuCheck({ value: 'grid', checked: true })
 Grid
 @end
-@izzy.menuRadioGroup({ label: 'Sort' })
-@izzy.menuRadio({ value: 'a', checked: true })
+@ui.menuRadioGroup({ label: 'Sort' })
+@ui.menuRadio({ value: 'a', checked: true })
 A
 @end
-@izzy.menuRadio({ value: 'b' })
+@ui.menuRadio({ value: 'b' })
 B
 @end
 @end
-@!izzy.menuLabel({ text: 'More' })
-@!izzy.menuDivider()
-@izzy.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-@izzy.menuItem({ value: 'mail' })
+@!ui.menuLabel({ text: 'More' })
+@!ui.menuDivider()
+@ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
+@ui.menuItem({ value: 'mail' })
 Mail
 @end
 @end
@@ -70,20 +70,20 @@ Mail
     assert.equal($('[data-izzy-part="sub-panel"]').getAttribute('role'), 'menu')
     assert.equal($('[data-izzy-part="sub-panel"]').getAttribute('aria-label'), 'Share')
 
-    const custom = await render(`@izzy.menu({ label: 'Account' })
+    const custom = await render(`@ui.menu({ label: 'Account' })
 @slot('trigger')
 <button id="custom">Me</button>
 @end
-@!izzy.menuItem({ value: 'x' })
+@!ui.menuItem({ value: 'x' })
 @end`)
     assert.exists(custom.$('[data-izzy-part="trigger"] #custom'))
-    const iconOnly = await render(`@!izzy.menu({ icon: 'lucide:ellipsis', label: 'More' })`)
+    const iconOnly = await render(`@!ui.menu({ icon: 'lucide:ellipsis', label: 'More' })`)
     assert.equal(iconOnly.$('[data-izzy-part="trigger"] button').getAttribute('aria-label'), 'More')
   })
 
   test('popover', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.popover({ id: 'p', title: 'Share', placement: 'top-start', 'x-ref': 'pop', width: 'w-96' })
+      await render(`@ui.popover({ id: 'p', title: 'Share', placement: 'top-start', 'x-ref': 'pop', width: 'w-96' })
 @slot('trigger')
 <button>Open</button>
 @end
@@ -103,7 +103,7 @@ Body
 
   test('tooltip', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.tooltip({ text: 'Save', shortcut: '⌘S', placement: 'bottom', class: 'ms-1' })
+      await render(`@ui.tooltip({ text: 'Save', shortcut: '⌘S', placement: 'bottom', class: 'ms-1' })
 <button aria-label="Save">S</button>
 @end`)
     const root = $('izzy-tooltip')
@@ -119,13 +119,13 @@ Body
 
   test('dialog + dialog-trigger', async ({ assert }) => {
     const { $ } =
-      await render(`@izzy.dialog({ id: 'invite', title: 'Invite', description: 'Add people', size: 'lg', persistent: true, 'wire:ignore.self': true, class: 'gap-9' })
+      await render(`@ui.dialog({ id: 'invite', title: 'Invite', description: 'Add people', size: 'lg', persistent: true, 'wire:ignore.self': true, class: 'gap-9' })
 Body
 @slot('footer')
 <button>OK</button>
 @end
 @end
-@izzy.dialogTrigger({ target: 'invite', tone: 'brand', 'wire:click': 'prepare' })
+@ui.dialogTrigger({ target: 'invite', tone: 'brand', 'wire:click': 'prepare' })
 Open
 @end`)
     const root = $('izzy-dialog')
@@ -148,7 +148,7 @@ Open
     assert.equal(trigger.getAttribute('data-izzy-tone'), 'brand')
 
     const plain =
-      await render(`@izzy.dialog({ id: 'x', closable: false, open: true, 'aria-label': 'Plain' })
+      await render(`@ui.dialog({ id: 'x', closable: false, open: true, 'aria-label': 'Plain' })
 Hi
 @end`)
     assert.isNull(plain.$('[data-izzy-part="close"]'))
@@ -158,7 +158,7 @@ Hi
 
   test('confirm-dialog', async ({ assert }) => {
     const { $ } = await render(
-      `@!izzy.confirmDialog({ id: 'del', title: 'Delete?', message: 'Gone forever', confirmLabel: 'Delete', 'wire:click': 'destroy(4)' })`
+      `@!ui.confirmDialog({ id: 'del', title: 'Delete?', message: 'Gone forever', confirmLabel: 'Delete', 'wire:click': 'destroy(4)' })`
     )
     assert.equal($('izzy-dialog').getAttribute('data-izzy'), 'confirm-dialog')
     const dialog = $('dialog')
@@ -171,7 +171,7 @@ Hi
     assert.include(confirm.textContent, 'Delete')
     const cancel = $('[data-izzy-part="close"]')
     assert.isTrue(cancel.hasAttribute('autofocus'))
-    const slotted = await render(`@izzy.confirmDialog({ id: 'c' })
+    const slotted = await render(`@ui.confirmDialog({ id: 'c' })
 @slot('confirm')
 <form method="POST"><button id="own">Go</button></form>
 @end
@@ -182,7 +182,7 @@ Hi
 
   test('toaster reads server flash toasts', async ({ assert }) => {
     const { $ } = await render(
-      `@!izzy.toaster({ position: 'top-center', max: 3, toasts: [{ message: 'Inline' }] })`,
+      `@!ui.toaster({ position: 'top-center', max: 3, toasts: [{ message: 'Inline' }] })`,
       {
         flashMessages: fakeFlash({}, { 'izzy.toasts': [{ message: 'Saved', tone: 'success' }] }),
       }
@@ -198,17 +198,17 @@ Hi
     assert.equal($('[data-izzy-part="list"]').getAttribute('aria-live'), 'polite')
     const template = $('template[data-izzy-part="template"]')
     assert.exists(template)
-    const empty = await render(`@!izzy.toaster()`)
+    const empty = await render(`@!ui.toaster()`)
     assert.isFalse(empty.$('izzy-toaster').hasAttribute('data-initial'))
   })
 
   test('tabs + tab-panel', async ({ assert }) => {
     const { $, $$ } =
-      await render(`@izzy.tabs({ id: 't', items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', disabled: true }, 'c'], value: 'c', name: 'tab', 'wire:model.live': 'tab', appearance: 'pill', label: 'Sections', class: 'mt-6' })
-@izzy.tabPanel({ value: 'a', class: 'p-2' })
+      await render(`@ui.tabs({ id: 't', items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', disabled: true }, 'c'], value: 'c', name: 'tab', 'wire:model.live': 'tab', appearance: 'pill', label: 'Sections', class: 'mt-6' })
+@ui.tabPanel({ value: 'a', class: 'p-2' })
 PA
 @end
-@izzy.tabPanel({ value: 'c' })
+@ui.tabPanel({ value: 'c' })
 PC
 @end
 @end`)
@@ -236,7 +236,7 @@ PC
     assert.isTrue(panelA.hasAttribute('hidden'))
     assert.include(panelA.className, 'p-2')
     assert.isFalse($('#t-panel-c').hasAttribute('hidden'))
-    const vertical = await render(`@!izzy.tabs({ items: ['x', 'y'], orientation: 'vertical' })`)
+    const vertical = await render(`@!ui.tabs({ items: ['x', 'y'], orientation: 'vertical' })`)
     assert.equal(vertical.$('izzy-tabs').getAttribute('orientation'), 'vertical')
     assert.equal(vertical.$('[role="tablist"]').getAttribute('aria-orientation'), 'vertical')
     assert.equal(vertical.$('izzy-tabs').getAttribute('value'), 'x')
@@ -244,11 +244,11 @@ PC
 
   test('accordion + accordion-item', async ({ assert }) => {
     const { $, $$ } =
-      await render(`@izzy.accordion({ type: 'multiple', appearance: 'separated', class: 'mt-4', 'wire:key': 'faq' })
-@izzy.accordionItem({ title: 'One', open: true, icon: 'lucide:info' })
+      await render(`@ui.accordion({ type: 'multiple', appearance: 'separated', class: 'mt-4', 'wire:key': 'faq' })
+@ui.accordionItem({ title: 'One', open: true, icon: 'lucide:info' })
 C1
 @end
-@izzy.accordionItem({ title: 'Two', disabled: true, description: 'More' })
+@ui.accordionItem({ title: 'Two', disabled: true, description: 'More' })
 C2
 @end
 @end`)
@@ -268,7 +268,7 @@ C2
 
   test('breadcrumb + breadcrumb-item', async ({ assert }) => {
     const { $, $$ } = await render(
-      `@!izzy.breadcrumb({ items: [{ label: 'Home', href: '/' }, { label: 'Users', href: '/users' }, { label: 'Ada' }], class: 'mb-4' })`
+      `@!ui.breadcrumb({ items: [{ label: 'Home', href: '/' }, { label: 'Users', href: '/users' }, { label: 'Ada' }], class: 'mb-4' })`
     )
     const nav = $('nav')
     assert.equal(nav.getAttribute('data-izzy'), 'breadcrumb')
@@ -277,9 +277,9 @@ C2
     assert.lengthOf($$('ol > li'), 3)
     assert.lengthOf($$('a'), 2)
     assert.equal($('[aria-current="page"]').textContent.trim(), 'Ada')
-    const slotted = await render(`@izzy.breadcrumb({ label: 'Trail' })
-@!izzy.breadcrumbItem({ href: '/', label: 'Root', 'wire:navigate': true })
-@!izzy.breadcrumbItem({ label: 'Leaf', current: true })
+    const slotted = await render(`@ui.breadcrumb({ label: 'Trail' })
+@!ui.breadcrumbItem({ href: '/', label: 'Root', 'wire:navigate': true })
+@!ui.breadcrumbItem({ label: 'Leaf', current: true })
 @end`)
     assert.equal(slotted.$('nav').getAttribute('aria-label'), 'Trail')
     assert.isTrue(slotted.$('a').hasAttribute('wire:navigate'))
@@ -288,7 +288,7 @@ C2
 
   test('pagination', async ({ assert }) => {
     const { $, $$ } = await render(
-      `@!izzy.pagination({ page: 5, total: 100, perPage: 10, baseUrl: '/users?q=a', summary: true, class: 'mt-8' })`
+      `@!ui.pagination({ page: 5, total: 100, perPage: 10, baseUrl: '/users?q=a', summary: true, class: 'mt-8' })`
     )
     const nav = $('nav')
     assert.equal(nav.getAttribute('data-izzy'), 'pagination')
@@ -305,7 +305,7 @@ C2
     )
     assert.include(nav.textContent.replace(/\s+/g, ' '), 'Showing 41–50 of 100')
 
-    const lucid = await render(`@!izzy.pagination({ paginator: paginator })`, {
+    const lucid = await render(`@!ui.pagination({ paginator: paginator })`, {
       paginator: {
         currentPage: 1,
         lastPage: 3,
@@ -317,11 +317,11 @@ C2
     assert.equal(lucid.$('[data-izzy-part="next"]').getAttribute('href'), '/p/2')
     assert.equal(lucid.$('[aria-disabled="true"]').textContent.trim(), 'Previous')
 
-    const wire = await render(`@!izzy.pagination({ page: 2, lastPage: 3, wire: 'setPage' })`)
+    const wire = await render(`@!ui.pagination({ page: 2, lastPage: 3, wire: 'setPage' })`)
     assert.equal(wire.$('[data-izzy-part="next"]').getAttribute('wire:click'), 'setPage(3)')
     assert.equal(wire.$('button[aria-label="Page 1"]').getAttribute('wire:click'), 'setPage(1)')
 
-    const simple = await render(`@!izzy.pagination({ page: 2, lastPage: 7, simple: true })`)
+    const simple = await render(`@!ui.pagination({ page: 2, lastPage: 7, simple: true })`)
     assert.include(simple.$('nav').textContent.replace(/\s+/g, ' '), 'Page 2 of 7')
   })
 })

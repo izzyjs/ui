@@ -3,7 +3,7 @@ import { recordEvents, remount, value } from './utils.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('izzy-tabs') && (window as any).Izzy)
+  await page.waitForFunction(() => customElements.get('izzy-tabs') && (window as any).IzzyUI)
 })
 
 test.describe('izzy-tabs', () => {

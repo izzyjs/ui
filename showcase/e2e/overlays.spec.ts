@@ -3,7 +3,7 @@ import { activeText, remount } from './utils.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('izzy-menu') && (window as any).Izzy)
+  await page.waitForFunction(() => customElements.get('izzy-menu') && (window as any).IzzyUI)
 })
 
 test.describe('izzy-menu', () => {
@@ -208,11 +208,11 @@ test.describe('izzy-dialog', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('Izzy.dialog.open/close, window events and the open attribute', async ({ page }) => {
-    await page.evaluate(() => (window as any).Izzy.dialog.open('dialog-sm'))
+  test('IzzyUI.dialog.open/close, window events and the open attribute', async ({ page }) => {
+    await page.evaluate(() => (window as any).IzzyUI.dialog.open('dialog-sm'))
     const dialog = page.getByRole('dialog', { name: 'Opened from JavaScript' })
     await expect(dialog).toBeVisible()
-    await page.evaluate(() => (window as any).Izzy.dialog.close('dialog-sm'))
+    await page.evaluate(() => (window as any).IzzyUI.dialog.close('dialog-sm'))
     await expect(dialog).toBeHidden()
     await page.evaluate(() =>
       window.dispatchEvent(new CustomEvent('izzy:dialog-open', { detail: { id: 'dialog-sm' } }))
@@ -245,13 +245,13 @@ test.describe('izzy-dialog', () => {
 })
 
 test.describe('izzy-toaster', () => {
-  test('server flash toast is shown on load; Izzy.toast adds toasts with tone/title; close button dismisses', async ({
+  test('server flash toast is shown on load; IzzyUI.toast adds toasts with tone/title; close button dismisses', async ({
     page,
   }) => {
     const list = page.locator('izzy-toaster [data-izzy-part="list"]')
     await expect(list.getByText('Welcome back! Your workspace is ready.')).toBeVisible()
     await page.evaluate(() =>
-      (window as any).Izzy.toast('Profile updated', {
+      (window as any).IzzyUI.toast('Profile updated', {
         tone: 'success',
         title: 'Saved',
         duration: 0,
@@ -294,7 +294,7 @@ test.describe('izzy-toaster', () => {
   test('keeps at most 5 toasts and survives a remount', async ({ page }) => {
     await remount(page, 'izzy-toaster')
     await page.evaluate(() => {
-      for (let i = 1; i <= 7; i++) (window as any).Izzy.toast('Toast ' + i, { duration: 0 })
+      for (let i = 1; i <= 7; i++) (window as any).IzzyUI.toast('Toast ' + i, { duration: 0 })
     })
     await expect(page.locator('[data-izzy-part="toast"]:not([data-izzy-leaving])')).toHaveCount(5)
     await expect(page.locator('[data-izzy-part="toast"]', { hasText: 'Toast 7' })).toBeVisible()

@@ -1,13 +1,13 @@
 import { test } from '@japa/runner'
 import { defineConfig, defaultIzzyConfig, resolveIcons } from '../src/define_config.js'
-import IzzyProvider from '../providers/izzy_provider.js'
+import IzzyProvider from '../providers/ui_provider.js'
 import { getCommand, getMetaData } from '../commands/main.js'
 
 test.group('config & provider', () => {
   test('defineConfig merges defaults', ({ assert }) => {
-    assert.equal(defineConfig().componentsDir, 'resources/views/components/izzy')
+    assert.equal(defineConfig().componentsDir, 'resources/views/components/ui')
     assert.equal(defineConfig({ componentsDir: 'x' }).componentsDir, 'x')
-    assert.equal(defaultIzzyConfig.componentsDir, 'resources/views/components/izzy')
+    assert.equal(defaultIzzyConfig.componentsDir, 'resources/views/components/ui')
   })
 
   test('resolveIcons unwraps JSON module namespaces', async ({ assert }) => {
@@ -20,13 +20,13 @@ test.group('config & provider', () => {
     })
   })
 
-  test('provider registers $izzy and does not throw without config', async ({ assert }) => {
+  test('provider registers $ui and does not throw without config', async ({ assert }) => {
     const { default: edge } = await import('edge.js')
     const app = { config: { get: () => undefined }, inDev: false } as any
     await new IzzyProvider(app).boot()
-    assert.property(edge.globals, '$izzy')
+    assert.property(edge.globals, '$ui')
     const html = await edge.renderRaw(
-      `{{ $izzy.cx('px-2', 'px-4') }} {{ svg('lucide:plus', { class: 'i' }) }}`
+      `{{ $ui.cx('px-2', 'px-4') }} {{ svg('lucide:plus', { class: 'i' }) }}`
     )
     assert.include(html, 'px-4')
     assert.include(html, '<svg')
@@ -44,9 +44,9 @@ test.group('config & provider', () => {
     const metas = await getMetaData()
     assert.deepEqual(
       metas.map((m) => m.commandName),
-      ['izzy:add', 'izzy:login', 'izzy:logout', 'izzy:whoami']
+      ['ui:add', 'ui:login', 'ui:logout', 'ui:whoami']
     )
-    assert.equal((await getCommand(metas[0]))?.commandName, 'izzy:add')
+    assert.equal((await getCommand(metas[0]))?.commandName, 'ui:add')
     assert.isNull(await getCommand({ ...metas[0], commandName: 'other' }))
   })
 })
