@@ -47,7 +47,7 @@ export function fakeFlash(
 ) {
   return {
     get(key: string) {
-      if (key.startsWith('errors.')) return errors[key.slice(7)]
+      if (key.startsWith('inputErrorsBag.')) return errors[key.slice('inputErrorsBag.'.length)]
       return extra[key]
     },
   }

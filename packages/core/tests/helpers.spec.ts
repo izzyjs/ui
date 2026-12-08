@@ -54,9 +54,9 @@ test.group('$ui helpers', () => {
       get(key: string) {
         return (
           {
-            'errors.email': ['Invalid email', 'Second'],
-            'errors.name': 'Required',
-            'errors.address.city': ['City required'],
+            'inputErrorsBag.email': ['Invalid email', 'Second'],
+            'inputErrorsBag.name': 'Required',
+            'inputErrorsBag.address.city': ['City required'],
           } as any
         )[key]
       },
@@ -70,6 +70,11 @@ test.group('$ui helpers', () => {
     assert.isNull(fieldError({ flashMessages: flash }, undefined))
     assert.equal(fieldError({ session: { flashMessages: flash } }, 'email'), 'Invalid email')
     assert.isNull(fieldError({ flashMessages: { get: () => [] } }, 'email'))
+  })
+
+  test('fieldError falls back to the older errors.<field> key', ({ assert }) => {
+    const flash = { get: (key: string) => (key === 'errors.email' ? 'Taken' : undefined) }
+    assert.equal(fieldError({ flashMessages: flash }, 'email'), 'Taken')
   })
 
   test('options, groups and values normalise props', ({ assert }) => {

@@ -3,7 +3,7 @@ title: Introduction
 description: Server-rendered UI components for AdonisJS, with Web Components for behaviour.
 ---
 
-Izzy UI is a set of UI components for **AdonisJS 6** apps that render HTML on the server with **Edge.js**. It works with plain forms, with **Livewire** and with **Alpine.js**, and needs no front-end framework.
+Izzy UI is a set of UI components for **AdonisJS 7** apps that render HTML on the server with **Edge.js**. It works with plain forms, with **Livewire** and with **Alpine.js**, and needs no front-end framework.
 
 ```edge preview
 <div class="flex flex-wrap items-center gap-3">

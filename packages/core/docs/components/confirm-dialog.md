@@ -27,7 +27,7 @@ Props that the component does not know go to the confirm button. Attach the acti
 @!ui.confirmDialog({ id: 'confirm-archive', title: 'Archive?', confirmLabel: 'Archive', tone: 'brand', 'wire:click': 'archive' })
 
 {{-- Submit a form by id --}}
-<form id="delete-form" method="POST" action="{{ route('projects.destroy', project) }}">
+<form id="delete-form" method="POST" action="{{ urlFor('projects.destroy', { id: project.id }) }}">
   {{ csrfField() }}
 </form>
 @!ui.confirmDialog({ id: 'confirm-destroy', title: 'Delete?', type: 'submit', form: 'delete-form' })

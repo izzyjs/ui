@@ -1,6 +1,6 @@
 {
   "name": "@izzyjs/ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Izzy UI: warm & rounded Edge.js components for AdonisJS 6, Alpine.js and Livewire",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=20.6.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
@@ -61,16 +61,16 @@
     "tailwind-variants": "^3.3.1"
   },
   "devDependencies": {
-    "@adonisjs/assembler": "^7.8.2",
-    "@adonisjs/core": "^6.21.0",
+    "@adonisjs/assembler": "^8.6.2",
+    "@adonisjs/core": "^7.7.2",
     "@adonisjs/eslint-config": "^2.1.2",
     "@adonisjs/prettier-config": "^1.5.0",
     "@iconify-json/lucide": "^1.2.164",
     "@japa/assert": "^4.2.0",
-    "@japa/file-system": "^2.3.2",
-    "@japa/runner": "^4",
+    "@japa/file-system": "^3.0.0",
+    "@japa/runner": "^5.4.0",
     "@poppinss/ts-exec": "^1.5.2",
-    "@types/node": "^22.20.7",
+    "@types/node": "^24.10.0",
     "edge.js": "^6.5.2",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
@@ -79,8 +79,8 @@
     "typescript": "~5.9.3"
   },
   "peerDependencies": {
-    "@adonisjs/core": "^6.2.0",
-    "edge.js": "^6.0.0"
+    "@adonisjs/core": "^7.0.0",
+    "edge.js": "^6.2.0"
   },
   "prettier": "@adonisjs/prettier-config",
   "repository": {

@@ -1,6 +1,6 @@
 # Izzy UI
 
-**Warm & rounded UI components for AdonisJS 6, Edge.js 6, Livewire and Alpine.js.**
+**Warm & rounded UI components for AdonisJS 7, Edge.js 6, Livewire and Alpine.js.**
 
 Izzy UI is a copy-into-your-app kit made of three parts:
 
@@ -40,7 +40,7 @@ palette, date pickers, editor, charts, data tables, app shell…) that install w
 
 ## Install
 
-Requirements: Node ≥ 20.6, `@adonisjs/core` ^6, `edge.js` ^6, Tailwind CSS ^4.
+Requirements: Node ≥ 24, `@adonisjs/core` ^7, `edge.js` ^6, Tailwind CSS ^4.
 
 ```sh
 npm i @izzyjs/ui
@@ -121,7 +121,7 @@ Rules shared by every template:
 - `size`: `sm | md | lg` (default `md`). `tone`: `neutral | brand | danger | success | warning | info`.
   `appearance`: `solid | soft | outline | plain`. Icons are Iconify names (`lucide:plus`).
 - Form controls take `label`, `hint`, `error`, wire `for`/`id`, `aria-describedby` and `aria-invalid`. When `error` is
-  omitted it is read from the VineJS flash messages (`errors.<name>`) automatically. `required` shows an `aria-hidden` `*`.
+  omitted it is read from the VineJS flash messages (`inputErrorsBag.<name>`) automatically. `required` shows an `aria-hidden` `*`.
 - Hyphenated component files are called with camelCase tags: `menu-item.edge` → `@ui.menuItem(...)`,
   `confirm-dialog.edge` → `@ui.confirmDialog(...)`.
 
@@ -170,7 +170,7 @@ Every user-facing string of an element can be overridden with a `label-*` attrib
 | `$ui.cx(...values)` | merge classes: strings, arrays, `{ class: condition }`; falsy dropped; conflicts resolved |
 | `$ui.id(prefix)` | unique id per call, e.g. `izzy-field-3f9a2c` |
 | `$ui.bool(v)` | `true/'true'/''/'1'` → true; `false/'false'/undefined/null/'0'` → false |
-| `$ui.fieldError(ctx, name)` | first message of `ctx.flashMessages.get('errors.' + name)` or `null` |
+| `$ui.fieldError(ctx, name)` | first message of `ctx.flashMessages.get('inputErrorsBag.' + name)` or `null` |
 | `$ui.options(list)` / `groups` / `values` / `includes` | normalise option lists (`['a']`, `{ a: 'A' }`, `[{ value, label, group, disabled }]`) |
 | `$ui.initials(name)` / `json(v)` | avatar initials, safe JSON for attributes |
 | `$ui.pages(current, last, siblings)` / `pageUrl(base, n)` | pagination windows (`[1, null, 4, 5, 6, null, 10]`) and URLs keeping the query string |

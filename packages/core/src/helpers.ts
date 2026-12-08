@@ -80,8 +80,9 @@ interface FlashBag {
 }
 
 /**
- * Returns the first validation message for a field, using the AdonisJS
- * flash-messages format (`errors.<field>` → string or array of strings).
+ * Returns the first validation message for a field, using the AdonisJS 7
+ * flash-messages format (`inputErrorsBag.<field>` → string or array of
+ * strings). The older `errors.<field>` key is read as a fallback.
  */
 export function fieldError(ctx: unknown, name?: string | null): string | null {
   if (!ctx || !name) return null
@@ -89,7 +90,7 @@ export function fieldError(ctx: unknown, name?: string | null): string | null {
   const bag = holder.flashMessages ?? holder.session?.flashMessages
   if (!bag || typeof bag.get !== 'function') return null
   const key = String(name).replace(/\[(\w*)\]/g, (_, part) => (part ? `.${part}` : ''))
-  const value = bag.get(`errors.${key}`)
+  const value = bag.get(`inputErrorsBag.${key}`) ?? bag.get(`errors.${key}`)
   if (Array.isArray(value)) return value.length ? String(value[0]) : null
   if (value === undefined || value === null || value === '') return null
   return String(value)

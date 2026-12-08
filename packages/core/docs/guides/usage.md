@@ -85,10 +85,10 @@ Besides the main content, some components have named slots, such as `footer` on 
 
 Form controls take `label`, `hint` and `error`. They wire `for`, `id`, `aria-describedby` and `aria-invalid` for you.
 
-When `error` is not passed, the control reads the first VineJS error for its `name` from the flash messages (`errors.<name>`). A form that fails validation and redirects back shows its errors without any extra code:
+When `error` is not passed, the control reads the first VineJS error for its `name` from the flash messages (`inputErrorsBag.<name>`). A form that fails validation and redirects back shows its errors without any extra code:
 
 ```edge
-<form method="POST" action="{{ route('profile.update') }}">
+<form method="POST" action="{{ urlFor('profile.update') }}">
   {{ csrfField() }}
   @!ui.input({ label: 'Display name', name: 'name', value: old('name') })
   @!ui.input({ label: 'Email', name: 'email', type: 'email', value: old('email') })

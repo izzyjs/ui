@@ -1,12 +1,12 @@
 ---
 title: Installation
-description: Add Izzy UI to an AdonisJS 6 app in three steps.
+description: Add Izzy UI to an AdonisJS 7 app in three steps.
 ---
 
 ## Requirements
 
-- Node.js 20.6 or newer
-- An AdonisJS 6 app with Edge.js 6 (`@adonisjs/core` ^6, `edge.js` ^6)
+- Node.js 24 or newer
+- An AdonisJS 7 app with Edge.js 6 (`@adonisjs/core` ^7, `edge.js` ^6)
 - Tailwind CSS v4 (installed for you if missing)
 
 ## 1. Install and configure
