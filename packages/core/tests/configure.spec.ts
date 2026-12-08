@@ -73,3 +73,82 @@ test.group('config & provider', () => {
     assert.isNull(await getCommand({ ...metas[0], commandName: 'other' }))
   })
 })
+
+test.group('configure (stack)', () => {
+  const ALL_DEPS = {
+    'tailwind-variants': '*',
+    'tailwind-merge': '*',
+    '@iconify-json/lucide': '*',
+    'tailwindcss': '^4',
+    'alpinejs': '*',
+    'adonisjs-livewire': '*',
+  }
+
+  async function setup(fs: any, deps: Record<string, string> = ALL_DEPS) {
+    await fs.create('package.json', JSON.stringify({ name: 'app', dependencies: deps }))
+    await fs.create('tsconfig.json', JSON.stringify({ compilerOptions: {} }))
+    await fs.create(
+      'adonisrc.ts',
+      `import { defineConfig } from '@adonisjs/core/app'\n\nexport default defineConfig({})\n`
+    )
+    const { AceFactory } = await import('@adonisjs/core/factories')
+    const { default: Configure } = await import('@adonisjs/core/commands/configure')
+    const ace = await new AceFactory().make(fs.baseUrl, { importer: (path) => import(path) })
+    ace.ui.switchMode('raw')
+    return { ace, Configure }
+  }
+
+  async function run(fs: any, args: string[], answer?: number) {
+    const { ace, Configure } = await setup(fs)
+    const command = await ace.create(Configure, ['@izzyjs/ui', ...args])
+    if (answer !== undefined) {
+      command.prompt.trap('Which stack does this app use?').chooseOption(answer)
+    }
+    const { configure } = await import('../configure.js')
+    await configure(command as any)
+    return command
+  }
+
+  test('--stack=livewire writes the stack and prints the Livewire snippet', async ({
+    fs,
+    assert,
+  }) => {
+    const command = await run(fs, ['--stack=livewire'])
+    const config = await fs.contents('config/ui.ts')
+    assert.include(config, "stack: 'livewire',")
+    const rc = await fs.contents('adonisrc.ts')
+    assert.include(rc, '@izzyjs/ui/ui_provider')
+    const logs = command.ui.logger
+      .getLogs()
+      .map((l: any) => l.message)
+      .join('\n')
+    assert.include(logs, '@livewireScripts')
+    assert.notInclude(logs, 'Alpine.start()')
+  })
+
+  test('--stack=alpine writes the stack and prints the Alpine snippet', async ({ fs, assert }) => {
+    const command = await run(fs, ['--stack=alpine'])
+    assert.include(await fs.contents('config/ui.ts'), "stack: 'alpine',")
+    const logs = command.ui.logger
+      .getLogs()
+      .map((l: any) => l.message)
+      .join('\n')
+    assert.include(logs, 'Alpine.start()')
+  })
+
+  test('asks for the stack when no flag is given', async ({ fs, assert }) => {
+    await run(fs, [], 0)
+    assert.include(await fs.contents('config/ui.ts'), "stack: 'livewire',")
+  })
+
+  test('rejects an unknown stack without writing files', async ({ fs, assert }) => {
+    const command = await run(fs, ['--stack=vue'])
+    assert.equal(command.exitCode, 1)
+    assert.isFalse(await fs.exists('config/ui.ts'))
+  })
+
+  test('defineConfig defaults to the alpine stack', ({ assert }) => {
+    assert.equal(defineConfig().stack, 'alpine')
+    assert.equal(defineConfig({ stack: 'livewire' }).stack, 'livewire')
+  })
+})

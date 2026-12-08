@@ -1,7 +1,8 @@
 export { configure } from './configure.js'
 export { stubsRoot } from './stubs/main.js'
 export { defineConfig, defaultIzzyConfig } from './src/define_config.js'
-export type { IzzyConfig } from './src/define_config.js'
+export { STACKS } from './src/define_config.js'
+export type { IzzyConfig, IzzyStack } from './src/define_config.js'
 export { izzyHelpers, tv, cx, id, bool, fieldError } from './src/helpers.js'
 export {
   registry,

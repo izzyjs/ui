@@ -11,6 +11,7 @@ description: The configuration file, the component namespace and how to change t
 import { defineConfig } from '@izzyjs/ui'
 
 export default defineConfig({
+  stack: 'livewire',
   componentsDir: 'resources/views/components/ui',
   jsDir: 'resources/js/izzy',
   registryUrl: 'https://ui.izzyjs.com',
@@ -20,6 +21,7 @@ export default defineConfig({
 
 | Option | Default | What it does |
 |---|---|---|
+| `stack` | `alpine` | `livewire` or `alpine`, chosen by `configure`. Available in templates as `$ui.stack`. See [Installation](/docs/installation). |
 | `componentsDir` | `resources/views/components/ui` | Where `ui:add` writes the templates. Also sets the tag namespace, see below. |
 | `jsDir` | `resources/js/izzy` | Where `ui:add` writes the JavaScript of [Pro](/docs/pro) elements, with the `pro.js` entry that imports them. |
 | `registryUrl` | `https://ui.izzyjs.com` | Registry used for Pro components and `ui:login`. The `IZZY_REGISTRY_URL` environment variable takes precedence. |

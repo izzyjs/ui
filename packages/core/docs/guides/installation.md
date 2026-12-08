@@ -16,11 +16,27 @@ npm i @izzyjs/ui
 node ace configure @izzyjs/ui
 ```
 
-`configure` does the setup for you:
+`configure` asks which stack the app uses:
+
+| Stack | When to pick it | What `configure` installs |
+| --- | --- | --- |
+| `livewire` | The app uses [adonisjs-livewire](https://github.com/KABBOUCHI/adonisjs-livewire). Alpine.js comes bundled with Livewire. | `adonisjs-livewire`, if it is missing, and runs its own `configure` |
+| `alpine` | No Livewire. Alpine.js handles the interactivity on the page. | `alpinejs` |
+
+To skip the question, for example in CI, pass the stack as a flag:
+
+```sh
+node ace configure @izzyjs/ui --stack=livewire
+node ace configure @izzyjs/ui --stack=alpine
+```
+
+For both stacks, `configure` also:
 
 - installs the peer packages that are missing: `tailwind-variants`, `tailwind-merge`, `@iconify-json/lucide` and `tailwindcss` v4;
 - registers the provider `@izzyjs/ui/ui_provider` and the commands `@izzyjs/ui/commands` in `adonisrc.ts`;
-- creates `config/ui.ts`, described in [Customizing](/docs/customizing).
+- creates `config/ui.ts` with the chosen `stack`, described in [Customizing](/docs/customizing).
+
+The components work the same way with either stack. `wire:*` and `x-*` attributes are passed through, see [Livewire & Alpine](/docs/livewire-alpine).
 
 ## 2. Add the CSS and the script
 
@@ -33,11 +49,26 @@ Import the tokens in your stylesheet and tell Tailwind to scan your views:
 @source "../views";
 ```
 
-Then load the Web Components in your JavaScript entry point. This registers every `izzy-*` element and `window.IzzyUI`:
+Then load the Web Components in your JavaScript entry point. This registers every `izzy-*` element and `window.IzzyUI`.
+
+With **Livewire**, import the client only. Livewire already starts Alpine, so do not import or start it again:
 
 ```js
 // resources/js/app.js
 import '@izzyjs/ui/client'
+```
+
+Keep `@livewireStyles` and `@livewireScripts` in your layout, as the adonisjs-livewire docs describe.
+
+With **Alpine only**, start Alpine yourself:
+
+```js
+// resources/js/app.js
+import Alpine from 'alpinejs'
+import '@izzyjs/ui/client'
+
+window.Alpine = Alpine
+Alpine.start()
 ```
 
 > Prefer to load only what a page uses? Import single elements, such as `import '@izzyjs/ui/client/menu'`. Without a bundler, use the prebuilt file: `<script src="/izzy.min.js" defer></script>`, copied from `node_modules/@izzyjs/ui/build/client/izzy.min.js`.

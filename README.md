@@ -47,7 +47,14 @@ npm i @izzyjs/ui
 node ace configure @izzyjs/ui
 ```
 
-`configure`:
+`configure` asks for the stack (or pass `--stack=livewire|alpine` to skip the question):
+
+| `--stack` | For | Also installs |
+| --- | --- | --- |
+| `livewire` | apps with [adonisjs-livewire](https://github.com/KABBOUCHI/adonisjs-livewire) (Alpine comes with it) | `adonisjs-livewire`, then runs its `configure` |
+| `alpine` | apps without Livewire | `alpinejs` |
+
+Then, for both stacks, it:
 
 - installs the missing peers (`tailwind-variants`, `tailwind-merge`, `@iconify-json/lucide`, and `tailwindcss@^4` if absent);
 - registers the provider `@izzyjs/ui/ui_provider` and the commands `@izzyjs/ui/commands` in `adonisrc.ts`;
@@ -57,6 +64,7 @@ node ace configure @izzyjs/ui
   import { defineConfig } from '@izzyjs/ui'
 
   export default defineConfig({
+    stack: 'livewire',                     // or 'alpine'; available in templates as $ui.stack
     componentsDir: 'resources/views/components/ui',
     jsDir: 'resources/js/izzy',            // where Pro element JS goes
     registryUrl: 'https://ui.izzyjs.com',      // Pro registry (IZZY_REGISTRY_URL overrides)
@@ -81,8 +89,17 @@ node ace configure @izzyjs/ui
   ```
 
   ```js
-  // resources/js/app.js — registers every izzy-* element and window.IzzyUI
+  // resources/js/app.js (livewire) — registers every izzy-* element and window.IzzyUI
+  import '@izzyjs/ui/client'   // Livewire already starts Alpine
+  ```
+
+  ```js
+  // resources/js/app.js (alpine)
+  import Alpine from 'alpinejs'
   import '@izzyjs/ui/client'
+
+  window.Alpine = Alpine
+  Alpine.start()
   ```
 
   Prefer lazy loading? Import single elements instead (`import '@izzyjs/ui/client/menu'`), or use the IIFE build in a
