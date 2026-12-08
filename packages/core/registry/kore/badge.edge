@@ -1,0 +1,61 @@
+{{--
+  Kore UI · badge
+  Props: tone, appearance (solid|soft|outline), size (sm|md), icon, dot, removable, removeLabel
+--}}
+@let(tone = $props.get('tone', 'neutral'))
+@let(appearance = $props.get('appearance', 'soft'))
+@let(size = $props.get('size', 'md'))
+@let(removable = $kore.bool($props.get('removable')))
+@let(tones = {
+  solid: {
+    neutral: 'bg-kore-ink text-kore-canvas',
+    brand: 'bg-kore-brand-solid text-kore-brand-ink',
+    danger: 'bg-kore-danger-solid text-kore-danger-ink',
+    success: 'bg-kore-success-solid text-kore-success-ink',
+    warning: 'bg-kore-warning-solid text-kore-warning-ink',
+    info: 'bg-kore-info-solid text-kore-info-ink',
+  },
+  soft: {
+    neutral: 'bg-kore-sunken text-kore-ink',
+    brand: 'bg-kore-brand-soft text-kore-brand-text',
+    danger: 'bg-kore-danger-soft text-kore-danger-text',
+    success: 'bg-kore-success-soft text-kore-success-text',
+    warning: 'bg-kore-warning-soft text-kore-warning-text',
+    info: 'bg-kore-info-soft text-kore-info-text',
+  },
+  outline: {
+    neutral: 'border-kore-line text-kore-ink',
+    brand: 'border-kore-brand/70 text-kore-brand-text',
+    danger: 'border-kore-danger/70 text-kore-danger-text',
+    success: 'border-kore-success/70 text-kore-success-text',
+    warning: 'border-kore-warning text-kore-warning-text',
+    info: 'border-kore-info/70 text-kore-info-text',
+  },
+})
+@let(dots = { neutral: 'bg-kore-ink-soft', brand: 'bg-kore-brand', danger: 'bg-kore-danger', success: 'bg-kore-success', warning: 'bg-kore-warning', info: 'bg-kore-info' })
+<span
+  data-kore="badge"
+  {{ html.attrs({ 'data-kore-tone': tone, 'data-kore-dismissible': removable }) }}
+  class="{{ $kore.cx(
+    'inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border-[1.5px] border-transparent font-kore font-semibold leading-none',
+    size === 'sm' ? 'h-5 gap-1 px-2 text-[0.6875rem]' : 'h-6 gap-1.5 px-2.5 text-xs',
+    (tones[appearance] || tones.soft)[tone] || (tones[appearance] || tones.soft).neutral,
+    removable && (size === 'sm' ? 'pe-0.5' : 'pe-1'),
+    $props.get('class')
+  ) }}"
+  {{ $props.except(['tone', 'appearance', 'size', 'icon', 'dot', 'removable', 'removeLabel', 'class']).toAttrs() }}
+>
+  @if($kore.bool($props.get('dot')))
+  <span data-kore-part="dot" aria-hidden="true" class="{{ $kore.cx('size-1.5 shrink-0 rounded-full', appearance === 'solid' ? 'bg-current' : dots[tone]) }}"></span>
+  @elseif($props.get('icon'))
+  {{ svg($props.get('icon'), { class: size === 'sm' ? 'size-3 shrink-0' : 'size-3.5 shrink-0', 'aria-hidden': 'true' }) }}
+  @end
+  {{{ $slots.main ? await $slots.main() : '' }}}
+  @if(removable)
+  <kore-dismiss>
+    <button type="button" data-kore-part="remove" aria-label="{{ $props.get('removeLabel', 'Remove') }}" class="{{ $kore.cx('inline-flex shrink-0 items-center justify-center rounded-full opacity-70 transition hover:bg-current/15 hover:opacity-100', size === 'sm' ? 'size-4' : 'size-[1.125rem]') }}">
+      {{ svg('lucide:x', { class: 'size-3', 'aria-hidden': 'true' }) }}
+    </button>
+  </kore-dismiss>
+  @end
+</span>

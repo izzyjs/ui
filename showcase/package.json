@@ -1,0 +1,30 @@
+{
+  "name": "@kore-ui/showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --import=@poppinss/ts-exec render.ts && tailwindcss -i styles.css -o dist/styles.css --minify",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "serve": "node serve.mjs",
+    "e2e": "playwright test --trace off",
+    "screenshots": "playwright test --trace off e2e/screenshots.spec.ts"
+  },
+  "devDependencies": {
+    "@adonisjs/eslint-config": "^2.1.2",
+    "@axe-core/playwright": "^4.14.1",
+    "@iconify-json/lucide": "^1.2.164",
+    "@kore-ui/core": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@poppinss/ts-exec": "^1.5.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "alpinejs": "^3.17.6",
+    "edge-iconify": "^2.0.2",
+    "edge.js": "^6.5.2",
+    "eslint": "^9.39.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3"
+  },
+  "prettier": "@adonisjs/prettier-config"
+}

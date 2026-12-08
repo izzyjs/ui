@@ -1,0 +1,58 @@
+{{--
+  Kore UI · switch
+  A checkbox input with role="switch" (so wire:model and forms work natively).
+  Props: label, hint, error, name, id, value, checked, disabled, required, labelPosition (end|start), size (sm|md)
+--}}
+@let(id = $props.get('id') || $kore.id('kore-switch'))
+@let(name = $props.get('name'))
+@let(error = $props.has('error') ? $props.get('error') : $kore.fieldError({ flashMessages: flashMessages }, name))
+@let(hint = $props.get('hint'))
+@let(start = $props.get('labelPosition') === 'start')
+@let(small = $props.get('size') === 'sm')
+@let(describedBy = [hint ? id + '-hint' : null, error ? id + '-error' : null, $props.get('aria-describedby')].filter(Boolean).join(' '))
+<div
+  data-kore="switch"
+  {{ html.attrs({ 'data-kore-invalid': Boolean(error) }) }}
+  class="{{ $kore.cx('flex items-start gap-3 font-kore', start && 'flex-row-reverse justify-between', $props.get('class')) }}"
+>
+  <span class="{{ $kore.cx('relative flex shrink-0', small ? 'h-5 w-8' : 'mt-px h-6 w-10') }}">
+    <input
+      type="checkbox"
+      role="switch"
+      data-kore-part="control"
+      {{ html.attrs({
+        id: id,
+        name: name,
+        value: $props.get('value'),
+        checked: $kore.bool($props.get('checked')),
+        disabled: $kore.bool($props.get('disabled')),
+        required: $kore.bool($props.get('required')),
+        'aria-invalid': error ? 'true' : null,
+        'aria-describedby': describedBy || null,
+      }) }}
+      class="{{ $kore.cx(
+        'peer absolute inset-0 size-full cursor-pointer appearance-none rounded-full border-[1.5px] transition-[background-color,border-color] duration-150 ease-out',
+        error ? 'border-kore-danger bg-kore-danger-soft' : 'border-transparent bg-kore-ink-soft/35 hover:bg-kore-ink-soft/50',
+        'checked:border-transparent checked:bg-kore-brand-solid checked:hover:bg-kore-brand-solid disabled:cursor-not-allowed disabled:opacity-50'
+      ) }}"
+      {{ $props.except(['label', 'hint', 'error', 'name', 'id', 'value', 'checked', 'disabled', 'required', 'labelPosition', 'size', 'class', 'aria-describedby']).toAttrs() }}
+    />
+    <span aria-hidden="true" data-kore-part="thumb" class="{{ $kore.cx(
+      'pointer-events-none absolute top-1/2 start-[3px] -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_oklch(0.3_0.04_50/0.3)] transition-transform duration-200 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none',
+      small ? 'size-3.5 peer-checked:translate-x-3 rtl:peer-checked:-translate-x-3' : 'size-[1.125rem] peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4'
+    ) }}"></span>
+  </span>
+  @if($props.get('label') || hint || error)
+  <div class="flex min-w-0 flex-col gap-0.5">
+    @if($props.get('label'))
+    <label for="{{ id }}" data-kore-part="label" class="{{ $kore.cx('cursor-pointer text-sm font-semibold text-kore-ink', small ? 'leading-5' : 'leading-[1.625rem]', $kore.bool($props.get('disabled')) && 'cursor-not-allowed opacity-55') }}">{{ $props.get('label') }}</label>
+    @end
+    @if(hint)
+    <p id="{{ id }}-hint" data-kore-part="hint" class="text-[0.8125rem] leading-5 text-kore-ink-soft">{{ hint }}</p>
+    @end
+    @if(error)
+    <p id="{{ id }}-error" data-kore-part="error" class="text-[0.8125rem] font-medium leading-5 text-kore-danger-text">{{ error }}</p>
+    @end
+  </div>
+  @end
+</div>

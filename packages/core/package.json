@@ -1,0 +1,84 @@
+{
+  "name": "@kore-ui/core",
+  "version": "0.1.0",
+  "description": "Kore UI: warm & rounded Edge.js components for AdonisJS 6, Alpine.js and Livewire",
+  "type": "module",
+  "license": "MIT",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "css",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "exports": {
+    ".": "./build/index.js",
+    "./kore_provider": "./build/providers/kore_provider.js",
+    "./commands": "./build/commands/main.js",
+    "./commands/*": "./build/commands/*.js",
+    "./helpers": "./build/src/helpers.js",
+    "./registry": "./build/src/registry.js",
+    "./client": {
+      "types": "./build/client/types/index.d.ts",
+      "default": "./build/client/index.js"
+    },
+    "./client/kore.js": "./build/client/kore.js",
+    "./client/kore.min.js": "./build/client/kore.min.js",
+    "./client/runtime": {
+      "types": "./build/client/types/runtime.d.ts",
+      "default": "./build/client/runtime.js"
+    },
+    "./client/*": "./build/client/*.js",
+    "./css": "./css/kore.css",
+    "./css/kore.css": "./css/kore.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && node bin/build_client.mjs && tsc -p tsconfig.client.build.json && node bin/copy_assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "lint": "eslint .",
+    "test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts"
+  },
+  "keywords": [
+    "adonisjs",
+    "edge",
+    "alpinejs",
+    "livewire",
+    "tailwindcss",
+    "components",
+    "ui"
+  ],
+  "dependencies": {
+    "edge-iconify": "^2.0.2",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^3.3.1"
+  },
+  "devDependencies": {
+    "@adonisjs/assembler": "^7.8.2",
+    "@adonisjs/core": "^6.21.0",
+    "@adonisjs/eslint-config": "^2.1.2",
+    "@adonisjs/prettier-config": "^1.5.0",
+    "@iconify-json/lucide": "^1.2.164",
+    "@japa/assert": "^4.2.0",
+    "@japa/file-system": "^2.3.2",
+    "@japa/runner": "^4",
+    "@poppinss/ts-exec": "^1.5.2",
+    "@types/node": "^22.20.7",
+    "edge.js": "^6.5.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "linkedom": "^0.18.15",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3"
+  },
+  "peerDependencies": {
+    "@adonisjs/core": "^6.2.0",
+    "edge.js": "^6.0.0"
+  },
+  "prettier": "@adonisjs/prettier-config"
+}

@@ -1,0 +1,16 @@
+{{--
+  Kore UI · text
+  Props: as (p|span|div), size (xs|sm|md|lg), tone (default|soft|brand|danger|success), weight (normal|medium|semibold|bold), text
+--}}
+@let(tag = ['p', 'span', 'div'].includes($props.get('as')) ? $props.get('as') : 'p')
+<{{ tag }}
+  data-kore="text"
+  class="{{ $kore.cx(
+    'font-kore',
+    { xs: 'text-xs leading-4', sm: 'text-sm leading-5', md: 'text-base leading-7', lg: 'text-lg leading-8' }[$props.get('size', 'md')] || 'text-base leading-7',
+    { default: 'text-kore-ink', soft: 'text-kore-ink-soft', brand: 'text-kore-brand-text', danger: 'text-kore-danger-text', success: 'text-kore-success-text' }[$props.get('tone', 'default')] || 'text-kore-ink',
+    { normal: 'font-normal', medium: 'font-medium', semibold: 'font-semibold', bold: 'font-bold' }[$props.get('weight', 'normal')] || 'font-normal',
+    $props.get('class')
+  ) }}"
+  {{ $props.except(['as', 'size', 'tone', 'weight', 'class', 'text']).toAttrs() }}
+>{{ $props.get('text') ?? '' }}{{{ $slots.main ? await $slots.main() : '' }}}</{{ tag }}>

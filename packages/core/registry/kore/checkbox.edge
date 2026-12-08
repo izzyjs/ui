@@ -1,0 +1,65 @@
+{{--
+  Kore UI · checkbox
+  Native checkbox restyled with appearance-none + check icon. Props: label, hint, error, name, id, value, checked,
+  indeterminate, required, disabled. Unknown attributes (wire:model, x-model, …) go to the <input>.
+--}}
+@let(id = $props.get('id') || $kore.id('kore-checkbox'))
+@let(name = $props.get('name'))
+@let(error = $props.has('error') ? $props.get('error') : $kore.fieldError({ flashMessages: flashMessages }, name))
+@let(hint = $props.get('hint'))
+@let(indeterminate = $kore.bool($props.get('indeterminate')))
+@let(body = $slots.main ? (await $slots.main()).trim() : '')
+@let(describedBy = [hint ? id + '-hint' : null, error ? id + '-error' : null, $props.get('aria-describedby')].filter(Boolean).join(' '))
+<div
+  data-kore="checkbox"
+  {{ html.attrs({ 'data-kore-invalid': Boolean(error) }) }}
+  class="{{ $kore.cx('flex items-start gap-3 font-kore', $props.get('class')) }}"
+>
+  <span class="relative mt-px flex size-5 shrink-0">
+    <input
+      type="checkbox"
+      data-kore-part="control"
+      {{ html.attrs({
+        id: id,
+        name: name,
+        value: $props.get('value'),
+        checked: $kore.bool($props.get('checked')),
+        required: $kore.bool($props.get('required')),
+        disabled: $kore.bool($props.get('disabled')),
+        'data-kore-indeterminate': indeterminate,
+        'aria-invalid': error ? 'true' : null,
+        'aria-describedby': describedBy || null,
+      }) }}
+      class="{{ $kore.cx(
+        'peer size-5 shrink-0 cursor-pointer appearance-none rounded-[0.45rem] border-[1.5px] bg-kore-surface transition-[background-color,border-color] duration-150 ease-out',
+        error ? 'border-kore-danger' : 'border-kore-ink-soft/45 hover:border-kore-ink-soft/80',
+        'checked:border-kore-brand-solid checked:bg-kore-brand-solid indeterminate:border-kore-brand-solid indeterminate:bg-kore-brand-solid data-[kore-indeterminate]:border-kore-brand-solid data-[kore-indeterminate]:bg-kore-brand-solid',
+        'disabled:cursor-not-allowed disabled:opacity-50'
+      ) }}"
+      {{ $props.except(['label', 'hint', 'error', 'name', 'id', 'value', 'checked', 'indeterminate', 'required', 'disabled', 'class', 'aria-describedby']).toAttrs() }}
+    />
+    {{ svg('lucide:check', { class: 'pointer-events-none absolute inset-0 m-auto size-3.5 scale-50 text-kore-brand-ink opacity-0 transition duration-150 ease-out peer-checked:scale-100 peer-checked:opacity-100 peer-indeterminate:opacity-0! peer-data-[kore-indeterminate]:opacity-0!', 'stroke-width': '3', 'aria-hidden': 'true' }) }}
+    {{ svg('lucide:minus', { class: 'pointer-events-none absolute inset-0 m-auto size-3.5 text-kore-brand-ink opacity-0 peer-indeterminate:opacity-100 peer-data-[kore-indeterminate]:opacity-100', 'stroke-width': '3', 'aria-hidden': 'true' }) }}
+  </span>
+  @if(indeterminate)
+  <script>document.getElementById({{{ $kore.json(id) }}}).indeterminate = true</script>
+  @end
+  @if($props.get('label') || hint || error || body)
+  <div class="flex min-w-0 flex-col gap-0.5">
+    @if($props.get('label') || body)
+    <label for="{{ id }}" data-kore-part="label" class="{{ $kore.cx('cursor-pointer text-sm font-semibold leading-[1.375rem] text-kore-ink', $kore.bool($props.get('disabled')) && 'cursor-not-allowed opacity-55') }}">
+      {{ $props.get('label') ?? '' }}{{{ body }}}
+      @if($kore.bool($props.get('required')))
+      <span aria-hidden="true" class="text-kore-danger-text">*</span>
+      @end
+    </label>
+    @end
+    @if(hint)
+    <p id="{{ id }}-hint" data-kore-part="hint" class="text-[0.8125rem] leading-5 text-kore-ink-soft">{{ hint }}</p>
+    @end
+    @if(error)
+    <p id="{{ id }}-error" data-kore-part="error" class="text-[0.8125rem] font-medium leading-5 text-kore-danger-text">{{ error }}</p>
+    @end
+  </div>
+  @end
+</div>

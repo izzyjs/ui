@@ -1,0 +1,48 @@
+{{--
+  Kore UI · native-select
+  Styled native <select>. Props: label, hint, error, name, id, options ([{ value, label, disabled }] or strings),
+  placeholder (disabled first option), value, size, required, disabled, layout. Slots: main (raw <option>s when `options` is absent)
+--}}
+@let(id = $props.get('id') || $kore.id('kore-native-select'))
+@let(name = $props.get('name'))
+@let(error = $props.has('error') ? $props.get('error') : $kore.fieldError({ flashMessages: flashMessages }, name))
+@let(hint = $props.get('hint'))
+@let(size = $props.get('size', 'md'))
+@let(value = $props.get('value'))
+@let(options = $kore.options($props.get('options')))
+@let(describedBy = [hint ? id + '-hint' : null, error ? id + '-error' : null, $props.get('aria-describedby')].filter(Boolean).join(' '))
+@kore.formField({ kore: 'native-select', label: $props.get('label'), hint: hint, error: error, for: id, required: $props.get('required'), layout: $props.get('layout'), class: $props.get('class') })
+  <div class="relative flex w-full items-center">
+    <select
+      data-kore-part="control"
+      {{ html.attrs({
+        id: id,
+        name: name,
+        required: $kore.bool($props.get('required')),
+        disabled: $kore.bool($props.get('disabled')),
+        'aria-invalid': error ? 'true' : null,
+        'aria-describedby': describedBy || null,
+      }) }}
+      class="{{ $kore.cx(
+        'w-full min-w-0 cursor-pointer appearance-none rounded-kore-control border-[1.5px] bg-kore-surface text-kore-ink transition-[border-color,outline-color] duration-150 ease-out',
+        'outline-0 outline-transparent focus-visible:border-kore-brand focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-kore-brand/55',
+        error ? 'border-kore-danger' : 'border-kore-line hover:border-kore-ink-soft/45',
+        { sm: 'h-8 ps-2.5 pe-8 text-[0.8125rem]', md: 'h-10 ps-3.5 pe-10 text-sm', lg: 'h-12 ps-4 pe-11 text-base' }[size] || 'h-10 ps-3.5 pe-10 text-sm',
+        'disabled:cursor-not-allowed disabled:bg-kore-sunken disabled:opacity-60'
+      ) }}"
+      {{ $props.except(['label', 'hint', 'error', 'name', 'id', 'options', 'placeholder', 'value', 'size', 'required', 'disabled', 'layout', 'class', 'aria-describedby']).toAttrs() }}
+    >
+      @if($props.get('placeholder'))
+      <option value="" disabled {{ html.attrs({ selected: value === undefined || value === null || value === '' }) }}>{{ $props.get('placeholder') }}</option>
+      @end
+      @if(options.length)
+      @each(option in options)
+      <option value="{{ option.value }}" {{ html.attrs({ disabled: Boolean(option.disabled), selected: $kore.includes(value, option.value) }) }}>{{ option.label }}</option>
+      @end
+      @else
+      {{{ $slots.main ? await $slots.main() : '' }}}
+      @end
+    </select>
+    {{ svg('lucide:chevrons-up-down', { class: $kore.cx('pointer-events-none absolute text-kore-ink-soft', size === 'sm' ? 'end-2.5 size-3.5' : 'end-3.5 size-4'), 'aria-hidden': 'true' }) }}
+  </div>
+@end

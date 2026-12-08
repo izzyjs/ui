@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.client.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "build/client/types",
+    "rootDir": "client"
+  },
+  "include": ["client/runtime.ts", "client/index.ts"]
+}

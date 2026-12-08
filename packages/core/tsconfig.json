@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": false,
+    "declaration": true,
+    "sourceMap": false,
+    "rootDir": "./",
+    "outDir": "./build",
+    "isolatedModules": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": false
+  },
+  "include": ["index.ts", "configure.ts", "providers/**/*.ts", "commands/**/*.ts", "src/**/*.ts", "stubs/**/*.ts", "tests/**/*.ts", "bin/**/*.ts", "client/lib/**/*.ts"],
+  "exclude": ["node_modules", "build"]
+}

@@ -1,0 +1,270 @@
+/*
+ * Kore UI — design tokens and base layer ("warm & rounded").
+ *
+ * Usage (Tailwind CSS v4):
+ *   @import "tailwindcss";
+ *   @import "@kore-ui/core/css";
+ *   @source "../views";
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Surfaces & text */
+  --color-kore-canvas: oklch(0.985 0.006 75);
+  --color-kore-surface: oklch(1 0 0);
+  --color-kore-sunken: oklch(0.955 0.01 75);
+  --color-kore-ink: oklch(0.24 0.02 55);
+  --color-kore-ink-soft: oklch(0.5 0.02 60);
+  --color-kore-line: oklch(0.89 0.015 70);
+
+  /* Tones. `-ink` = text on a filled tone, `-soft` = tinted background,
+     `-solid` = fill used by the solid appearance, `-text` = tone-coloured text on surfaces
+     (`-solid` / `-text` keep WCAG AA contrast; see README "Design tokens"). */
+  --color-kore-brand: oklch(0.66 0.19 42);
+  --color-kore-brand-ink: oklch(1 0 0);
+  --color-kore-brand-soft: color-mix(in oklab, var(--color-kore-brand) 12%, var(--color-kore-surface));
+  --color-kore-brand-solid: oklch(0.56 0.18 40);
+  --color-kore-brand-text: oklch(0.52 0.17 40);
+
+  --color-kore-danger: oklch(0.6 0.21 25);
+  --color-kore-danger-ink: oklch(1 0 0);
+  --color-kore-danger-soft: color-mix(in oklab, var(--color-kore-danger) 12%, var(--color-kore-surface));
+  --color-kore-danger-solid: oklch(0.55 0.21 26);
+  --color-kore-danger-text: oklch(0.52 0.2 26);
+
+  --color-kore-success: oklch(0.62 0.15 150);
+  --color-kore-success-ink: oklch(1 0 0);
+  --color-kore-success-soft: color-mix(in oklab, var(--color-kore-success) 12%, var(--color-kore-surface));
+  --color-kore-success-solid: oklch(0.52 0.135 150);
+  --color-kore-success-text: oklch(0.48 0.13 150);
+
+  --color-kore-warning: oklch(0.78 0.16 80);
+  --color-kore-warning-ink: oklch(0.26 0.04 60);
+  --color-kore-warning-soft: color-mix(in oklab, var(--color-kore-warning) 14%, var(--color-kore-surface));
+  --color-kore-warning-solid: oklch(0.78 0.16 80);
+  --color-kore-warning-text: oklch(0.5 0.11 70);
+
+  --color-kore-info: oklch(0.62 0.13 240);
+  --color-kore-info-ink: oklch(1 0 0);
+  --color-kore-info-soft: color-mix(in oklab, var(--color-kore-info) 12%, var(--color-kore-surface));
+  --color-kore-info-solid: oklch(0.53 0.13 240);
+  --color-kore-info-text: oklch(0.5 0.12 240);
+
+  /* Shape */
+  --radius-kore-control: 0.875rem;
+  --radius-kore-panel: 1.25rem;
+
+  /* Elevation: soft, warm drop shadows only */
+  --shadow-kore-raised: 0 1px 2px oklch(0.4 0.05 50 / 0.06), 0 6px 16px -6px oklch(0.4 0.05 50 / 0.18);
+  --shadow-kore-overlay: 0 2px 6px oklch(0.4 0.05 50 / 0.08), 0 18px 40px -12px oklch(0.4 0.05 50 / 0.3);
+
+  /* Type */
+  --font-kore: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-kore: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-kore-pop: kore-pop 150ms ease-out;
+  --animate-kore-shimmer: kore-shimmer 1.6s ease-in-out infinite;
+  --animate-kore-indeterminate: kore-indeterminate 1.4s ease-in-out infinite;
+
+  @keyframes kore-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes kore-shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes kore-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+/* Dark palette. Re-declares the derived colours so `.dark` also works on a subtree. */
+.dark {
+  --color-kore-canvas: oklch(0.19 0.012 60);
+  --color-kore-surface: oklch(0.235 0.013 60);
+  --color-kore-sunken: oklch(0.28 0.014 60);
+  --color-kore-ink: oklch(0.96 0.008 75);
+  --color-kore-ink-soft: oklch(0.74 0.015 70);
+  --color-kore-line: oklch(0.34 0.015 60);
+
+  --color-kore-brand: oklch(0.72 0.17 45);
+  --color-kore-brand-ink: oklch(0.2 0.02 50);
+  --color-kore-brand-soft: color-mix(in oklab, var(--color-kore-brand) 14%, var(--color-kore-surface));
+  --color-kore-brand-solid: oklch(0.72 0.17 45);
+  --color-kore-brand-text: oklch(0.8 0.13 50);
+
+  --color-kore-danger: oklch(0.6 0.21 25);
+  --color-kore-danger-ink: oklch(0.2 0.02 50);
+  --color-kore-danger-soft: color-mix(in oklab, var(--color-kore-danger) 16%, var(--color-kore-surface));
+  --color-kore-danger-solid: oklch(0.68 0.19 25);
+  --color-kore-danger-text: oklch(0.78 0.15 25);
+
+  --color-kore-success: oklch(0.62 0.15 150);
+  --color-kore-success-ink: oklch(0.2 0.02 50);
+  --color-kore-success-soft: color-mix(in oklab, var(--color-kore-success) 14%, var(--color-kore-surface));
+  --color-kore-success-solid: oklch(0.7 0.15 150);
+  --color-kore-success-text: oklch(0.8 0.13 150);
+
+  --color-kore-warning: oklch(0.78 0.16 80);
+  --color-kore-warning-ink: oklch(0.22 0.03 60);
+  --color-kore-warning-soft: color-mix(in oklab, var(--color-kore-warning) 14%, var(--color-kore-surface));
+  --color-kore-warning-solid: oklch(0.78 0.16 80);
+  --color-kore-warning-text: oklch(0.85 0.13 85);
+
+  --color-kore-info: oklch(0.62 0.13 240);
+  --color-kore-info-ink: oklch(0.2 0.02 50);
+  --color-kore-info-soft: color-mix(in oklab, var(--color-kore-info) 16%, var(--color-kore-surface));
+  --color-kore-info-solid: oklch(0.7 0.12 240);
+  --color-kore-info-text: oklch(0.8 0.1 240);
+
+  --shadow-kore-raised: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 20px -8px oklch(0 0 0 / 0.55);
+  --shadow-kore-overlay: 0 2px 6px oklch(0 0 0 / 0.35), 0 20px 44px -12px oklch(0 0 0 / 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-kore-canvas);
+    color: var(--color-kore-ink);
+    font-family: var(--font-kore);
+    -webkit-font-smoothing: antialiased;
+  }
+  [x-cloak] {
+    display: none !important;
+  }
+
+  /* Focus ring */
+  :where([data-kore], [data-kore] *, kore-menu *, kore-dialog *):focus-visible {
+    outline: 3px solid color-mix(in oklch, var(--color-kore-brand) 55%, transparent);
+    outline-offset: 2px;
+  }
+  /* Controls that draw their own ring on a wrapper */
+  :where([data-kore-part="control"]):focus-visible {
+    outline: none;
+  }
+
+  /* Custom elements are layout-neutral until a template gives them a class */
+  :where(kore-menu, kore-popover, kore-tooltip, kore-copy) {
+    display: inline-block;
+  }
+  :where(kore-dialog, kore-dismiss, kore-field-tools) {
+    display: contents;
+  }
+  :where(kore-tabs, kore-accordion, kore-toaster, kore-autosize) {
+    display: block;
+  }
+
+  /* Floating panels rendered in the top layer via popover="manual" */
+  [data-kore-floating] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    max-width: calc(100vw - 16px);
+  }
+  [data-kore-floating][hidden] {
+    display: none;
+  }
+
+  /* Native <dialog> reset used by kore-dialog */
+  dialog[data-kore-part="dialog"] {
+    background: transparent;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+  dialog[data-kore-part="dialog"]::backdrop {
+    background: oklch(0.22 0.03 50 / 0.42);
+    backdrop-filter: blur(3px);
+  }
+  dialog[data-kore-part="dialog"][open] > [data-kore-part="panel"] {
+    animation: kore-pop 160ms ease-out;
+  }
+  dialog[data-kore-part="dialog"][data-kore-variant="drawer"][open] > [data-kore-part="panel"] {
+    animation: kore-slide-in 220ms var(--ease-kore);
+  }
+
+  /* Accordion height animation (kore-accordion toggles these) */
+  [data-kore-part="accordion-content"] {
+    overflow: hidden;
+  }
+
+  /* Scrollbars inside floating lists */
+  [data-kore-part="listbox"],
+  [data-kore-part="list"] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-kore-line) transparent;
+  }
+
+}
+
+@keyframes kore-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes kore-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--kore-slide-x, 0), var(--kore-slide-y, 0));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes kore-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kore-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-kore],
+  [data-kore] *,
+  [data-kore-floating],
+  [data-kore-floating] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

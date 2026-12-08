@@ -1,0 +1,15 @@
+node_modules
+build
+dist
+test-results
+playwright-report
+coverage
+*.log
+.DS_Store
+packages/core/tests/.views
+.probe
+packages/core/tests/.tmp
+.split-done
+# internal planning documents (kept locally, not published)
+SPEC.md
+PRO.md

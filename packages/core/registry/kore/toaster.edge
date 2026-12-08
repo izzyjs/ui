@@ -1,0 +1,51 @@
+{{--
+  Kore UI · toaster
+  Toast stack (<kore-toaster>). Place once in your layout. Shows toasts from `Kore.toast()`, `kore:toast` window events
+  (e.g. Livewire `$this->dispatch('kore:toast', message: 'Saved')`) and from the server flash key `kore.toasts`
+  (`session.flash('kore.toasts', [{ message, tone, title }])`).
+  Props: position (bottom-end|bottom-start|top-end|top-start|top-center|bottom-center), max (5), duration (ms, 5000),
+         toasts (initial toasts), label (region name), closeLabel
+--}}
+@let(position = $props.get('position', 'bottom-end'))
+@let(flashed = flashMessages && flashMessages.get ? flashMessages.get('kore.toasts') : null)
+@let(initial = [].concat($props.get('toasts') || [], flashed || []))
+@let(positions = {
+  'bottom-end': 'bottom-0 end-0',
+  'bottom-start': 'bottom-0 start-0',
+  'bottom-center': 'bottom-0 inset-x-0 mx-auto',
+  'top-end': 'top-0 end-0',
+  'top-start': 'top-0 start-0',
+  'top-center': 'top-0 inset-x-0 mx-auto',
+})
+@let(toneIcons = { neutral: 'lucide:bell', brand: 'lucide:sparkles', danger: 'lucide:circle-alert', success: 'lucide:circle-check', warning: 'lucide:triangle-alert', info: 'lucide:info' })
+<kore-toaster
+  data-kore="toaster"
+  {{ html.attrs({ max: $props.get('max'), duration: $props.get('duration'), position: position, 'data-initial': initial.length ? $kore.json(initial) : null }) }}
+  class="{{ $kore.cx('contents', $props.get('class')) }}"
+  {{ $props.except(['position', 'max', 'duration', 'toasts', 'label', 'closeLabel', 'class']).toAttrs() }}
+>
+  <section aria-label="{{ $props.get('label', 'Notifications') }}" class="{{ $kore.cx('pointer-events-none fixed z-[70] w-full max-w-[26rem] p-4 sm:p-5', positions[position] || positions['bottom-end']) }}">
+    <div data-kore-part="list" aria-live="polite" aria-relevant="additions" class="{{ $kore.cx('flex w-full gap-2.5', position.startsWith('top') ? 'flex-col-reverse' : 'flex-col') }}"></div>
+  </section>
+  <template data-kore-part="template">
+    <div
+      data-kore-part="toast"
+      role="status"
+      aria-atomic="true"
+      class="group/toast pointer-events-auto relative flex w-full touch-pan-y items-start gap-3 rounded-[1.125rem] border-[1.5px] border-kore-line bg-kore-surface p-3.5 pe-11 font-kore text-sm text-kore-ink shadow-kore-overlay animate-kore-pop"
+    >
+      @each((icon, tone) in toneIcons)
+      <span data-kore-tone-icon="{{ tone }}" class="{{ $kore.cx('mt-px inline-flex size-7 shrink-0 items-center justify-center rounded-full', { neutral: 'bg-kore-sunken text-kore-ink', brand: 'bg-kore-brand-soft text-kore-brand-text', danger: 'bg-kore-danger-soft text-kore-danger-text', success: 'bg-kore-success-soft text-kore-success-text', warning: 'bg-kore-warning-soft text-kore-warning-text', info: 'bg-kore-info-soft text-kore-info-text' }[tone]) }}">
+        {{ svg(icon, { class: 'size-4', 'aria-hidden': 'true' }) }}
+      </span>
+      @end
+      <div class="flex min-w-0 flex-1 flex-col gap-0.5 pt-1">
+        <p data-kore-part="title" class="font-semibold leading-snug text-kore-ink"></p>
+        <p data-kore-part="message" class="leading-snug text-kore-ink-soft first:text-kore-ink"></p>
+      </div>
+      <button type="button" data-kore-part="close" aria-label="{{ $props.get('closeLabel', 'Dismiss notification') }}" class="absolute end-2.5 top-2.5 inline-flex size-7 items-center justify-center rounded-full text-kore-ink-soft transition-colors hover:bg-kore-sunken hover:text-kore-ink">
+        {{ svg('lucide:x', { class: 'size-3.5', 'aria-hidden': 'true' }) }}
+      </button>
+    </div>
+  </template>
+</kore-toaster>

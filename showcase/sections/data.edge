@@ -1,0 +1,54 @@
+<div id="data" class="scroll-mt-24 space-y-14">
+  <div class="border-b-[1.5px] border-kore-line pb-4">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI · Free</p>
+    @!kore.heading({ level: 2, size: 'xl', text: 'Data display' })
+  </div>
+
+  @demo({ id: 'avatars', title: 'Avatars', description: 'Initials or images, sizes, shapes and status dots.', tag: '@kore.avatar' })
+    <div class="flex flex-wrap items-center gap-8">
+      <div class="flex items-end gap-3">
+        @each((size, index) in ['xs', 'sm', 'md', 'lg', 'xl'])
+        @!kore.avatar({ name: people[index].name, size: size, status: people[index].avatar })
+        @end
+      </div>
+      <div class="flex items-end gap-3">
+        @!kore.avatar({ name: 'Circle Shape', shape: 'circle', size: 'lg' })
+        @!kore.avatar({ size: 'lg' })
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'progress', title: 'Progress & loading', description: 'Linear and circular progress (role=progressbar), skeletons and spinners. Animations stop when reduced motion is requested.', tag: '@kore.progress' })
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="space-y-5">
+        @!kore.progress({ label: 'Uploading assets', value: 64, showValue: true })
+        @!kore.progress({ label: 'Storage used', value: 82, showValue: true, tone: 'warning', size: 'sm' })
+        @!kore.progress({ label: 'Profile complete', value: 100, showValue: true, tone: 'success' })
+        @!kore.progress({ label: 'Syncing calendars' })
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        @!kore.progressRing({ value: 72, label: 'Storage' })
+        @!kore.progressRing({ value: 38, label: 'Monthly goal', size: 'lg', tone: 'success' })
+        @!kore.progressRing({ label: 'Loading', indeterminate: true, size: 'sm', showValue: false })
+        @!kore.spinner({ size: 'lg' })
+      </div>
+      <div class="flex items-start gap-4 rounded-kore-control border-[1.5px] border-kore-line p-4 lg:col-span-2">
+        @!kore.skeleton({ shape: 'circle', width: 'size-11' })
+        <div class="flex-1">
+          @!kore.skeleton({ lines: 3, label: 'Loading comment' })
+        </div>
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'copy', title: 'Copy button', description: 'Copies a value or another element’s text, swaps to a check and announces “Copied” to screen readers.', tag: '<kore-copy>' })
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex items-center gap-2 rounded-full border-[1.5px] border-kore-line bg-kore-canvas py-1 ps-4 pe-1">
+        <code id="install-command" class="text-sm font-semibold text-kore-ink">node ace kore:add --all</code>
+        @!kore.copyButton({ id: 'copy-install', target: '#install-command', iconOnly: true, label: 'Copy install command', appearance: 'plain', size: 'sm' })
+      </div>
+      @!kore.copyButton({ id: 'copy-token', value: 'kore_live_7f3a9c', label: 'Copy API key' })
+      @!kore.copyButton({ value: 'https://kore.dev/invite/42', label: 'Copy link', appearance: 'soft' })
+    </div>
+  @end
+</div>

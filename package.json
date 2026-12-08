@@ -1,0 +1,20 @@
+{
+  "name": "kore-ui-workspace",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @kore-ui/core test",
+    "showcase": "pnpm --filter @kore-ui/showcase build",
+    "e2e": "pnpm --filter @kore-ui/showcase e2e",
+    "ci": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm e2e && pnpm check:names",
+    "check:names": "node scripts/check_names.mjs"
+  }
+}

@@ -1,0 +1,57 @@
+{{--
+  Kore UI · alert
+  Props: tone (default info), title, icon (default per tone, "none" hides), dismissible, dismissLabel, variant (inline|banner)
+  Slots: main, actions
+--}}
+@let(tone = $props.get('tone', 'info'))
+@let(body = $slots.main ? (await $slots.main()).trim() : '')
+@let(banner = $props.get('variant') === 'banner')
+@let(dismissible = $kore.bool($props.get('dismissible')))
+@let(defaultIcons = { neutral: 'lucide:info', brand: 'lucide:sparkles', info: 'lucide:info', success: 'lucide:circle-check', warning: 'lucide:triangle-alert', danger: 'lucide:circle-x' })
+@let(icon = $props.get('icon', defaultIcons[tone] || 'lucide:info'))
+@let(tones = {
+  neutral: 'border-kore-line bg-kore-sunken/60 [--kore-alert-accent:var(--color-kore-ink-soft)]',
+  brand: 'border-kore-brand/30 bg-kore-brand-soft [--kore-alert-accent:var(--color-kore-brand-text)]',
+  info: 'border-kore-info/30 bg-kore-info-soft [--kore-alert-accent:var(--color-kore-info-text)]',
+  success: 'border-kore-success/30 bg-kore-success-soft [--kore-alert-accent:var(--color-kore-success-text)]',
+  warning: 'border-kore-warning/50 bg-kore-warning-soft [--kore-alert-accent:var(--color-kore-warning-text)]',
+  danger: 'border-kore-danger/30 bg-kore-danger-soft [--kore-alert-accent:var(--color-kore-danger-text)]',
+})
+<div
+  data-kore="alert"
+  {{ html.attrs({ role: tone === 'danger' || tone === 'warning' ? 'alert' : 'status', 'data-kore-tone': tone, 'data-kore-variant': banner ? 'banner' : 'inline', 'data-kore-dismissible': dismissible }) }}
+  class="{{ $kore.cx(
+    'relative flex gap-3 border-[1.5px] font-kore text-sm text-kore-ink',
+    banner ? 'w-full items-center rounded-none border-x-0 border-t-0 px-4 py-2.5 sm:px-6' : 'items-start rounded-kore-panel p-4',
+    tones[tone] || tones.info,
+    dismissible && 'pe-12',
+    $props.get('class')
+  ) }}"
+  {{ $props.except(['tone', 'title', 'icon', 'dismissible', 'dismissLabel', 'variant', 'class']).toAttrs() }}
+>
+  @if(icon !== 'none' && icon)
+  <span data-kore-part="icon" class="{{ $kore.cx('flex shrink-0 text-(--kore-alert-accent)', !banner && 'mt-px') }}">
+    {{ svg(icon, { class: 'size-5', 'aria-hidden': 'true' }) }}
+  </span>
+  @end
+  <div class="{{ $kore.cx('flex min-w-0 flex-1 gap-x-4 gap-y-2', banner ? 'flex-wrap items-center' : 'flex-col') }}">
+    <div class="{{ $kore.cx('min-w-0', banner ? 'flex flex-wrap items-baseline gap-x-2' : 'space-y-1') }}">
+      @if($props.get('title'))
+      <p data-kore-part="title" class="font-semibold leading-5 text-kore-ink">{{ $props.get('title') }}</p>
+      @end
+      @if(body)
+      <div data-kore-part="description" class="leading-5 text-kore-ink/80">{{{ body }}}</div>
+      @end
+    </div>
+    @if($slots.actions)
+    <div data-kore-part="actions" class="{{ $kore.cx('flex flex-wrap items-center gap-2', banner ? 'ms-auto' : 'mt-1') }}">{{{ await $slots.actions() }}}</div>
+    @end
+  </div>
+  @if(dismissible)
+  <kore-dismiss>
+    <button type="button" data-kore-part="dismiss" aria-label="{{ $props.get('dismissLabel', 'Dismiss') }}" class="{{ $kore.cx('absolute end-2.5 inline-flex size-8 items-center justify-center rounded-full text-kore-ink-soft transition-colors duration-150 hover:bg-kore-ink/8 hover:text-kore-ink', banner ? 'top-1/2 -translate-y-1/2' : 'top-2.5') }}">
+      {{ svg('lucide:x', { class: 'size-4', 'aria-hidden': 'true' }) }}
+    </button>
+  </kore-dismiss>
+  @end
+</div>

@@ -1,0 +1,9 @@
+{{--
+  Kore UI · kbd
+  Keyboard key chip. Props: text (or main slot), size (sm|md)
+--}}
+<kbd
+  data-kore="kbd"
+  class="{{ $kore.cx('inline-flex min-w-[1.5rem] items-center justify-center rounded-lg border-[1.5px] border-b-[2.5px] border-kore-line bg-kore-surface px-1.5 font-kore font-semibold text-kore-ink-soft', $props.get('size') === 'sm' ? 'h-5 text-[0.6875rem]' : 'h-6 text-xs', $props.get('class')) }}"
+  {{ $props.except(['text', 'size', 'class']).toAttrs() }}
+>{{ $props.get('text') ?? '' }}{{{ $slots.main ? await $slots.main() : '' }}}</kbd>

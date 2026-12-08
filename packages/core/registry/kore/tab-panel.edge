@@ -1,0 +1,20 @@
+{{--
+  Kore UI · tab-panel
+  Content of one tab inside `tabs`. Props: value (matches an item value)
+  Slots: main
+--}}
+@let(tabsId = $context.tabsId || 'kore-tabs')
+@let(value = String($props.get('value')))
+<div
+  role="tabpanel"
+  data-kore-part="panel"
+  data-value="{{ value }}"
+  id="{{ tabsId }}-panel-{{ value }}"
+  aria-labelledby="{{ tabsId }}-tab-{{ value }}"
+  tabindex="0"
+  {{ html.attrs({ hidden: String($context.tabsValue) !== value }) }}
+  class="{{ $kore.cx('rounded-kore-control font-kore text-sm text-kore-ink', $props.get('class')) }}"
+  {{ $props.except(['value', 'class']).toAttrs() }}
+>
+  {{{ await $slots.main() }}}
+</div>

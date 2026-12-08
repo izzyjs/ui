@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "../packages/core/css/kore.css";
+
+@source "../packages/core/registry";
+@source "./showcase.edge";
+@source "./sections";

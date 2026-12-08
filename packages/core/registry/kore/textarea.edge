@@ -1,0 +1,56 @@
+{{--
+  Kore UI · textarea
+  Props: label, hint, error, name, id, rows (default 4), autosize, maxRows, counter (needs maxlength), value, placeholder,
+         required, disabled, readonly, layout
+  Slots: main (initial value, used when `value` is absent)
+--}}
+@let(id = $props.get('id') || $kore.id('kore-textarea'))
+@let(name = $props.get('name'))
+@let(error = $props.has('error') ? $props.get('error') : $kore.fieldError({ flashMessages: flashMessages }, name))
+@let(hint = $props.get('hint'))
+@let(disabled = $kore.bool($props.get('disabled')))
+@let(autosize = $kore.bool($props.get('autosize')))
+@let(counter = $kore.bool($props.get('counter')))
+@let(maxlength = $props.get('maxlength'))
+@let(initial = $props.has('value') ? String($props.get('value') ?? '') : ($slots.main ? (await $slots.main()).trim() : ''))
+@let(describedBy = [hint ? id + '-hint' : null, error ? id + '-error' : null, counter ? id + '-counter' : null, $props.get('aria-describedby')].filter(Boolean).join(' '))
+@kore.formField({ kore: 'textarea', label: $props.get('label'), hint: hint, error: error, for: id, required: $props.get('required'), layout: $props.get('layout'), class: $props.get('class') })
+  @if(autosize || counter)
+  <kore-autosize {{ html.attrs({ 'max-rows': $props.get('maxRows'), 'data-kore-grow': autosize ? null : 'false' }) }}>
+  @end
+  <textarea
+    data-kore-part="control"
+    {{ html.attrs({
+      id: id,
+      name: name,
+      rows: String($props.get('rows', 4)),
+      placeholder: $props.get('placeholder'),
+      required: $kore.bool($props.get('required')),
+      disabled: disabled,
+      readonly: $kore.bool($props.get('readonly')),
+      maxlength: maxlength ? String(maxlength) : null,
+      'aria-invalid': error ? 'true' : null,
+      'aria-describedby': describedBy || null,
+    }) }}
+    class="{{ $kore.cx(
+      'block w-full min-w-0 rounded-kore-control border-[1.5px] bg-kore-surface px-3.5 py-2.5 text-sm leading-6 text-kore-ink transition-[border-color,outline-color] duration-150 ease-out placeholder:text-kore-ink-soft/75',
+      'outline-0 outline-transparent focus-visible:border-kore-brand focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-kore-brand/55',
+      error ? 'border-kore-danger' : 'border-kore-line hover:border-kore-ink-soft/45',
+      autosize ? 'resize-none overflow-hidden' : 'resize-y',
+      'disabled:cursor-not-allowed disabled:bg-kore-sunken disabled:opacity-60'
+    ) }}"
+    {{ $props.except(['label', 'hint', 'error', 'name', 'id', 'rows', 'autosize', 'maxRows', 'counter', 'value', 'placeholder', 'required', 'disabled', 'readonly', 'layout', 'class', 'maxlength', 'aria-describedby']).toAttrs() }}
+  >{{ initial }}</textarea>
+  @if(counter)
+  <p id="{{ id }}-counter" data-kore-part="counter" class="-mt-0.5 self-end text-xs tabular-nums text-kore-ink-soft">
+    <span data-kore-part="count">{{ initial.length }}</span>
+    @if(maxlength)
+    <span aria-hidden="true">/</span><span class="sr-only">of</span>
+    <span>{{ maxlength }}</span>
+    @end
+  </p>
+  @end
+  @if(autosize || counter)
+  </kore-autosize>
+  @end
+@end

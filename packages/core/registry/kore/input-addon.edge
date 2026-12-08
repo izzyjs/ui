@@ -1,0 +1,14 @@
+{{--
+  Kore UI · input-addon
+  Static text or icon segment inside an input-group. Props: icon, text
+--}}
+<span
+  data-kore="input-addon"
+  class="{{ $kore.cx('flex shrink-0 items-center gap-1.5 border-[1.5px] border-kore-line bg-kore-sunken px-3.5 text-sm font-medium text-kore-ink-soft', $props.get('class')) }}"
+  {{ $props.except(['icon', 'text', 'class']).toAttrs() }}
+>
+  @if($props.get('icon'))
+  {{ svg($props.get('icon'), { class: 'size-4', 'aria-hidden': 'true' }) }}
+  @end
+  {{ $props.get('text') ?? '' }}{{{ $slots.main ? await $slots.main() : '' }}}
+</span>

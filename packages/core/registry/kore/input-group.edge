@@ -1,0 +1,21 @@
+{{--
+  Kore UI · input-group
+  Joins inputs, buttons, native selects and `input-addon`s into one control. Props: label (→ aria-label)
+--}}
+<div
+  data-kore="input-group"
+  role="group"
+  {{ html.attrs({ 'aria-label': $props.get('label') }) }}
+  class="{{ $kore.cx(
+    'flex w-full items-stretch font-kore isolate',
+    '[&>*]:rounded-none [&>*]:shadow-none [&>*_[data-kore-part=box]]:rounded-none [&>*_[data-kore-part=control]]:rounded-none',
+    '[&>*:first-child]:rounded-s-kore-control [&>*:first-child_[data-kore-part=box]]:rounded-s-kore-control [&>*:first-child_[data-kore-part=control]]:rounded-s-kore-control',
+    '[&>*:last-child]:rounded-e-kore-control [&>*:last-child_[data-kore-part=box]]:rounded-e-kore-control [&>*:last-child_[data-kore-part=control]]:rounded-e-kore-control',
+    '[&>*:not(:first-child)]:-ms-[1.5px] [&>*:focus-within]:z-10 [&>[data-kore=button]]:active:scale-100',
+    '[&>[data-kore=input]]:flex-1 [&>[data-kore=native-select]]:w-auto [&>[data-kore=native-select]]:shrink-0',
+    $props.get('class')
+  ) }}"
+  {{ $props.except(['label', 'class']).toAttrs() }}
+>
+  {{{ $slots.main ? await $slots.main() : '' }}}
+</div>

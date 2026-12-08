@@ -1,0 +1,69 @@
+{{--
+  Kore UI · tabs
+  APG tabs (<kore-tabs>, automatic activation). Props: items ([{ value, label, icon, badge, disabled }]), value (selected),
+         appearance (line|pill|boxed), orientation (horizontal|vertical), size (sm|md), name (submit the value in forms),
+         label (accessible name of the tab list)
+  Slots: main (tab-panel children, matched by `value`)
+  `.value` + input/change events, so `wire:model` / `x-model` work on <kore-tabs>.
+--}}
+@let(id = $props.get('id') || $kore.id('kore-tabs'))
+@let(items = $kore.options($props.get('items')))
+@let(value = $props.get('value') || (items.find((i) => !i.disabled) || {}).value || '')
+@let(appearance = $props.get('appearance', 'line'))
+@let(vertical = $props.get('orientation') === 'vertical')
+@let(size = $props.get('size', 'md'))
+@inject({ tabsId: id, tabsValue: value })
+<kore-tabs
+  data-kore="tabs"
+  {{ html.attrs({ id: id, value: value, name: $props.get('name'), orientation: vertical ? 'vertical' : null, 'data-appearance': appearance }) }}
+  class="{{ $kore.cx('block', vertical && 'flex items-start gap-6', $props.get('class')) }}"
+  {{ $props.except(['id', 'items', 'value', 'appearance', 'orientation', 'size', 'name', 'label', 'class']).toAttrs() }}
+>
+  <div
+    role="tablist"
+    {{ html.attrs({ 'aria-label': $props.get('label'), 'aria-orientation': vertical ? 'vertical' : 'horizontal' }) }}
+    class="{{ $kore.cx(
+      'relative flex',
+      vertical ? 'w-48 shrink-0 flex-col' : 'max-w-full overflow-x-auto',
+      appearance === 'line' && (vertical ? 'gap-0.5 border-s-[1.5px] border-kore-line' : 'gap-1 border-b-[1.5px] border-kore-line'),
+      appearance === 'pill' && 'gap-1',
+      appearance === 'boxed' && 'w-fit gap-1 rounded-full bg-kore-sunken p-1',
+      appearance === 'boxed' && vertical && 'rounded-kore-panel'
+    ) }}"
+  >
+    @each(item in items)
+    <button
+      type="button"
+      role="tab"
+      data-kore-part="tab"
+      data-value="{{ item.value }}"
+      id="{{ id }}-tab-{{ item.value }}"
+      aria-controls="{{ id }}-panel-{{ item.value }}"
+      aria-selected="{{ item.value === value ? 'true' : 'false' }}"
+      tabindex="{{ item.value === value ? '0' : '-1' }}"
+      {{ html.attrs({ 'aria-disabled': item.disabled ? 'true' : null }) }}
+      class="{{ $kore.cx(
+        'relative inline-flex shrink-0 cursor-pointer select-none items-center gap-2 whitespace-nowrap font-kore font-semibold transition-[color,background-color,box-shadow] duration-150 ease-out',
+        'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+        size === 'sm' ? 'h-8 px-3 text-[0.8125rem]' : 'h-10 px-4 text-sm',
+        appearance === 'line' && 'text-kore-ink-soft hover:text-kore-ink aria-selected:text-kore-ink after:absolute after:rounded-full after:bg-transparent after:transition-colors aria-selected:after:bg-kore-brand',
+        appearance === 'line' && (vertical ? 'justify-start rounded-e-kore-control after:-start-[1.5px] after:inset-y-1.5 after:w-[3px] hover:bg-kore-sunken' : 'rounded-t-kore-control after:inset-x-2 after:-bottom-[1.5px] after:h-[3px]'),
+        appearance === 'pill' && 'rounded-full text-kore-ink-soft hover:bg-kore-sunken hover:text-kore-ink aria-selected:bg-kore-brand-soft aria-selected:text-kore-brand-text',
+        appearance === 'boxed' && 'rounded-full text-kore-ink-soft hover:text-kore-ink aria-selected:bg-kore-surface aria-selected:text-kore-ink aria-selected:shadow-kore-raised',
+        vertical && appearance !== 'line' && 'justify-start'
+      ) }}"
+    >
+      @if(item.icon)
+      {{ svg(item.icon, { class: 'size-4 shrink-0', 'aria-hidden': 'true' }) }}
+      @end
+      {{ item.label }}
+      @if(item.badge !== undefined && item.badge !== null)
+      <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-kore-sunken px-1.5 text-[0.6875rem] font-semibold text-kore-ink-soft">{{ item.badge }}</span>
+      @end
+    </button>
+    @end
+  </div>
+  <div data-kore-part="panels" class="{{ $kore.cx(vertical ? 'min-w-0 flex-1' : 'mt-4') }}">
+    {{{ await $slots.main() }}}
+  </div>
+</kore-tabs>

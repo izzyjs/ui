@@ -1,0 +1,130 @@
+import { test } from '@japa/runner'
+import {
+  bool,
+  cx,
+  fieldError,
+  groups,
+  id,
+  includes,
+  initials,
+  json,
+  options,
+  pageUrl,
+  pages,
+  tv,
+  values,
+} from '../src/helpers.js'
+
+test.group('$kore helpers', () => {
+  test('cx filters falsy values and merges tailwind conflicts', ({ assert }) => {
+    assert.equal(cx('px-2 py-1', false, null, undefined, '', 'px-4'), 'py-1 px-4')
+    assert.equal(cx(['a', ['b', { c: true, d: false }]]), 'a b c')
+    assert.equal(cx('rounded-kore-control', 'rounded-full'), 'rounded-full')
+    assert.equal(cx('shadow-kore-raised', 'shadow-none'), 'shadow-none')
+    assert.equal(cx('text-sm text-kore-ink', 'text-kore-brand'), 'text-sm text-kore-brand')
+    assert.equal(cx(), '')
+  })
+
+  test('tv builds variants with tailwind-merge', ({ assert }) => {
+    const button = tv({
+      base: 'px-4 rounded-kore-control',
+      variants: { size: { sm: 'px-2' }, pill: { true: 'rounded-full' } },
+    })
+    assert.equal(button({ size: 'sm', pill: true }), 'px-2 rounded-full')
+    assert.equal(button({ class: 'px-8' }), 'rounded-kore-control px-8')
+  })
+
+  test('id returns a prefixed random id, unique per call', ({ assert }) => {
+    const a = id('kore-field')
+    const b = id('kore-field')
+    assert.match(a, /^kore-field-[0-9a-f]{6}$/)
+    assert.notEqual(a, b)
+    assert.match(id(), /^kore-[0-9a-f]{6}$/)
+  })
+
+  test('bool parses template booleans', ({ assert }) => {
+    for (const value of [true, 'true', '', '1', 1, ' TRUE '])
+      assert.isTrue(bool(value), String(value))
+    for (const value of [false, 'false', undefined, null, '0', 0, 'no'])
+      assert.isFalse(bool(value), String(value))
+  })
+
+  test('fieldError reads the first flashed validation message', ({ assert }) => {
+    const flash = {
+      get(key: string) {
+        return (
+          {
+            'errors.email': ['Invalid email', 'Second'],
+            'errors.name': 'Required',
+            'errors.address.city': ['City required'],
+          } as any
+        )[key]
+      },
+    }
+    assert.equal(fieldError({ flashMessages: flash }, 'email'), 'Invalid email')
+    assert.equal(fieldError({ flashMessages: flash }, 'name'), 'Required')
+    assert.equal(fieldError({ flashMessages: flash }, 'address[city]'), 'City required')
+    assert.isNull(fieldError({ flashMessages: flash }, 'missing'))
+    assert.isNull(fieldError({ flashMessages: undefined }, 'email'))
+    assert.isNull(fieldError(undefined, 'email'))
+    assert.isNull(fieldError({ flashMessages: flash }, undefined))
+    assert.equal(fieldError({ session: { flashMessages: flash } }, 'email'), 'Invalid email')
+    assert.isNull(fieldError({ flashMessages: { get: () => [] } }, 'email'))
+  })
+
+  test('options, groups and values normalise props', ({ assert }) => {
+    assert.deepEqual(options(['a', 2]), [
+      { value: 'a', label: 'a' },
+      { value: '2', label: '2' },
+    ])
+    assert.deepEqual(options([{ value: 1, label: 'One', disabled: true }]), [
+      { value: '1', label: 'One', disabled: true },
+    ])
+    assert.deepEqual(options(undefined), [])
+    const grouped = groups([
+      { value: 'a', group: 'X' },
+      { value: 'b' },
+      { value: 'c', group: 'X' },
+    ] as any)
+    assert.deepEqual(
+      grouped.map((g) => [g.name, g.options.length]),
+      [
+        ['X', 2],
+        ['', 1],
+      ]
+    )
+    assert.deepEqual(values('a,b'), ['a', 'b'])
+    assert.deepEqual(values('a,b', false), ['a,b'])
+    assert.deepEqual(values([1, 2]), ['1', '2'])
+    assert.deepEqual(values(null), [])
+    assert.isTrue(includes(['1', 2], 2))
+    assert.isTrue(includes('a', 'a'))
+    assert.isFalse(includes(undefined, 'a'))
+  })
+
+  test('initials and json', ({ assert }) => {
+    assert.equal(initials('Ada Lovelace'), 'AL')
+    assert.equal(initials('  jean claude van damme '), 'JD')
+    assert.equal(initials('Cher'), 'C')
+    assert.equal(initials(''), '')
+    assert.equal(json({ a: '</script>' }), '{"a":"\\u003c/script\\u003e"}')
+  })
+
+  test('pages builds a constant-width page window with gaps', ({ assert }) => {
+    assert.deepEqual(pages(1, 5), [1, 2, 3, 4, 5])
+    assert.deepEqual(pages(1, 20), [1, 2, 3, 4, 5, null, 20])
+    assert.deepEqual(pages(4, 20), [1, 2, 3, 4, 5, null, 20])
+    assert.deepEqual(pages(10, 20), [1, null, 9, 10, 11, null, 20])
+    assert.deepEqual(pages(18, 20), [1, null, 16, 17, 18, 19, 20])
+    assert.deepEqual(pages(99, 20), [1, null, 16, 17, 18, 19, 20])
+    assert.deepEqual(pages(10, 20, 2), [1, null, 8, 9, 10, 11, 12, null, 20])
+    assert.deepEqual(pages(1, 0), [1])
+  })
+
+  test('pageUrl keeps other query parameters and the hash', ({ assert }) => {
+    assert.equal(pageUrl('/users', 2), '/users?page=2')
+    assert.equal(pageUrl('/users?sort=name&page=9', 3), '/users?sort=name&page=3')
+    assert.equal(pageUrl('/users?q=a#list', 4, 'p'), '/users?q=a&p=4#list')
+    assert.equal(pageUrl('', 5), '?page=5')
+  })
+})

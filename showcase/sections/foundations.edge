@@ -1,0 +1,238 @@
+<div id="foundations" class="scroll-mt-24 space-y-14">
+  <div class="border-b-[1.5px] border-kore-line pb-4">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-kore-brand-text">Kore UI · Free</p>
+    @!kore.heading({ level: 2, size: 'xl', text: 'Foundations' })
+  </div>
+
+  @demo({ id: 'button', title: 'Button', description: 'Pill-shaped buttons in four appearances and six tones. Links render as <a>; loading swaps the start icon for a spinner.', tag: '@kore.button' })
+    <div class="space-y-6">
+      @each(appearance in appearances)
+      <div>
+        @!label({ text: appearance })
+        <div class="flex flex-wrap items-center gap-3">
+          @each(tone in tones)
+          @kore.button({ tone: tone, appearance: appearance })
+          {{ tone.charAt(0).toUpperCase() + tone.slice(1) }}
+          @end
+          @end
+        </div>
+      </div>
+      @end
+      @!kore.divider()
+      <div>
+        @!label({ text: 'Sizes, icons & states' })
+        <div class="flex flex-wrap items-center gap-3">
+          @kore.button({ size: 'sm', tone: 'brand', iconStart: 'lucide:plus' })
+          Small
+          @end
+          @kore.button({ tone: 'brand', iconStart: 'lucide:plus' })
+          Medium
+          @end
+          @kore.button({ size: 'lg', tone: 'brand', iconStart: 'lucide:plus' })
+          Large
+          @end
+          @kore.button({ appearance: 'outline', iconEnd: 'lucide:arrow-right', href: '#forms' })
+          Link button
+          @end
+          @kore.button({ tone: 'brand', loading: true })
+          Saving
+          @end
+          @kore.button({ disabled: true })
+          Disabled
+          @end
+          @kore.button({ appearance: 'soft', iconStart: 'lucide:search', shortcut: '⌘K' })
+          Search
+          @end
+          @!kore.button({ iconOnly: true, iconStart: 'lucide:heart', tone: 'danger', appearance: 'soft', 'aria-label': 'Like' })
+          @!kore.button({ iconOnly: true, iconStart: 'lucide:settings', appearance: 'outline', 'aria-label': 'Settings' })
+          @!kore.button({ iconOnly: true, iconStart: 'lucide:x', appearance: 'plain', size: 'sm', 'aria-label': 'Close' })
+        </div>
+      </div>
+      <div class="max-w-sm">
+        @kore.button({ tone: 'brand', block: true, iconStart: 'lucide:rocket' })
+        Full-width block
+        @end
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'button-row', title: 'Button row', description: 'Buttons joined into a single group.', tag: '@kore.buttonRow' })
+    <div class="flex flex-wrap items-center gap-6">
+      @kore.buttonRow({ label: 'Text alignment' })
+        @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-left', 'aria-label': 'Align left' })
+        @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-center', 'aria-label': 'Align center' })
+        @!kore.button({ appearance: 'outline', iconOnly: true, iconStart: 'lucide:align-right', 'aria-label': 'Align right' })
+      @end
+      @kore.buttonRow({ label: 'History' })
+        @kore.button({ appearance: 'outline', iconStart: 'lucide:undo-2' })
+        Undo
+        @end
+        @kore.button({ appearance: 'outline', iconStart: 'lucide:redo-2' })
+        Redo
+        @end
+      @end
+      @kore.buttonRow({ label: 'Publish' })
+        @kore.button({ tone: 'brand' })
+        Publish
+        @end
+        @!kore.button({ tone: 'brand', iconOnly: true, iconStart: 'lucide:chevron-down', 'aria-label': 'More publish options', class: 'border-s-kore-brand-ink/25' })
+      @end
+    </div>
+  @end
+
+  @demo({ id: 'badge', title: 'Badge', description: 'Pill labels with a status dot, icon or remove button.', tag: '@kore.badge' })
+    <div class="space-y-5">
+      @each(appearance in ['solid', 'soft', 'outline'])
+      <div>
+        @!label({ text: appearance })
+        <div class="flex flex-wrap items-center gap-2">
+          @each(tone in tones)
+          @kore.badge({ tone: tone, appearance: appearance })
+          {{ tone }}
+          @end
+          @end
+        </div>
+      </div>
+      @end
+      <div>
+        @!label({ text: 'Dots, icons, sizes & removable' })
+        <div class="flex flex-wrap items-center gap-2">
+          @kore.badge({ tone: 'success', dot: true })
+          Online
+          @end
+          @kore.badge({ tone: 'warning', dot: true })
+          Pending
+          @end
+          @kore.badge({ tone: 'info', icon: 'lucide:sparkles' })
+          New
+          @end
+          @kore.badge({ tone: 'brand', size: 'sm' })
+          Small
+          @end
+          @kore.badge({ tone: 'brand', removable: true, id: 'badge-removable' })
+          Design
+          @end
+          @kore.badge({ removable: true })
+          Engineering
+          @end
+        </div>
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'alert', title: 'Alert', description: 'Status messages with a tone icon, optional actions and dismiss. danger/warning use role=alert.', tag: '@kore.alert' })
+    <div class="space-y-4">
+      @kore.alert({ tone: 'info', title: 'Heads up' })
+        Your trial ends in 5 days. Upgrade to keep your projects.
+      @end
+      @kore.alert({ tone: 'success', title: 'Payment received', dismissible: true, id: 'alert-dismissible' })
+        We emailed you a receipt for invoice #1024.
+      @end
+      @kore.alert({ tone: 'warning', title: 'Storage almost full' })
+        You have used 92% of your storage.
+        @slot('actions')
+          @kore.button({ size: 'sm', tone: 'warning' })
+          Upgrade
+          @end
+          @kore.button({ size: 'sm', appearance: 'plain' })
+          Manage files
+          @end
+        @end
+      @end
+      @kore.alert({ tone: 'danger', title: 'Deployment failed', dismissible: true })
+        The build exited with code 1. Check the logs for details.
+      @end
+      @kore.alert({ tone: 'brand', icon: 'lucide:gift' })
+        Invite a teammate and get a free month.
+      @end
+      @kore.alert({ tone: 'neutral', title: 'Scheduled maintenance', icon: 'lucide:wrench' })
+        Sunday 02:00–03:00 UTC.
+      @end
+      <div class="overflow-hidden rounded-kore-control border-[1.5px] border-kore-line">
+        @kore.alert({ tone: 'brand', variant: 'banner', dismissible: true })
+          <strong class="font-semibold">Kore UI 0.2 is out</strong> — 60+ components and native web components.
+          @slot('actions')
+            @!kore.link({ href: '#', text: 'Read more' })
+          @end
+        @end
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'card', title: 'Card', description: 'Panels with header, body and a separated footer.', tag: '@kore.card' })
+    <div class="grid gap-6 md:grid-cols-3">
+      @kore.card({ title: 'Monthly plan', description: 'Everything you need to start.' })
+        <p class="text-3xl font-extrabold tracking-[-0.02em] text-kore-ink">€12<span class="text-base font-medium text-kore-ink-soft">/mo</span></p>
+        @slot('footer')
+          @kore.button({ tone: 'brand', block: true })
+          Choose plan
+          @end
+        @end
+      @end
+      @kore.card({ as: 'article', padding: 'sm' })
+        @slot('header')
+          <div class="flex items-center gap-3">
+            @!kore.avatar({ name: 'Amélie Laurent', size: 'md', status: 'online' })
+            <div>
+              <p class="text-sm font-semibold text-kore-ink">Amélie Laurent</p>
+              <p class="text-xs text-kore-ink-soft">2 hours ago</p>
+            </div>
+          </div>
+        @end
+        <p class="text-sm leading-6 text-kore-ink-soft">Shipped the new onboarding flow. Conversion is up 18% week over week. 🎉</p>
+      @end
+      @kore.card({ title: 'Compact card', padding: 'lg', as: 'div' })
+        <p class="text-sm text-kore-ink-soft">Large padding, rendered as a div.</p>
+      @end
+    </div>
+  @end
+
+  @demo({ id: 'typography', title: 'Heading, text, link & kbd', description: 'Semantic heading levels with independent sizes, text tones and weights.', tag: '@kore.heading · @kore.text · @kore.link · @kore.kbd' })
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="space-y-3">
+        @each(size in ['2xl', 'xl', 'lg', 'md', 'sm', 'xs'])
+        @!kore.heading({ level: 3, size: size, text: 'Heading ' + size })
+        @end
+      </div>
+      <div class="space-y-3">
+        @!kore.text({ text: 'Default body text for long-form reading.' })
+        @!kore.text({ tone: 'soft', size: 'sm', text: 'Soft, small supporting copy.' })
+        @!kore.text({ tone: 'brand', weight: 'semibold', text: 'Brand tone, semibold.' })
+        @!kore.text({ tone: 'danger', weight: 'medium', text: 'Danger tone for destructive context.' })
+        @!kore.text({ tone: 'success', weight: 'medium', text: 'Success tone for confirmations.' })
+        <p class="text-sm text-kore-ink">
+          Read the
+          @kore.link({ href: '#button' })
+          button docs
+          @end
+          or the
+          @kore.link({ href: 'https://edgejs.dev', external: true })
+          Edge docs
+          @end
+        </p>
+        <p class="flex flex-wrap items-center gap-1.5 text-sm text-kore-ink-soft">
+          Press
+          @!kore.kbd({ text: '⌘' })
+          @!kore.kbd({ text: 'K' })
+          to search,
+          @!kore.kbd({ text: 'Esc', size: 'sm' })
+          to close.
+        </p>
+      </div>
+    </div>
+  @end
+
+  @demo({ id: 'divider', title: 'Divider', description: 'Horizontal and vertical separators, optionally labelled.', tag: '@kore.divider' })
+    <div class="space-y-6">
+      @!kore.divider()
+      @!kore.divider({ label: 'or continue with' })
+      <div class="flex h-6 items-center gap-3 text-sm text-kore-ink-soft">
+        <span>Docs</span>
+        @!kore.divider({ orientation: 'vertical' })
+        <span>Changelog</span>
+        @!kore.divider({ orientation: 'vertical' })
+        <span>Support</span>
+      </div>
+    </div>
+  @end
+</div>

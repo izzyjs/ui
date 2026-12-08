@@ -1,0 +1,24 @@
+{{--
+  Kore UI · tooltip
+  Hover / focus hint (<kore-tooltip>) describing its trigger via aria-describedby. Props: text, placement (top…), shortcut
+  Slots: main (the trigger, e.g. an icon-only button)
+--}}
+<kore-tooltip
+  data-kore="tooltip"
+  {{ html.attrs({ placement: $props.get('placement', 'top') }) }}
+  class="{{ $kore.cx('relative inline-flex', $props.get('class')) }}"
+  {{ $props.except(['text', 'placement', 'shortcut', 'class']).toAttrs() }}
+>
+  <span data-kore-part="trigger" class="inline-flex">{{{ await $slots.main() }}}</span>
+  <span
+    role="tooltip"
+    data-kore-part="bubble"
+    hidden
+    class="pointer-events-none inline-flex max-w-64 items-center gap-2 rounded-[0.625rem] bg-kore-ink px-2.5 py-1.5 font-kore text-xs font-medium leading-snug text-kore-canvas shadow-kore-overlay animate-kore-pop"
+  >
+    {{ $props.get('text') }}
+    @if($props.get('shortcut'))
+    <kbd class="rounded-[0.3rem] bg-kore-canvas/15 px-1 font-kore text-[0.6875rem] font-semibold">{{ $props.get('shortcut') }}</kbd>
+    @end
+  </span>
+</kore-tooltip>
