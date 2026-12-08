@@ -1,5 +1,5 @@
 {{{
-  exports({ to: app.configPath('izzy.ts') })
+  exports({ to: app.configPath('ui.ts') })
 }}}
 import { defineConfig } from '@izzyjs/ui'
 

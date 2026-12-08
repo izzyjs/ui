@@ -32,6 +32,29 @@ test.group('config & provider', () => {
     assert.include(html, '<svg')
   })
 
+  test('provider and commands read the "ui" config key (config/ui.ts)', async ({ assert }) => {
+    const keys: string[] = []
+    const app = {
+      config: {
+        get: (key: string) => {
+          keys.push(key)
+          return undefined
+        },
+      },
+      inDev: false,
+    } as any
+    await new IzzyProvider(app).boot()
+    assert.deepEqual(keys, ['ui'])
+
+    const { readFileSync } = await import('node:fs')
+    const stub = readFileSync(new URL('../stubs/config/ui.stub', import.meta.url), 'utf-8')
+    assert.include(stub, "app.configPath('ui.ts')")
+    for (const command of ['ui_add', 'ui_login', 'ui_whoami']) {
+      const source = readFileSync(new URL(`../commands/${command}.ts`, import.meta.url), 'utf-8')
+      assert.include(source, "('ui', undefined)", command)
+    }
+  })
+
   test('provider survives a broken icons loader', async ({ assert }) => {
     const app = {
       config: { get: () => ({ icons: () => Promise.reject(new Error('nope')) }) },

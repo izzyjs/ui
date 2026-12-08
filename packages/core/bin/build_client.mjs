@@ -11,7 +11,14 @@ const elements = readdirSync(join(root, 'client/elements')).filter((file) => fil
 const entryPoints = { index: join(root, 'client/index.ts'), runtime: join(root, 'client/runtime.ts') }
 for (const file of elements) entryPoints[file.replace(/\.ts$/, '')] = join(root, 'client/elements', file)
 
-const common = { bundle: true, target: 'es2022', legalComments: 'none', logLevel: 'warning' }
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'))
+const common = {
+  bundle: true,
+  target: 'es2022',
+  legalComments: 'none',
+  logLevel: 'warning',
+  define: { IZZY_PACKAGE_VERSION: JSON.stringify(version) },
+}
 
 // Tree-shakable ESM: one entry per element + index (shared code in chunks)
 await build({ ...common, entryPoints, outdir: out, format: 'esm', splitting: true, chunkNames: 'chunks/[name]-[hash]' })

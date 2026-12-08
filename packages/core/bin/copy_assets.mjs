@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 const root = new URL('..', import.meta.url).pathname
 cpSync(join(root, 'registry'), join(root, 'build/registry'), { recursive: true })
+cpSync(join(root, 'docs'), join(root, 'build/docs'), { recursive: true })
 mkdirSync(join(root, 'build/stubs'), { recursive: true })
 cpSync(join(root, 'stubs'), join(root, 'build/stubs'), {
   recursive: true,

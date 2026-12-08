@@ -1,0 +1,36 @@
+{
+  "sections": [
+    {
+      "title": "Getting started",
+      "guides": ["introduction", "installation", "usage", "livewire-alpine"]
+    },
+    {
+      "title": "Customization",
+      "guides": ["theming", "dark-mode", "icons", "customizing"]
+    },
+    {
+      "title": "Reference",
+      "guides": ["cli", "client-api", "web-components", "server-helper", "accessibility", "pro"]
+    },
+    {
+      "title": "Foundations",
+      "components": ["button", "button-row", "badge", "alert", "card", "heading", "text", "link", "kbd", "divider"]
+    },
+    {
+      "title": "Forms",
+      "components": ["form-field", "fieldset", "input", "input-group", "textarea", "native-select", "checkbox", "checkbox-group", "radio-group", "switch"]
+    },
+    {
+      "title": "Overlays",
+      "components": ["menu", "popover", "tooltip", "dialog", "confirm-dialog", "toaster"]
+    },
+    {
+      "title": "Navigation",
+      "components": ["tabs", "accordion", "breadcrumb", "pagination"]
+    },
+    {
+      "title": "Data display",
+      "components": ["avatar", "progress", "skeleton", "spinner", "empty-state", "copy-button"]
+    }
+  ]
+}

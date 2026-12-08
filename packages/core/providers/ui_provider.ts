@@ -12,7 +12,7 @@ export default class IzzyProvider {
   protected getConfig(): IzzyConfig {
     let userConfig: Partial<IzzyConfig> | undefined
     try {
-      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('izzy', undefined)
+      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('ui', undefined)
     } catch {
       userConfig = undefined
     }

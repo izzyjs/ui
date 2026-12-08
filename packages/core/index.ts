@@ -27,3 +27,13 @@ export type {
   ProItemPayload,
   RegistryFile,
 } from './src/registry_client.js'
+export {
+  docsRoot,
+  loadDocs,
+  docKey,
+  parseFrontmatter,
+  extractExamples,
+  extractHeadings,
+  slugify,
+} from './src/docs.js'
+export type { DocPage, DocKind, DocNavItem, DocNavSection, DocExample } from './src/docs.js'

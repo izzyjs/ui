@@ -17,7 +17,7 @@ export default class IzzyWhoami extends BaseCommand {
     }
     let userConfig: Partial<IzzyConfig> | undefined
     try {
-      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('izzy', undefined)
+      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('ui', undefined)
     } catch {}
     const registryUrl = resolveRegistryUrl(defineConfig(userConfig ?? {}).registryUrl)
     const source = license.source === 'env' ? 'IZZY_LICENSE_KEY' : 'stored key'

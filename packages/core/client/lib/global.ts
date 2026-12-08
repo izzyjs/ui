@@ -21,13 +21,17 @@ declare global {
 
 const KEY = Symbol.for('izzy.global')
 
+/** Replaced with the package version by the client build (bin/build_client.mjs). */
+declare const IZZY_PACKAGE_VERSION: string | undefined
+const VERSION = typeof IZZY_PACKAGE_VERSION === 'string' ? IZZY_PACKAGE_VERSION : 'dev'
+
 export function installGlobal(): IzzyApi {
   const w = window as any
   if (w[KEY]) return w.IzzyUI
   w[KEY] = true
 
   const api: IzzyApi = {
-    version: '0.2.0',
+    version: VERSION,
     dialog: {
       open: (id: string) =>
         window.dispatchEvent(new CustomEvent('izzy:dialog-open', { detail: { id } })),

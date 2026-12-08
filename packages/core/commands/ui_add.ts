@@ -30,7 +30,7 @@ export default class IzzyAdd extends BaseCommand {
   #config(): IzzyConfig {
     let userConfig: Partial<IzzyConfig> | undefined
     try {
-      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('izzy', undefined)
+      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('ui', undefined)
     } catch {}
     return defineConfig(userConfig ?? {})
   }

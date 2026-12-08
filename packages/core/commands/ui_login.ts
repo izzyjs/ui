@@ -20,7 +20,7 @@ export default class IzzyLogin extends BaseCommand {
   async run() {
     let userConfig: Partial<IzzyConfig> | undefined
     try {
-      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('izzy', undefined)
+      userConfig = this.app.config.get<Partial<IzzyConfig> | undefined>('ui', undefined)
     } catch {}
     const registryUrl = resolveRegistryUrl(defineConfig(userConfig ?? {}).registryUrl)
 

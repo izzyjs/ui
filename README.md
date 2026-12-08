@@ -14,6 +14,9 @@ Interactivity uses **native Custom Elements only**. Alpine.js is *not* required,
 Livewire on the same page: value-holding elements expose `.value` and fire `input` / `change`, so `wire:model` and `x-model`
 work directly on them, and they submit with native forms through `ElementInternals`.
 
+📖 **Documentation: [ui.izzyjs.com/docs](https://ui.izzyjs.com/docs)**. Its sources live in
+[`packages/core/docs`](packages/core/docs) and ship with the package.
+
 Izzy UI is **free and MIT-licensed**. [Izzy UI Pro](#izzy-ui-pro) adds advanced components (select, combobox, command
 palette, date pickers, editor, charts, data tables, app shell…) that install with the same CLI.
 
@@ -354,6 +357,13 @@ pnpm e2e              # Playwright (chromium) + axe-core, light and dark
 pnpm check:names      # name hygiene check
 pnpm --filter @izzyjs/ui-showcase screenshots   # writes showcase/screenshots/*.png
 ```
+
+### Writing docs
+
+The documentation is Markdown in `packages/core/docs/`: guides in `guides/`, one page per component in `components/`,
+and the sidebar order in `navigation.json`. Fenced blocks tagged `edge preview` are rendered live on the site, so they
+must be self-contained Edge. `pnpm test` checks that every component has a page, every link resolves and every
+example renders.
 
 Layout:
 
