@@ -1,7 +1,7 @@
 /*
  * Izzy UI — server-side helpers exposed to Edge templates as `$ui`.
  */
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { cnMerge, createTV } from 'tailwind-variants'
 
 /**
@@ -55,11 +55,49 @@ export function cx(...inputs: ClassInput[]): string {
   return String(cnMerge(joined)({ twMergeConfig: izzyMergeConfig }) ?? '')
 }
 
+/** Where a component was written: Edge's `$caller` inside a component template. */
+export interface IdCaller {
+  filename: string
+  line: number
+  col: number
+}
+
+const seen = new WeakMap<object, Map<string, number>>()
+
 /**
- * Generates a unique id for the current render, e.g. `izzy-field-3f9a2c`.
+ * Generates an id for a component, e.g. `izzy-input-3f9a2c`.
+ *
+ * Components call it as `$ui.id('izzy-input', $caller, $context)`. The id then
+ * comes from where the component is written in your template, so the same
+ * component gets the same id on every render. Livewire needs that: it matches
+ * elements by id when they have no `wire:key`, and an id that changed made it
+ * replace the element on every update (closing popovers, losing what the
+ * element had drawn). Components written at the same place in one render,
+ * e.g. inside `@each`, are numbered: `izzy-input-3f9a2c`, `-2`, `-3`…
+ *
+ * Without `$caller` the id is random, unique per call.
  */
-export function id(prefix: string = 'izzy'): string {
-  return `${prefix}-${randomBytes(3).toString('hex')}`
+export function id(
+  prefix: string = 'izzy',
+  caller?: IdCaller | null,
+  context?: object | null
+): string {
+  if (!caller?.filename) return `${prefix}-${randomBytes(3).toString('hex')}`
+  const site = `${prefix}|${relativeToCwd(caller.filename)}|${caller.line}|${caller.col}`
+  const hash = createHash('sha1').update(site).digest('hex').slice(0, 6)
+  if (!context || typeof context !== 'object') return `${prefix}-${hash}`
+  let counts = seen.get(context)
+  if (!counts) seen.set(context, (counts = new Map()))
+  const n = (counts.get(site) ?? 0) + 1
+  counts.set(site, n)
+  return n === 1 ? `${prefix}-${hash}` : `${prefix}-${hash}-${n}`
+}
+
+/** Keeps ids the same wherever the app is checked out. */
+function relativeToCwd(filename: string): string {
+  const cwd = process.cwd().replace(/\\/g, '/') + '/'
+  const file = filename.replace(/\\/g, '/')
+  return file.startsWith(cwd) ? file.slice(cwd.length) : file
 }
 
 /**

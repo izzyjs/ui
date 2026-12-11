@@ -4,7 +4,7 @@
          iconStart, iconEnd, prefix, suffix, clearable, revealable (password), copyable, layout (stacked|inline)
   Unknown attributes (wire:model, x-model, autocomplete, …) are passed to the <input>.
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-input'))
+@let(id = $props.get('id') || $ui.id('izzy-input', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name))
 @let(hint = $props.get('hint'))

@@ -7,7 +7,7 @@
 @let(padding = $props.get('padding', 'md'))
 @let(pad = { none: 'p-0', sm: 'p-4', md: 'p-6', lg: 'p-8' }[padding] || 'p-6')
 @let(padX = { none: 'px-0', sm: 'px-4', md: 'px-6', lg: 'px-8' }[padding] || 'px-6')
-@let(titleId = $props.get('title') ? $ui.id('izzy-card-title') : null)
+@let(titleId = $props.get('title') ? $ui.id('izzy-card-title', $caller, $context) : null)
 @let(level = $props.get('headingLevel', 3))
 <{{ tag }}
   data-izzy="card"

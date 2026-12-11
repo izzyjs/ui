@@ -3,7 +3,7 @@
   Native checkbox restyled with appearance-none + check icon. Props: label, hint, error, name, id, value, checked,
   indeterminate, required, disabled. Unknown attributes (wire:model, x-model, …) go to the <input>.
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-checkbox'))
+@let(id = $props.get('id') || $ui.id('izzy-checkbox', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name))
 @let(hint = $props.get('hint'))

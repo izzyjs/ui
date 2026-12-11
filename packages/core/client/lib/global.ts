@@ -1,6 +1,8 @@
 /**
  * `window.IzzyUI` global API + declarative `data-izzy-open` / `data-izzy-close` triggers.
  */
+import { installLivewire } from './livewire.js'
+
 export interface ToastOptions {
   tone?: 'neutral' | 'brand' | 'danger' | 'success' | 'warning' | 'info'
   title?: string
@@ -42,6 +44,7 @@ export function installGlobal(): IzzyApi {
       window.dispatchEvent(new CustomEvent('izzy:toast', { detail: { message, ...options } })),
   }
   w.IzzyUI = Object.assign(w.IzzyUI ?? {}, api)
+  installLivewire()
 
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null

@@ -42,6 +42,27 @@ test.group('$ui helpers', () => {
     assert.match(id(), /^izzy-[0-9a-f]{6}$/)
   })
 
+  test('id is stable for a call site, numbered within one render', ({ assert }) => {
+    const site = { filename: process.cwd() + '/resources/views/form.edge', line: 4, col: 2 }
+    const first = {}
+    const a = id('izzy-input', site, first)
+    const b = id('izzy-input', site, first)
+    assert.match(a, /^izzy-input-[0-9a-f]{6}$/)
+    assert.equal(b, `${a}-2`)
+
+    // A new render starts counting again, so ids match the previous render
+    const second = {}
+    assert.equal(id('izzy-input', site, second), a)
+    assert.equal(id('izzy-input', site, second), `${a}-2`)
+
+    // Another place or another component gets another id
+    assert.notEqual(id('izzy-input', { ...site, line: 5 }, second), a)
+    assert.notEqual(id('izzy-textarea', site, second).slice(-6), a.slice(-6))
+
+    // Without a render context: stable, not numbered
+    assert.equal(id('izzy-input', site), a)
+  })
+
   test('bool parses template booleans', ({ assert }) => {
     for (const value of [true, 'true', '', '1', 1, ' TRUE '])
       assert.isTrue(bool(value), String(value))

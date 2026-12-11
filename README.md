@@ -185,7 +185,7 @@ Every user-facing string of an element can be overridden with a `label-*` attrib
 |---|---|
 | `$ui.tv` | `tv` from tailwind-variants (wired to tailwind-merge) |
 | `$ui.cx(...values)` | merge classes: strings, arrays, `{ class: condition }`; falsy dropped; conflicts resolved |
-| `$ui.id(prefix)` | unique id per call, e.g. `izzy-field-3f9a2c` |
+| `$ui.id(prefix, $caller?, $context?)` | id such as `izzy-field-3f9a2c`; the same on every render when given `$caller` and `$context`, random otherwise |
 | `$ui.bool(v)` | `true/'true'/''/'1'` → true; `false/'false'/undefined/null/'0'` → false |
 | `$ui.fieldError(ctx, name)` | first message of `ctx.flashMessages.get('inputErrorsBag.' + name)` or `null` |
 | `$ui.options(list)` / `groups` / `values` / `includes` | normalise option lists (`['a']`, `{ a: 'A' }`, `[{ value, label, group, disabled }]`) |

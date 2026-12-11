@@ -3,7 +3,7 @@
   Group of menu-radio items (only one checked). Props: label (visible group label + accessible name)
   Slots: main (menu-radio items)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-menu-group'))
+@let(id = $props.get('id') || $ui.id('izzy-menu-group', $caller, $context))
 <div
   role="group"
   data-izzy-part="radio-group"

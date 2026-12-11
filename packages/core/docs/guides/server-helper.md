@@ -28,7 +28,7 @@ The provider registers a `$ui` global in Edge. The templates use it, and so can 
 |---|---|
 | `$ui.cx(...values)` | Merges class names with tailwind-merge. |
 | `$ui.tv(config)` | `tv` from tailwind-variants. |
-| `$ui.id(prefix?)` | A unique id for each call, such as `izzy-3f9a2c`. Useful to link a label and a control. |
+| `$ui.id(prefix?, $caller?, $context?)` | An id such as `izzy-3f9a2c`, to link a label and a control. With `$caller` and `$context`, as the components pass them, it comes from where the component is written, so it is the same on every render. Without them it is random. |
 | `$ui.bool(value)` | `true`, `'true'`, `''` and `'1'` are true. `false`, `'false'`, `'0'`, `null` and `undefined` are false. |
 | `$ui.fieldError(ctx, name)` | The first VineJS error for `name` from the flash messages, or `null`: `$ui.fieldError({ flashMessages }, 'email')`. |
 | `$ui.options(list)` | Normalises a list of options: `['a', 'b']` or `[{ value, label, disabled, group }]` become objects with `value` and `label`. |

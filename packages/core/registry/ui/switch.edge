@@ -3,7 +3,7 @@
   A checkbox input with role="switch" (so wire:model and forms work natively).
   Props: label, hint, error, name, id, value, checked, disabled, required, labelPosition (end|start), size (sm|md)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-switch'))
+@let(id = $props.get('id') || $ui.id('izzy-switch', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name))
 @let(hint = $props.get('hint'))

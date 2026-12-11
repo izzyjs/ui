@@ -4,7 +4,7 @@
          hint, error, required, disabled, variant (list|cards|chips), direction (vertical|horizontal)
   Unknown attributes (wire:model, x-model, …) are applied to every checkbox.
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-checkbox-group'))
+@let(id = $props.get('id') || $ui.id('izzy-checkbox-group', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name ? name.replace('[]', '') : name))
 @let(hint = $props.get('hint'))

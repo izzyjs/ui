@@ -4,7 +4,7 @@
          icon, persistent, open. Unknown attributes (wire:click, x-on:click, form, type…) go to the confirm button.
   Slots: main (extra content), confirm (replaces the confirm button, e.g. a <form> with a submit button)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-confirm'))
+@let(id = $props.get('id') || $ui.id('izzy-confirm', $caller, $context))
 @let(tone = $props.get('tone', 'danger'))
 @let(icon = $props.get('icon', tone === 'danger' ? 'lucide:triangle-alert' : 'lucide:circle-help'))
 @let(iconTones = { danger: 'bg-izzy-danger-soft text-izzy-danger-text', warning: 'bg-izzy-warning-soft text-izzy-warning-text', success: 'bg-izzy-success-soft text-izzy-success-text', info: 'bg-izzy-info-soft text-izzy-info-text', brand: 'bg-izzy-brand-soft text-izzy-brand-text', neutral: 'bg-izzy-sunken text-izzy-ink' })

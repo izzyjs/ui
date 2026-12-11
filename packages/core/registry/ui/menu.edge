@@ -5,7 +5,7 @@
   Slots: trigger (custom trigger: any button / link), main (menu-item, menu-check, menu-radio-group, menu-label,
          menu-divider, menu-sub)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-menu'))
+@let(id = $props.get('id') || $ui.id('izzy-menu', $caller, $context))
 <izzy-menu
   data-izzy="menu"
   {{ html.attrs({ id: id, placement: $props.get('placement', 'bottom-start') }) }}
