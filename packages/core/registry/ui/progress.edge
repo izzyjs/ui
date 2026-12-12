@@ -8,7 +8,7 @@
 @let(value = indeterminate ? 0 : Math.min(max, Math.max(0, Number($props.get('value')) || 0)))
 @let(percent = Math.round((value / max) * 100))
 @let(tone = $props.get('tone', 'brand'))
-@let(id = $props.get('id') || $ui.id('izzy-progress'))
+@let(id = $props.get('id') || $ui.id('izzy-progress', $caller, $context))
 @let(fills = { brand: 'bg-izzy-brand', success: 'bg-izzy-success', warning: 'bg-izzy-warning', danger: 'bg-izzy-danger', info: 'bg-izzy-info', neutral: 'bg-izzy-ink-soft' })
 <div data-izzy="progress" class="{{ $ui.cx('flex flex-col gap-2 font-izzy', $props.get('class')) }}">
   @if($props.get('label') || $ui.bool($props.get('showValue')))

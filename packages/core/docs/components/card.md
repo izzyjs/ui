@@ -59,6 +59,7 @@ The card renders a `<section>` by default. Use `as: 'article'` for self-containe
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `id` | string | – | Id of the card. The title gets `<id>-title`. |
 | `title` | string | – | Card title. |
 | `description` | string | – | Text under the title. |
 | `padding` | `none` `sm` `md` `lg` | `md` | Inner spacing. |

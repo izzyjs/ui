@@ -3,7 +3,7 @@
   Styled native <select>. Props: label, hint, error, name, id, options ([{ value, label, disabled }] or strings),
   placeholder (disabled first option), value, size, required, disabled, layout. Slots: main (raw <option>s when `options` is absent)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-native-select'))
+@let(id = $props.get('id') || $ui.id('izzy-native-select', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name))
 @let(hint = $props.get('hint'))

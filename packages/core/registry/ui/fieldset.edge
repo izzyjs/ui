@@ -2,7 +2,7 @@
   Izzy UI · fieldset
   Props: legend, description, disabled
 --}}
-@let(descId = $props.get('description') ? $ui.id('izzy-fieldset-desc') : null)
+@let(descId = $props.get('description') ? $ui.id('izzy-fieldset-desc', $caller, $context) : null)
 <fieldset
   data-izzy="fieldset"
   {{ html.attrs({ disabled: $ui.bool($props.get('disabled')), 'aria-describedby': descId }) }}

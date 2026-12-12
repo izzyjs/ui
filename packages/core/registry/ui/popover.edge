@@ -4,7 +4,7 @@
          (accessible name when there is no title), width (Tailwind class), padding (none|sm|md)
   Slots: trigger (a button), main (panel content)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-popover'))
+@let(id = $props.get('id') || $ui.id('izzy-popover', $caller, $context))
 @let(title = $props.get('title'))
 <izzy-popover
   data-izzy="popover"

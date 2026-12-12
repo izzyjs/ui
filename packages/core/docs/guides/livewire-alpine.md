@@ -46,9 +46,15 @@ Custom elements that hold a value, like `<izzy-tabs>`, expose `.value` and fire 
 Livewire updates the page by morphing the DOM. Izzy elements are built for that:
 
 - they set themselves up in `connectedCallback` and clean up in `disconnectedCallback`;
-- state that must survive an update (open, value, selected tab…) is reflected to attributes, so a morph keeps it.
+- state that must survive an update (value, selected tab…) is reflected to attributes, so a morph keeps it;
+- an overlay you opened in the browser (dialog, drawer, popover, menu) stays open, and parts an element draws itself, such as the segments of a time field, are left to it;
+- a component's id comes from where it is written in your template, so it is the same on every render. Livewire matches elements by id when they have no `wire:key`, and keeps them instead of replacing them.
 
 You do not need `wire:ignore` around Izzy components.
+
+Pass an `id` yourself when the same template renders the same component more than once in separate renders: a partial used by two Livewire components on one page, or your own component that wraps an Izzy one. Components inside `@each` are numbered in order (`-2`, `-3`…), so give them an id from the row, such as `'menu-' + deal.id`, when rows can be added, removed or reordered.
+
+To close a dialog from a component, dispatch `izzy:dialog-close` rather than stop rendering its `open` prop.
 
 ## Toasts from a component
 

@@ -103,6 +103,16 @@ Foot
     assert.include(card.className, 'p-0')
   })
 
+  test('card title id follows the card id', async ({ assert }) => {
+    const { $ } = await render(`@ui.card({ id: 'billing', title: 'Plan' })
+Body
+@end`)
+    const card = $('[data-izzy="card"]')
+    assert.equal(card.id, 'billing')
+    assert.equal(card.querySelector('[data-izzy-part="title"]').id, 'billing-title')
+    assert.equal(card.getAttribute('aria-labelledby'), 'billing-title')
+  })
+
   test('heading, text, link, kbd, divider', async ({ assert }) => {
     const heading = (
       await render(`@!ui.heading({ level: 4, size: '2xl', text: 'Hello', id: 'h' })`)

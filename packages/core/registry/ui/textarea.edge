@@ -4,7 +4,7 @@
          required, disabled, readonly, layout
   Slots: main (initial value, used when `value` is absent)
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-textarea'))
+@let(id = $props.get('id') || $ui.id('izzy-textarea', $caller, $context))
 @let(name = $props.get('name'))
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, name))
 @let(hint = $props.get('hint'))

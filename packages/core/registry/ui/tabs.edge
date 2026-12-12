@@ -6,7 +6,7 @@
   Slots: main (tab-panel children, matched by `value`)
   `.value` + input/change events, so `wire:model` / `x-model` work on <izzy-tabs>.
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-tabs'))
+@let(id = $props.get('id') || $ui.id('izzy-tabs', $caller, $context))
 @let(items = $ui.options($props.get('items')))
 @let(value = $props.get('value') || (items.find((i) => !i.disabled) || {}).value || '')
 @let(appearance = $props.get('appearance', 'line'))

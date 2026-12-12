@@ -6,7 +6,7 @@
          open, closable (show the × button, default true), role (dialog|alertdialog), closeLabel
   Slots: main, footer
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-dialog'))
+@let(id = $props.get('id') || $ui.id('izzy-dialog', $caller, $context))
 @let(title = $props.get('title'))
 @let(description = $props.get('description'))
 @let(size = $props.get('size', 'md'))

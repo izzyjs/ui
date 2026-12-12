@@ -4,7 +4,7 @@
          disabled, variant (list|cards|segmented), direction (vertical|horizontal), size (segmented: sm|md|lg)
   Unknown attributes (wire:model, x-model, …) are applied to every radio.
 --}}
-@let(id = $props.get('id') || $ui.id('izzy-radio-group'))
+@let(id = $props.get('id') || $ui.id('izzy-radio-group', $caller, $context))
 @let(name = $props.get('name') || id)
 @let(error = $props.has('error') ? $props.get('error') : $ui.fieldError({ flashMessages: flashMessages }, $props.get('name')))
 @let(hint = $props.get('hint'))
