@@ -1,13 +1,13 @@
 {{--
   Izzy UI · card
-  Props: title, description, padding (none|sm|md|lg), as (section|article|div), headingLevel (default 3)
+  Props: id, title, description, padding (none|sm|md|lg), as (section|article|div), headingLevel (default 3)
   Slots: header (replaces title block), main, footer
 --}}
 @let(tag = ['section', 'article', 'div'].includes($props.get('as')) ? $props.get('as') : 'section')
 @let(padding = $props.get('padding', 'md'))
 @let(pad = { none: 'p-0', sm: 'p-4', md: 'p-6', lg: 'p-8' }[padding] || 'p-6')
 @let(padX = { none: 'px-0', sm: 'px-4', md: 'px-6', lg: 'px-8' }[padding] || 'px-6')
-@let(titleId = $props.get('title') ? $ui.id('izzy-card-title', $caller, $context) : null)
+@let(titleId = $props.get('title') ? ($props.get('id') ? $props.get('id') + '-title' : $ui.id('izzy-card-title', $caller, $context)) : null)
 @let(level = $props.get('headingLevel', 3))
 <{{ tag }}
   data-izzy="card"
