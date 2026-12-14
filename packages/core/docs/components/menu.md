@@ -95,6 +95,22 @@ Any button or link can open the menu through the `trigger` slot:
 @end
 ```
 
+A menu never grows wider than its container. To stretch a trigger across a narrow space, such as an account button at the bottom of a sidebar, pass `class: 'block'` and give the trigger `w-full`. Long text inside it then truncates instead of overflowing:
+
+```edge
+@ui.menu({ label: 'Account', placement: 'top-start', class: 'block' })
+  @slot('trigger')
+    <button type="button" class="flex w-full min-w-0 items-center gap-3">
+      @!ui.avatar({ name: 'Maria Fernanda', size: 'sm' })
+      <span class="min-w-0 flex-1 truncate">maria.fernanda.albuquerque@example.com</span>
+    </button>
+  @end
+  @ui.menuItem({ icon: 'lucide:log-out' })
+    Sign out
+  @end
+@end
+```
+
 ## API
 
 ### menu

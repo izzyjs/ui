@@ -7,6 +7,16 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('izzy-menu', () => {
+  test('a full-width trigger stays inside a narrow container and truncates its text', async ({
+    page,
+  }) => {
+    const box = await page.locator('#menu-narrow').boundingBox()
+    const chip = await page.locator('#menu-chip [data-izzy-part="trigger"] button').boundingBox()
+    expect(chip!.x + chip!.width).toBeLessThanOrEqual(box!.x + box!.width)
+    const name = page.locator('#menu-chip [data-chip-name]')
+    expect(await name.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+  })
+
   test('APG menu button: open with keyboard, wrap, Home/End, disabled skipped, typeahead, Escape restores focus', async ({
     page,
   }) => {

@@ -88,6 +88,21 @@
         Mute
         @end
       @end
+
+      <div id="menu-narrow" class="w-56 rounded-izzy-panel border-[1.5px] border-izzy-line bg-izzy-surface p-3">
+        @ui.menu({ id: 'menu-chip', placement: 'top-start', label: 'Account', class: 'block' })
+          @slot('trigger')
+            <button type="button" class="flex w-full min-w-0 items-center gap-3 rounded-izzy-control p-1.5 text-start hover:bg-izzy-sunken">
+              @!ui.avatar({ name: 'Maria Fernanda', size: 'sm' })
+              <span class="min-w-0 flex-1"><span data-chip-name class="block truncate text-sm font-semibold text-izzy-ink">Maria Fernanda Albuquerque Cavalcanti</span><span class="block truncate text-xs text-izzy-ink-soft">maria.fernanda.albuquerque@example.com</span></span>
+              {{ svg('lucide:chevrons-up-down', { class: 'size-4 shrink-0 text-izzy-ink-soft', 'aria-hidden': 'true' }) }}
+            </button>
+          @end
+          @ui.menuItem({ icon: 'lucide:log-out' })
+          Sign out
+          @end
+        @end
+      </div>
     </div>
     <p class="mt-5 text-sm text-izzy-ink-soft">Last selection: <output id="menu-output" class="font-semibold text-izzy-ink">—</output></p>
     <script>

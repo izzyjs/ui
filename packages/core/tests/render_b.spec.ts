@@ -38,6 +38,8 @@ Mail
     assert.equal(menu.getAttribute('placement'), 'bottom-end')
     assert.equal(menu.getAttribute('wire:key'), 'menu-1')
     assert.include(menu.className, 'ms-2')
+    assert.include(menu.className, 'max-w-full')
+    assert.include($('[data-izzy-part="trigger"]').className, 'max-w-full')
     const trigger = $('[data-izzy-part="trigger"] button')
     assert.equal(trigger.id, 'm-trigger')
     assert.include(trigger.textContent, 'Options')
