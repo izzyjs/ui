@@ -19,7 +19,7 @@
     role="dialog"
     data-izzy-part="panel"
     hidden
-    {{ html.attrs({ 'aria-labelledby': title ? id + '-title' : null, 'aria-label': title ? null : $props.get('label') }) }}
+    {{ html.attrs({ id: id + '-panel', 'aria-labelledby': title ? id + '-title' : null, 'aria-label': title ? null : $props.get('label') }) }}
     class="{{ $ui.cx(
       'rounded-izzy-panel border-[1.5px] border-izzy-line bg-izzy-surface font-izzy text-sm text-izzy-ink shadow-izzy-overlay animate-izzy-pop',
       { none: 'p-0', sm: 'p-3', md: 'p-4' }[$props.get('padding', 'md')] || 'p-4',

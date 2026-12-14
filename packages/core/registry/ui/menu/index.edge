@@ -26,7 +26,7 @@
     data-izzy-part="panel"
     tabindex="-1"
     hidden
-    {{ html.attrs({ 'aria-label': $props.get('label') }) }}
+    {{ html.attrs({ id: id + '-panel', 'aria-label': $props.get('label') }) }}
     class="{{ $ui.cx('flex min-w-52 flex-col gap-0.5 rounded-[1rem] border-[1.5px] border-izzy-line bg-izzy-surface p-1.5 font-izzy text-sm text-izzy-ink shadow-izzy-overlay outline-none animate-izzy-pop', $props.get('width')) }}"
   >
     {{{ await $slots.main() }}}

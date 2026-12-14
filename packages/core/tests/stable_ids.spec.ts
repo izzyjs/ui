@@ -67,3 +67,28 @@ test.group('ids · stable across renders', () => {
     assert.equal($('input').id, 'deal-title')
   })
 })
+
+test.group('ids · overlay panels', () => {
+  test('menus, submenus, popovers and tooltips render their panel ids', async ({ assert }) => {
+    fixture(
+      'stable_ids_overlays',
+      `@ui.menu({ id: 'row-menu' })
+  @!ui.menu.item({ label: 'Edit' })
+  @ui.menu.sub({ label: 'Share' })
+    @!ui.menu.item({ label: 'Email' })
+  @end
+@end
+@ui.popover({ id: 'help' })
+  Help
+@end
+@ui.tooltip({ text: 'Save' })
+  <button>Save</button>
+@end`
+    )
+    const first = await ids('stable_ids_overlays')
+    assert.includeMembers(first, ['row-menu-panel', 'help-panel'])
+    assert.isTrue(first.some((id) => id.startsWith('izzy-submenu-')))
+    assert.isTrue(first.some((id) => id.startsWith('izzy-tooltip-')))
+    assert.deepEqual(await ids('stable_ids_overlays'), first)
+  })
+})
