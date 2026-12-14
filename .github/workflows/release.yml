@@ -1,24 +1,36 @@
 name: Release
 
-# Push a tag such as v0.1.0 (matching packages/core/package.json "version")
-# to publish @izzyjs/ui to npm. Uses npm Trusted Publishing (OIDC): no npm
-# token is stored in GitHub. On npmjs.com, @izzyjs/ui → Settings → Trusted
-# publishing → GitHub Actions: repository izzyjs/ui, workflow release.yml.
+# Every push to main runs the changesets action:
+# - with pending changesets (.changeset/*.md), it opens or updates a
+#   "chore: version packages" pull request that bumps the version and writes
+#   the changelog;
+# - once that pull request is merged, it publishes @izzyjs/ui to npm and
+#   tags the release.
+#
+# Publishing uses npm Trusted Publishing (OIDC): no npm token is stored in
+# GitHub. On npmjs.com, @izzyjs/ui → Settings → Trusted publishing → GitHub
+# Actions: repository izzyjs/ui, workflow release.yml. Keep this file name.
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 
-permissions:
-  contents: read
-  id-token: write # npm Trusted Publishing (OIDC) and provenance
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions: {}
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write # version commits and release tags
+      pull-requests: write # the "version packages" pull request
+      id-token: write # npm Trusted Publishing (OIDC) and provenance
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
 
@@ -28,25 +40,22 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
-      - run: pnpm install --frozen-lockfile
+      # Trusted Publishing needs npm 11.5.1 or newer. Pinned to 11.x: npm 12
+      # dropped the --git-checks flag that changesets passes to npm publish.
+      - run: npm install -g npm@11.19.0
 
-      - name: Check that the tag matches the package version
-        run: |
-          version=$(node -p "require('./packages/core/package.json').version")
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match packages/core version $version" >&2
-            exit 1
-          fi
+      - run: pnpm install --frozen-lockfile
 
       - name: Build and test
         run: pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm check:names
 
-      # Trusted Publishing needs npm 11.5.1 or newer
-      - run: npm install -g npm@latest
-
-      - name: Publish
-        working-directory: packages/core
-        run: |
-          tag=latest
-          case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
-          npm publish --access public --provenance --tag "$tag"
+      - name: Open the version pull request or publish
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          commit: 'chore: version packages'
+          title: 'chore: version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
