@@ -15,6 +15,13 @@
     "showcase": "pnpm --filter @izzyjs/ui-showcase build",
     "e2e": "pnpm --filter @izzyjs/ui-showcase e2e",
     "ci": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm e2e && pnpm check:names",
-    "check:names": "node scripts/check_names.mjs"
+    "check:names": "node scripts/check_names.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/sync_version.mjs && pnpm install --no-frozen-lockfile",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.31.1"
   }
 }
