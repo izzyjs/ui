@@ -98,6 +98,37 @@ test.group('ui:add (Free, offline)', (group) => {
     await assert.fileExists(`${DIR}/tab-panel.edge`)
   })
 
+  test('accepts dotted, camel-case and slash spellings of sub-component names', async ({
+    fs,
+    assert,
+  }) => {
+    const ace = await makeAce(fs.baseUrl)
+    const command = await ace.create(IzzyAdd, ['menu.item', 'tab/panel', 'accordionItem'])
+    await command.exec()
+    command.assertSucceeded()
+    for (const file of [
+      'menu.edge',
+      'menu-item.edge',
+      'tabs.edge',
+      'tab-panel.edge',
+      'accordion.edge',
+    ])
+      await assert.fileExists(`${DIR}/${file}`)
+  })
+
+  test('refuses to add a flat template when a folder already gives its tag', async ({
+    fs,
+    assert,
+  }) => {
+    await fs.create(`${DIR}/button/index.edge`, '<button>mine</button>')
+    const ace = await makeAce(fs.baseUrl)
+    const command = await ace.create(IzzyAdd, ['button', '--force'])
+    await command.exec()
+    command.assertFailed()
+    command.assertLogMatches(/button\.edge and button\/index\.edge give the same tag/)
+    await assert.fileNotExists(`${DIR}/button.edge`)
+  })
+
   test('installComponents honours a custom target dir', async ({ fs, assert }) => {
     const report = await installComponents({
       names: ['input'],

@@ -22,6 +22,8 @@ node ace ui:add input --force          # overwrite files that already exist
 | `--all` | Adds every Free component, and every Pro component when a license key is set. |
 
 - Dependencies are resolved for you: `input` also installs `form-field`.
+- A part installs its whole component, in any spelling: `menu-item`, `menuItem`, `menu.item` and `menu/item` all add `menu` with its parts.
+- Two files that give the same Edge tag can't live side by side: `menu.edge` and `menu/index.edge` are both `@ui.menu`. If a component would add one while the other is already there, `ui:add` stops before writing anything and names both files, even with `--force`.
 - An unknown name exits with code 1 and lists the valid names.
 - Free components are read from the installed package, without network access.
 - Pro components are downloaded from the registry with your license key, see [Pro](/docs/pro).

@@ -62,6 +62,20 @@ export const PRO_ITEMS: Record<string, any> = {
       { path: 'elements/select.js', target: 'js', content: element('select', 'izzy-x-select') },
     ],
   },
+  'timeline': {
+    name: 'timeline',
+    version: '0.2.0',
+    tier: 'pro',
+    deps: [],
+    files: [
+      { path: 'timeline/index.edge', target: 'views', content: '<ol data-izzy="timeline"></ol>\n' },
+      {
+        path: 'timeline/item.edge',
+        target: 'views',
+        content: '<li data-izzy="timeline-item"></li>\n',
+      },
+    ],
+  },
   'stat': {
     name: 'stat',
     version: '0.2.0',

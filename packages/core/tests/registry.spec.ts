@@ -2,12 +2,14 @@ import { test } from '@japa/runner'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  componentKey,
   findComponent,
   freeRegistry,
   proRegistry,
   registry,
   registryRoot,
   resolveComponents,
+  tagFor,
 } from '../src/registry.js'
 
 const PRO_TEMPLATES = [
@@ -91,16 +93,39 @@ test.group('registry', () => {
   })
 
   test('Free templates reference only registered Free sub-components', ({ assert }) => {
+    let checked = 0
     for (const entry of freeRegistry) {
-      const own = new Set(resolveComponents([entry.name]).flatMap((item) => item.files))
+      const own = new Set(resolveComponents([entry.name]).flatMap((item) => item.files.map(tagFor)))
       for (const file of entry.files) {
         const source = readFileSync(join(registryRoot, 'ui', file), 'utf-8')
-        for (const match of source.matchAll(/@!?izzy\.([a-zA-Z]+)\(/g)) {
-          const kebab = match[1].replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)
-          assert.isTrue(own.has(`${kebab}.edge`), `${file} uses ${kebab} which is not in its deps`)
+        for (const match of source.matchAll(/@!?ui\.([a-zA-Z.]+)\(/g)) {
+          checked++
+          assert.isTrue(own.has(match[1]), `${file} uses @ui.${match[1]}, which is not in its deps`)
         }
       }
     }
+    assert.isAbove(checked, 0)
+  })
+
+  test('names resolve in any spelling and map to Edge tags', ({ assert }) => {
+    for (const name of [
+      'menu-item',
+      'menuItem',
+      'menu.item',
+      'menu/item',
+      'ui.menu.item',
+      '@!ui.menuItem',
+    ])
+      assert.equal(findComponent(name)?.name, 'menu', name)
+    assert.equal(findComponent('inputAddon')?.name, 'input-group')
+    assert.equal(findComponent('select.option')?.name, 'select')
+    assert.equal(findComponent('toggleGroup.item')?.name, 'toggle-group')
+    assert.equal(componentKey('inputGroup.addon'), 'input-group/addon')
+    assert.equal(componentKey('menu-radio-group'), 'menu-radio-group')
+    assert.equal(tagFor('menu/index.edge'), 'menu')
+    assert.equal(tagFor('menu/radio-group.edge'), 'menu.radioGroup')
+    assert.equal(tagFor('menu-item.edge'), 'menuItem')
+    assert.equal(tagFor('input-group/addon.edge'), 'inputGroup.addon')
   })
 
   test('resolveComponents orders dependencies first and rejects unknown names', ({ assert }) => {

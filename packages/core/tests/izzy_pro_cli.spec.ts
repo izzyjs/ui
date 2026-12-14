@@ -292,6 +292,35 @@ test.group('ui:add (Pro, registry)', (group) => {
     registry = await startMockRegistry() // for the teardown
   })
 
+  test('installs Pro templates laid out as a folder per family', async ({ fs, assert }) => {
+    process.env.IZZY_LICENSE_KEY = VALID_KEY
+    const ace = await makeAce(fs.baseUrl)
+    const command = await ace.create(IzzyAdd, ['timeline.item'])
+    await command.exec()
+    command.assertSucceeded()
+    await assert.fileExists(`${VIEWS}/timeline/index.edge`)
+    await assert.fileExists(`${VIEWS}/timeline/item.edge`)
+  })
+
+  test('refuses a folder layout when the flat root file already gives the tag', async ({
+    fs,
+    assert,
+  }) => {
+    process.env.IZZY_LICENSE_KEY = VALID_KEY
+    await fs.create(`${VIEWS}/timeline.edge`, '<ol>mine</ol>')
+    const ace = await makeAce(fs.baseUrl)
+    const command = await ace.create(IzzyAdd, ['timeline'])
+    await command.exec()
+    command.assertFailed()
+    command.assertLogMatches(/timeline\/index\.edge and timeline\.edge give the same tag/)
+    await assert.fileNotExists(`${VIEWS}/timeline/index.edge`)
+    await assert.fileNotExists(`${VIEWS}/timeline/item.edge`)
+    assert.equal(
+      await readFile(join(fs.basePath, VIEWS, 'timeline.edge'), 'utf-8'),
+      '<ol>mine</ol>'
+    )
+  })
+
   test('refuses registry paths that escape the target directories', async ({ fs, assert }) => {
     process.env.IZZY_LICENSE_KEY = VALID_KEY
     const ace = await makeAce(fs.baseUrl)
