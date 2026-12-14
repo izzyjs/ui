@@ -3,7 +3,7 @@ title: CLI
 description: The ace commands that install components and manage a Pro license.
 ---
 
-The provider registers four ace commands. Run `node ace list ui` to see them.
+The provider registers five ace commands. Run `node ace list ui` to see them.
 
 ## ui:add
 
@@ -27,6 +27,27 @@ node ace ui:add input --force          # overwrite files that already exist
 - An unknown name exits with code 1 and lists the valid names.
 - Free components are read from the installed package, without network access.
 - Pro components are downloaded from the registry with your license key, see [Pro](/docs/pro).
+
+## ui:migrate
+
+Moves the components you installed from one file per part to a folder per family, and renames their tags in your templates.
+
+```sh
+node ace ui:migrate --dry-run   # list what would change
+node ace ui:migrate             # do it
+```
+
+| Before | After |
+|---|---|
+| `menu.edge` → `@ui.menu` | `menu/index.edge` → `@ui.menu` |
+| `menu-item.edge` → `@ui.menuItem` | `menu/item.edge` → `@ui.menu.item` |
+| `tab-panel.edge` → `@ui.tabPanel` | `tabs/panel.edge` → `@ui.tabs.panel` |
+| `input-addon.edge` → `@ui.inputAddon` | `input-group/addon.edge` → `@ui.inputGroup.addon` |
+
+- Files are moved, not replaced: changes you made to a template stay.
+- Every `.edge` file under `resources/views` gets the new tag names, components included. Root tags such as `@ui.menu` keep their name.
+- When both the old and the new file exist, the old one is removed if it only forwards to the new tag. Otherwise both stay, the calls keep the old tag, and the command lists the pair so you can pick one.
+- Running it again on a migrated app changes nothing.
 
 ## ui:login
 
