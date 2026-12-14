@@ -9,10 +9,10 @@
 <izzy-menu
   data-izzy="menu"
   {{ html.attrs({ id: id, placement: $props.get('placement', 'bottom-start') }) }}
-  class="{{ $ui.cx('relative inline-block', $props.get('class')) }}"
+  class="{{ $ui.cx('relative inline-block max-w-full', $props.get('class')) }}"
   {{ $props.except(['id', 'placement', 'label', 'width', 'trigger', 'icon', 'tone', 'appearance', 'size', 'class']).toAttrs() }}
 >
-  <span data-izzy-part="trigger" class="inline-flex">
+  <span data-izzy-part="trigger" class="inline-flex max-w-full">
     @if($slots.trigger)
     {{{ await $slots.trigger() }}}
     @else
