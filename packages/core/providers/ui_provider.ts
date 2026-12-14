@@ -35,4 +35,23 @@ export default class IzzyProvider {
       }
     }
   }
+
+  /** Adds the Izzy UI tab to the adonisjs-livewire devtools panel, when the app has one. */
+  async ready() {
+    if (this.app.inProduction) return
+    const container = this.app.container as any
+    if (!container.hasBinding?.('livewire.devtools.panel')) return
+    try {
+      const { registerDevtools } = await import('../src/devtools.js')
+      const panel = await container.make('livewire.devtools.panel')
+      const config = this.getConfig()
+      registerDevtools(panel, {
+        componentsDir: this.app.makePath(config.componentsDir),
+        viewsDir: this.app.viewsPath(),
+        componentsLabel: config.componentsDir,
+      })
+    } catch (error) {
+      console.warn('[izzy] could not add the devtools tab:', (error as Error).message)
+    }
+  }
 }

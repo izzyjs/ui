@@ -21,6 +21,7 @@
     "./registry": "./build/src/registry.js",
     "./migrate": "./build/src/migrate.js",
     "./docs": "./build/src/docs.js",
+    "./devtools": "./build/src/devtools.js",
     "./client": {
       "types": "./build/client/types/index.d.ts",
       "default": "./build/client/index.js"
