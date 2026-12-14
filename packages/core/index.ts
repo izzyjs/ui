@@ -11,8 +11,11 @@ export {
   findComponent,
   resolveComponents,
   registryRoot,
+  tagFor,
+  layoutPath,
+  LAYOUT_MOVES,
 } from './src/registry.js'
-export type { RegistryEntry, Tier } from './src/registry.js'
+export type { RegistryEntry, Tier, LayoutMove } from './src/registry.js'
 export {
   installComponents,
   syncProEntry,

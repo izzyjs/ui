@@ -32,9 +32,7 @@ const make = (
   name,
   description,
   tier,
-  files: [`${name}.edge`, ...(options.files ?? []).map((file) => `${file}.edge`)].map((file) =>
-    tier === 'free' ? layoutPath(file) : file
-  ),
+  files: [`${name}.edge`, ...(options.files ?? []).map((file) => `${file}.edge`)].map(layoutPath),
   deps: options.deps ?? [],
   elements: options.elements ?? [],
 })
