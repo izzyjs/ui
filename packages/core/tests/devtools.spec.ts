@@ -18,12 +18,16 @@ function fakePanel() {
   const calls = {
     tabs: [] as any[],
     rpcs: new Map<string, any>(),
+    tools: new Map<string, any>(),
     sections: [] as any[],
     commands: [] as any[],
   }
   const panel: DevtoolsPanelLike = {
     registerTab: (tab) => calls.tabs.push(tab),
-    rpc: (name, handler) => calls.rpcs.set(name, handler),
+    rpc: (name, handler, options) => {
+      calls.rpcs.set(name, handler)
+      if (options?.mcp) calls.tools.set(options.mcp.name ?? name, name)
+    },
     addOverviewSection: (section) => calls.sections.push(section),
     registerCommand: (command) => calls.commands.push(command),
   }
@@ -100,6 +104,7 @@ test.group('Devtools', () => {
     assert.equal(calls.tabs[0].source, '@izzyjs/ui')
     assert.isTrue(existsSync(devtoolsTabScript))
     assert.isTrue(calls.rpcs.has('izzy-ui:status'))
+    assert.equal(calls.tools.get('izzy_ui_components'), 'izzy-ui:status')
     assert.equal(calls.sections[0].id, 'izzy-ui')
     assert.deepEqual(
       calls.commands.map((command) => command.name),

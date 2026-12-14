@@ -22,7 +22,12 @@ export interface DevtoolsPanelLike {
     source?: string
     script?: string | URL
   }): unknown
-  rpc(name: string, handler: (input: any) => unknown): unknown
+  /** `options.mcp` (adonisjs-livewire 2.2+) also gives the function to coding agents. */
+  rpc(
+    name: string,
+    handler: (input: any) => unknown,
+    options?: { mcp?: { name?: string; description: string; inputSchema?: object } }
+  ): unknown
   addOverviewSection(section: {
     id: string
     title: string
@@ -213,7 +218,13 @@ export function registerDevtools(panel: DevtoolsPanelLike, options: StatusOption
     source: DEVTOOLS_SOURCE,
     script: devtoolsTabScript,
   })
-  panel.rpc('izzy-ui:status', () => componentStatus(options))
+  panel.rpc('izzy-ui:status', () => componentStatus(options), {
+    mcp: {
+      name: 'izzy_ui_components',
+      description:
+        'Izzy UI components installed in the app, and for each template file whether it matches the version of @izzyjs/ui in node_modules (same), was edited in the app or is older (changed), or is missing. `node ace ui:add <name> --force` brings a component up to date.',
+    },
+  })
   panel.addOverviewSection({
     id: 'izzy-ui',
     title: 'Izzy UI',
