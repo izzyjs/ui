@@ -6,58 +6,11 @@
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { edgeNamespace } from './installer.js'
-import { tagFor } from './registry.js'
+import { LAYOUT_MOVES, tagFor } from './registry.js'
+import type { LayoutMove } from './registry.js'
 
-/** Families that move to a folder: the root becomes `index.edge`, each part gets its own file. */
-const FAMILIES: Record<string, Record<string, string>> = {
-  /* Free */
-  'menu': {
-    'menu-item': 'item',
-    'menu-check': 'check',
-    'menu-radio-group': 'radio-group',
-    'menu-radio': 'radio',
-    'menu-label': 'label',
-    'menu-divider': 'divider',
-    'menu-sub': 'sub',
-  },
-  'dialog': { 'dialog-trigger': 'trigger' },
-  'tabs': { 'tab-panel': 'panel' },
-  'accordion': { 'accordion-item': 'item' },
-  'breadcrumb': { 'breadcrumb-item': 'item' },
-  'input-group': { 'input-addon': 'addon' },
-  'progress': { 'progress-ring': 'ring' },
-  /* Pro */
-  'select': { 'select-option': 'option' },
-  'toggle-group': { 'toggle-group-item': 'item' },
-  'command': { 'command-group': 'group', 'command-item': 'item' },
-  'top-nav': { 'top-nav-item': 'item' },
-  'side-nav': { 'side-nav-item': 'item', 'side-nav-section': 'section' },
-  'table': {
-    'table-head': 'head',
-    'table-header': 'header',
-    'table-body': 'body',
-    'table-row': 'row',
-    'table-cell': 'cell',
-  },
-  'carousel': { 'carousel-slide': 'slide' },
-  'timeline': { 'timeline-item': 'item' },
-}
-
-export interface LayoutMove {
-  /** Old file, relative to the components folder: `menu-item.edge`. */
-  from: string
-  /** New file: `menu/item.edge`. */
-  to: string
-}
-
-/** Every file that moves, roots included (`menu.edge` → `menu/index.edge`). */
-export const LAYOUT_MOVES: LayoutMove[] = Object.entries(FAMILIES).flatMap(([family, parts]) => [
-  { from: `${family}.edge`, to: `${family}/index.edge` },
-  ...Object.entries(parts).map(([part, file]) => ({
-    from: `${part}.edge`,
-    to: `${family}/${file}.edge`,
-  })),
-])
+export { LAYOUT_MOVES }
+export type { LayoutMove }
 
 /** Tags that change name: `menuItem` → `menu.item`. Roots keep theirs (`menu` stays `menu`). */
 export const TAG_RENAMES: [string, string][] = LAYOUT_MOVES.map(

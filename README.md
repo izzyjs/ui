@@ -139,8 +139,9 @@ Rules shared by every template:
   `appearance`: `solid | soft | outline | plain`. Icons are Iconify names (`lucide:plus`).
 - Form controls take `label`, `hint`, `error`, wire `for`/`id`, `aria-describedby` and `aria-invalid`. When `error` is
   omitted it is read from the VineJS flash messages (`inputErrorsBag.<name>`) automatically. `required` shows an `aria-hidden` `*`.
-- Hyphenated component files are called with camelCase tags: `menu-item.edge` → `@ui.menuItem(...)`,
-  `confirm-dialog.edge` → `@ui.confirmDialog(...)`.
+- Hyphenated component files are called with camelCase tags: `confirm-dialog.edge` → `@ui.confirmDialog(...)`.
+  Components made of parts live in a folder and use dots: `menu/index.edge` → `@ui.menu(...)`,
+  `menu/item.edge` → `@ui.menu.item(...)`. Apps installed before 0.3 switch with `node ace ui:migrate`.
 
 ## Livewire & Alpine
 
@@ -231,7 +232,7 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 | `form-field` — wrapper for custom controls | `@ui.formField({ label: 'Name', for: 'name', error }) <input id="name"> @end` |
 | `fieldset` | `@ui.fieldset({ legend: 'Profile', description: 'Public information' }) … @end` |
 | `input` — `iconStart`/`iconEnd`, `prefix`/`suffix`, `clearable`, `revealable`, `copyable` (`<izzy-field-tools>`), `layout="inline"` | `@!ui.input({ label: 'Search', name: 'q', iconStart: 'lucide:search', clearable: true, 'wire:model.live': 'q' })` |
-| `input-group` (+ `input-addon`) | `@ui.inputGroup({ label: 'Website' }) @!ui.inputAddon({ text: 'https://' }) @!ui.input({ name: 'domain' }) @end` |
+| `input-group` (+ `inputGroup.addon`) | `@ui.inputGroup({ label: 'Website' }) @!ui.inputGroup.addon({ text: 'https://' }) @!ui.input({ name: 'domain' }) @end` |
 | `textarea` — `autosize` (`<izzy-autosize>`), `maxRows`, `counter` | `@!ui.textarea({ label: 'Bio', name: 'bio', autosize: true, maxlength: 280, counter: true })` |
 | `native-select` | `@!ui.nativeSelect({ label: 'Role', name: 'role', options: ['Admin', 'Editor'] })` |
 | `checkbox` — `indeterminate`, `description` | `@!ui.checkbox({ label: 'Accept the terms', name: 'terms', required: true })` |
@@ -243,37 +244,37 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 
 | component | example |
 |---|---|
-| `menu` + `menu-item`, `menu-check`, `menu-radio-group`, `menu-radio`, `menu-label`, `menu-divider`, `menu-sub` — `<izzy-menu>` | see below |
+| `menu` + `menu.item`, `menu.check`, `menu.radioGroup`, `menu.radio`, `menu.label`, `menu.divider`, `menu.sub` — `<izzy-menu>` | see below |
 | `popover` — `<izzy-popover>`, `placement`, `title`, `width`, trigger slot | `@ui.popover({ title: 'Filters', placement: 'bottom-start' }) @slot('trigger') @ui.button() Filters @end @end … @end` |
 | `tooltip` — `<izzy-tooltip>`, `text`, `shortcut`, `placement` (and `delay` on the element) | `@ui.tooltip({ text: 'Save changes', shortcut: '⌘S' }) @!ui.button({ iconStart: 'lucide:save', iconOnly: true, 'aria-label': 'Save' }) @end` |
-| `dialog` + `dialog-trigger` — `<izzy-dialog>` on native `<dialog>`, `size`, `persistent`, `closable`, `role`, footer slot | see below |
+| `dialog` + `dialog.trigger` — `<izzy-dialog>` on native `<dialog>`, `size`, `persistent`, `closable`, `role`, footer slot | see below |
 | `confirm-dialog` — `role=alertdialog`, `tone`, confirm/cancel labels | `@!ui.confirmDialog({ id: 'delete', title: 'Delete project?', message: 'This cannot be undone.', confirmLabel: 'Delete', tone: 'danger', 'wire:click': 'destroy' })` |
 | `toaster` — `<izzy-toaster>`, `position`, `max`, `duration`, `toasts`, server flash `izzy.toasts` | `@!ui.toaster({ position: 'bottom-end' })` once per layout |
-| `tabs` + `tab-panel` — `<izzy-tabs>`, `appearance="line\|pill\|boxed"`, `orientation`, form-associated | `@ui.tabs({ items: ['Overview', 'Activity'], value: 'Overview', label: 'Project', 'wire:model': 'tab' }) @ui.tabPanel({ value: 'Overview' }) … @end @end` |
-| `accordion` + `accordion-item` — `<izzy-accordion>` over `<details>`, `type="single\|multiple"`, `appearance` | `@ui.accordion({ type: 'single' }) @ui.accordionItem({ title: 'Is it free?', open: true }) Yes. @end @end` |
-| `breadcrumb` + `breadcrumb-item` | `@!ui.breadcrumb({ items: [{ label: 'Home', href: '/', icon: 'lucide:house' }, { label: 'Settings' }] })` |
+| `tabs` + `tabs.panel` — `<izzy-tabs>`, `appearance="line\|pill\|boxed"`, `orientation`, form-associated | `@ui.tabs({ items: ['Overview', 'Activity'], value: 'Overview', label: 'Project', 'wire:model': 'tab' }) @ui.tabs.panel({ value: 'Overview' }) … @end @end` |
+| `accordion` + `accordion.item` — `<izzy-accordion>` over `<details>`, `type="single\|multiple"`, `appearance` | `@ui.accordion({ type: 'single' }) @ui.accordion.item({ title: 'Is it free?', open: true }) Yes. @end @end` |
+| `breadcrumb` + `breadcrumb.item` | `@!ui.breadcrumb({ items: [{ label: 'Home', href: '/', icon: 'lucide:house' }, { label: 'Settings' }] })` |
 | `pagination` — links, `simple`, `summary`, Lucid paginator or Livewire (`wire: true`) | `@!ui.pagination({ paginator: posts, summary: true })` · `@!ui.pagination({ page: 3, lastPage: 12, wire: true })` |
 
 ```edge
 @ui.menu({ id: 'project-menu', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Project actions' })
-  @ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
+  @ui.menu.item({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
     Edit
   @end
-  @ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-    @ui.menuItem({ value: 'link' })
+  @ui.menu.sub({ label: 'Share', icon: 'lucide:share-2' })
+    @ui.menu.item({ value: 'link' })
       Copy link
     @end
   @end
-  @ui.menuCheck({ value: 'pinned', checked: true })
+  @ui.menu.check({ value: 'pinned', checked: true })
     Pinned
   @end
-  @!ui.menuDivider()
-  @ui.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
+  @!ui.menu.divider()
+  @ui.menu.item({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
     Delete
   @end
 @end
 
-@ui.dialogTrigger({ target: 'invite', tone: 'brand' })
+@ui.dialog.trigger({ target: 'invite', tone: 'brand' })
   Invite people
 @end
 @ui.dialog({ id: 'invite', title: 'Invite people', description: 'They will get an email.' })
@@ -295,7 +296,7 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 | component | example |
 |---|---|
 | `avatar` — `src`, `name` (initials), `size`, `shape`, `status` | `@!ui.avatar({ name: 'Amélie Laurent', status: 'online', size: 'lg' })` |
-| `progress` / `progress-ring` — `value`, `max`, indeterminate, `tone`, `label`, `showValue` | `@!ui.progress({ label: 'Upload', value: 64, showValue: true })` · `@!ui.progressRing({ value: 72, label: 'Storage' })` |
+| `progress` / `progress.ring` — `value`, `max`, indeterminate, `tone`, `label`, `showValue` | `@!ui.progress({ label: 'Upload', value: 64, showValue: true })` · `@!ui.progress.ring({ value: 72, label: 'Storage' })` |
 | `skeleton` — `shape="line\|block\|circle"`, `lines` | `@!ui.skeleton({ lines: 3, label: 'Loading comments' })` |
 | `spinner` — `size`, `label` | `@!ui.spinner({ size: 'lg' })` |
 | `empty-state` — `icon`, `title`, `description`, actions slot | `@ui.emptyState({ icon: 'lucide:inbox', title: 'No messages' }) @slot('actions') … @end @end` |
@@ -404,7 +405,7 @@ showcase/                  # static showcase, Playwright e2e and screenshots
   keyframes. They are needed to pass WCAG AA in both themes.
 - **camelCase tags** for hyphenated component files (`@ui.confirmDialog`), which is how Edge resolves them.
 - Toasts are `<div role="status">` items (danger toasts use `role="alert"`) in a live region rather than list items.
-- `dialog-trigger` is an extra convenience template (a `button` with `data-izzy-open`).
+- `dialog.trigger` is an extra convenience template (a `button` with `data-izzy-open`).
 - Empty values are not submitted by form-associated elements (like an unchecked checkbox), rather than as `""`.
 
 ## License

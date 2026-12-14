@@ -3,7 +3,7 @@
   APG tabs (<izzy-tabs>, automatic activation). Props: items ([{ value, label, icon, badge, disabled }]), value (selected),
          appearance (line|pill|boxed), orientation (horizontal|vertical), size (sm|md), name (submit the value in forms),
          label (accessible name of the tab list)
-  Slots: main (tab-panel children, matched by `value`)
+  Slots: main (tabs.panel children, matched by `value`)
   `.value` + input/change events, so `wire:model` / `x-model` work on <izzy-tabs>.
 --}}
 @let(id = $props.get('id') || $ui.id('izzy-tabs', $caller, $context))

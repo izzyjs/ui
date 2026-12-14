@@ -27,9 +27,9 @@
         @!ui.progress({ label: 'Syncing calendars' })
       </div>
       <div class="flex flex-wrap items-center gap-6">
-        @!ui.progressRing({ value: 72, label: 'Storage' })
-        @!ui.progressRing({ value: 38, label: 'Monthly goal', size: 'lg', tone: 'success' })
-        @!ui.progressRing({ label: 'Loading', indeterminate: true, size: 'sm', showValue: false })
+        @!ui.progress.ring({ value: 72, label: 'Storage' })
+        @!ui.progress.ring({ value: 38, label: 'Monthly goal', size: 'lg', tone: 'success' })
+        @!ui.progress.ring({ label: 'Loading', indeterminate: true, size: 'sm', showValue: false })
         @!ui.spinner({ size: 'lg' })
       </div>
       <div class="flex items-start gap-4 rounded-izzy-control border-[1.5px] border-izzy-line p-4 lg:col-span-2">

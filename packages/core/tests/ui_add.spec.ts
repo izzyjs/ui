@@ -34,13 +34,13 @@ test.group('ui:add (Free, offline)', (group) => {
     command.assertSucceeded()
     for (const file of [
       'confirm-dialog.edge',
-      'dialog.edge',
-      'dialog-trigger.edge',
+      'dialog/index.edge',
+      'dialog/trigger.edge',
       'button.edge',
     ]) {
       await assert.fileExists(`${DIR}/${file}`)
     }
-    await assert.fileNotExists(`${DIR}/menu.edge`)
+    await assert.fileNotExists(`${DIR}/menu/index.edge`)
     await assert.fileNotExists('resources/js/izzy/pro.js')
     const source = await readFile(join(fs.basePath, DIR, 'button.edge'), 'utf-8')
     assert.include(source, 'data-izzy="button"')
@@ -94,8 +94,8 @@ test.group('ui:add (Free, offline)', (group) => {
     const command = await ace.create(IzzyAdd, ['tab-panel'])
     await command.exec()
     command.assertSucceeded()
-    await assert.fileExists(`${DIR}/tabs.edge`)
-    await assert.fileExists(`${DIR}/tab-panel.edge`)
+    await assert.fileExists(`${DIR}/tabs/index.edge`)
+    await assert.fileExists(`${DIR}/tabs/panel.edge`)
   })
 
   test('accepts dotted, camel-case and slash spellings of sub-component names', async ({
@@ -103,15 +103,16 @@ test.group('ui:add (Free, offline)', (group) => {
     assert,
   }) => {
     const ace = await makeAce(fs.baseUrl)
-    const command = await ace.create(IzzyAdd, ['menu.item', 'tab/panel', 'accordionItem'])
+    const command = await ace.create(IzzyAdd, ['menu.item', 'tabs/panel', 'accordionItem'])
     await command.exec()
     command.assertSucceeded()
     for (const file of [
-      'menu.edge',
-      'menu-item.edge',
-      'tabs.edge',
-      'tab-panel.edge',
-      'accordion.edge',
+      'menu/index.edge',
+      'menu/item.edge',
+      'tabs/index.edge',
+      'tabs/panel.edge',
+      'accordion/index.edge',
+      'accordion/item.edge',
     ])
       await assert.fileExists(`${DIR}/${file}`)
   })

@@ -5,22 +5,22 @@ description: A menu button with items, checkable items, radio groups and submenu
 
 ```edge preview
 @ui.menu({ trigger: 'Actions', label: 'Project actions' })
-  @ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
+  @ui.menu.item({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
     Edit
   @end
-  @ui.menuItem({ icon: 'lucide:copy', value: 'duplicate' })
+  @ui.menu.item({ icon: 'lucide:copy', value: 'duplicate' })
     Duplicate
   @end
-  @ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-    @ui.menuItem({ value: 'link' })
+  @ui.menu.sub({ label: 'Share', icon: 'lucide:share-2' })
+    @ui.menu.item({ value: 'link' })
       Copy link
     @end
-    @ui.menuItem({ value: 'email' })
+    @ui.menu.item({ value: 'email' })
       Send by email
     @end
   @end
-  @!ui.menuDivider()
-  @ui.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
+  @!ui.menu.divider()
+  @ui.menu.item({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete' })
     Delete
   @end
 @end
@@ -34,19 +34,19 @@ Each item fires a bubbling `izzy:select` event with its `value`. Unknown props o
 
 ```edge
 @ui.menu({ trigger: 'Sort', 'x-on:izzy:select': 'sort = $event.detail.value' })
-  @ui.menuItem({ value: 'newest' })
+  @ui.menu.item({ value: 'newest' })
     Newest first
   @end
-  @ui.menuItem({ value: 'oldest' })
+  @ui.menu.item({ value: 'oldest' })
     Oldest first
   @end
 @end
 
 @ui.menu({ trigger: 'Account' })
-  @ui.menuItem({ href: '/settings', icon: 'lucide:settings' })
+  @ui.menu.item({ href: '/settings', icon: 'lucide:settings' })
     Settings
   @end
-  @ui.menuItem({ icon: 'lucide:log-out', 'wire:click': 'logout' })
+  @ui.menu.item({ icon: 'lucide:log-out', 'wire:click': 'logout' })
     Sign out
   @end
 @end
@@ -56,19 +56,19 @@ Each item fires a bubbling `izzy:select` event with its `value`. Unknown props o
 
 ```edge preview
 @ui.menu({ trigger: 'View', icon: 'lucide:sliders-horizontal', label: 'View options' })
-  @!ui.menuLabel({ text: 'Show' })
-  @ui.menuCheck({ value: 'archived', checked: true })
+  @!ui.menu.label({ text: 'Show' })
+  @ui.menu.check({ value: 'archived', checked: true })
     Archived projects
   @end
-  @ui.menuCheck({ value: 'drafts' })
+  @ui.menu.check({ value: 'drafts' })
     Drafts
   @end
-  @!ui.menuDivider()
-  @ui.menuRadioGroup({ label: 'Density' })
-    @ui.menuRadio({ value: 'compact' })
+  @!ui.menu.divider()
+  @ui.menu.radioGroup({ label: 'Density' })
+    @ui.menu.radio({ value: 'compact' })
       Compact
     @end
-    @ui.menuRadio({ value: 'comfortable', checked: true })
+    @ui.menu.radio({ value: 'comfortable', checked: true })
       Comfortable
     @end
   @end
@@ -86,10 +86,10 @@ Any button or link can open the menu through the `trigger` slot:
   @slot('trigger')
     @!ui.button({ appearance: 'plain', iconOnly: true, iconStart: 'lucide:ellipsis-vertical', 'aria-label': 'More options' })
   @end
-  @ui.menuItem({ icon: 'lucide:user', description: 'Name, avatar and email' })
+  @ui.menu.item({ icon: 'lucide:user', description: 'Name, avatar and email' })
     Profile
   @end
-  @ui.menuItem({ icon: 'lucide:log-out', disabled: true })
+  @ui.menu.item({ icon: 'lucide:log-out', disabled: true })
     Sign out
   @end
 @end
@@ -105,7 +105,7 @@ A menu never grows wider than its container. To stretch a trigger across a narro
       <span class="min-w-0 flex-1 truncate">maria.fernanda.albuquerque@example.com</span>
     </button>
   @end
-  @ui.menuItem({ icon: 'lucide:log-out' })
+  @ui.menu.item({ icon: 'lucide:log-out' })
     Sign out
   @end
 @end
@@ -127,7 +127,7 @@ A menu never grows wider than its container. To stretch a trigger across a narro
 
 Slots: `trigger` (custom trigger), main (the items).
 
-### menu-item
+### menu.item
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -139,21 +139,21 @@ Slots: `trigger` (custom trigger), main (the items).
 | `href` | string | – | Renders a link. |
 | `disabled` | boolean | `false` | Skipped by the keyboard and not clickable. |
 
-### menu-check, menu-radio
+### menu.check, menu.radio
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` | string | text | Value sent with `izzy:select`. |
 | `checked` | boolean | `false` | Initial state. |
 | `icon` | string | – | Leading icon. |
-| `shortcut` | string | – | Keyboard hint (`menu-check` only). |
+| `shortcut` | string | – | Keyboard hint (`menu.check` only). |
 | `disabled` | boolean | `false` | Disabled item. |
 
-### menu-radio-group, menu-label, menu-sub, menu-divider
+### menu.radioGroup, menu.label, menu.sub, menu.divider
 
 | Component | Props | Description |
 |---|---|---|
-| `menu-radio-group` | `label` | Groups `menu-radio` items so only one is checked. The label is shown and used as the group's name. |
-| `menu-label` | `text` | A non-interactive heading. |
-| `menu-sub` | `label`, `icon`, `disabled` | An item that opens a nested menu with its main slot. |
-| `menu-divider` | – | A separator. |
+| `menu.radioGroup` | `label` | Groups `menu.radio` items so only one is checked. The label is shown and used as the group's name. |
+| `menu.label` | `text` | A non-interactive heading. |
+| `menu.sub` | `label`, `icon`, `disabled` | An item that opens a nested menu with its main slot. |
+| `menu.divider` | – | A separator. |

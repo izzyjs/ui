@@ -209,7 +209,7 @@ x
 
   test('input-group and input-addon', async ({ assert }) => {
     const { $ } = await render(`@ui.inputGroup({ label: 'Price' })
-@!ui.inputAddon({ text: '€' })
+@!ui.inputGroup.addon({ text: '€' })
 @!ui.input({ 'aria-label': 'Amount' })
 @end`)
     const group = $('[data-izzy="input-group"]')

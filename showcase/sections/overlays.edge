@@ -7,54 +7,54 @@
   @demo({ id: 'menu', title: 'Menu', description: 'APG menu button: arrow keys wrap, Home/End, type-ahead, Escape returns focus. Items support icons, shortcuts, danger tone, links, checkboxes, radios and nested submenus.', tag: '@ui.menu' })
     <div class="flex flex-wrap items-start gap-4">
       @ui.menu({ id: 'menu-actions', trigger: 'Actions', icon: 'lucide:sparkles', label: 'Actions' })
-        @ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
+        @ui.menu.item({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit' })
         Edit
         @end
-        @ui.menuItem({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
+        @ui.menu.item({ icon: 'lucide:copy', shortcut: '⌘D', value: 'duplicate' })
         Duplicate
         @end
-        @ui.menuItem({ icon: 'lucide:archive', value: 'archive', disabled: true })
+        @ui.menu.item({ icon: 'lucide:archive', value: 'archive', disabled: true })
         Archive
         @end
-        @ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-          @ui.menuItem({ icon: 'lucide:mail', value: 'email' })
+        @ui.menu.sub({ label: 'Share', icon: 'lucide:share-2' })
+          @ui.menu.item({ icon: 'lucide:mail', value: 'email' })
           Email link
           @end
-          @ui.menuItem({ icon: 'lucide:message-circle', value: 'message' })
+          @ui.menu.item({ icon: 'lucide:message-circle', value: 'message' })
           Message
           @end
-          @ui.menuSub({ label: 'Export as', icon: 'lucide:download' })
-            @ui.menuItem({ value: 'pdf' })
+          @ui.menu.sub({ label: 'Export as', icon: 'lucide:download' })
+            @ui.menu.item({ value: 'pdf' })
             PDF
             @end
-            @ui.menuItem({ value: 'csv' })
+            @ui.menu.item({ value: 'csv' })
             CSV
             @end
           @end
         @end
-        @!ui.menuDivider()
-        @ui.menuItem({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
+        @!ui.menu.divider()
+        @ui.menu.item({ icon: 'lucide:trash-2', tone: 'danger', value: 'delete', shortcut: '⌫' })
         Delete
         @end
       @end
 
       @ui.menu({ id: 'menu-view', trigger: 'View', icon: 'lucide:layout-grid', appearance: 'soft', label: 'View options' })
-        @!ui.menuLabel({ text: 'Show' })
-        @ui.menuCheck({ value: 'toolbar', checked: true })
+        @!ui.menu.label({ text: 'Show' })
+        @ui.menu.check({ value: 'toolbar', checked: true })
         Toolbar
         @end
-        @ui.menuCheck({ value: 'sidebar' })
+        @ui.menu.check({ value: 'sidebar' })
         Sidebar
         @end
-        @!ui.menuDivider()
-        @ui.menuRadioGroup({ label: 'Density' })
-          @ui.menuRadio({ value: 'compact' })
+        @!ui.menu.divider()
+        @ui.menu.radioGroup({ label: 'Density' })
+          @ui.menu.radio({ value: 'compact' })
           Compact
           @end
-          @ui.menuRadio({ value: 'comfortable', checked: true })
+          @ui.menu.radio({ value: 'comfortable', checked: true })
           Comfortable
           @end
-          @ui.menuRadio({ value: 'spacious' })
+          @ui.menu.radio({ value: 'spacious' })
           Spacious
           @end
         @end
@@ -68,23 +68,23 @@
             {{ svg('lucide:chevrons-up-down', { class: 'size-4 text-izzy-ink-soft', 'aria-hidden': 'true' }) }}
           </button>
         @end
-        @ui.menuItem({ icon: 'lucide:user', href: '#menu' })
+        @ui.menu.item({ icon: 'lucide:user', href: '#menu' })
         Profile
         @end
-        @ui.menuItem({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
+        @ui.menu.item({ icon: 'lucide:settings', href: '#menu', shortcut: '⌘,' })
         Settings
         @end
-        @!ui.menuDivider()
-        @ui.menuItem({ icon: 'lucide:log-out' })
+        @!ui.menu.divider()
+        @ui.menu.item({ icon: 'lucide:log-out' })
         Sign out
         @end
       @end
 
       @ui.menu({ icon: 'lucide:ellipsis', appearance: 'plain', label: 'More actions' })
-        @ui.menuItem({ icon: 'lucide:pin' })
+        @ui.menu.item({ icon: 'lucide:pin' })
         Pin
         @end
-        @ui.menuItem({ icon: 'lucide:bell-off' })
+        @ui.menu.item({ icon: 'lucide:bell-off' })
         Mute
         @end
       @end
@@ -98,7 +98,7 @@
               {{ svg('lucide:chevrons-up-down', { class: 'size-4 shrink-0 text-izzy-ink-soft', 'aria-hidden': 'true' }) }}
             </button>
           @end
-          @ui.menuItem({ icon: 'lucide:log-out' })
+          @ui.menu.item({ icon: 'lucide:log-out' })
           Sign out
           @end
         @end
@@ -156,16 +156,16 @@
 
   @demo({ id: 'dialog', title: 'Dialog', description: 'Native <dialog> with showModal(): focus is trapped by the browser, restored on close, page scroll is locked. Open from a trigger, data-izzy-open, IzzyUI.dialog.open(id) or a window event.', tag: '@ui.dialog' })
     <div class="flex flex-wrap gap-3">
-      @ui.dialogTrigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
+      @ui.dialog.trigger({ target: 'dialog-demo', tone: 'brand', iconStart: 'lucide:user-plus' })
       Invite people
       @end
-      @ui.dialogTrigger({ target: 'dialog-persistent', appearance: 'outline' })
+      @ui.dialog.trigger({ target: 'dialog-persistent', appearance: 'outline' })
       Persistent dialog
       @end
       @ui.button({ appearance: 'outline', id: 'dialog-js', onclick: "IzzyUI.dialog.open('dialog-sm')" })
       IzzyUI.dialog.open()
       @end
-      @ui.dialogTrigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
+      @ui.dialog.trigger({ target: 'confirm-delete', tone: 'danger', appearance: 'soft', iconStart: 'lucide:trash-2' })
       Delete project
       @end
     </div>

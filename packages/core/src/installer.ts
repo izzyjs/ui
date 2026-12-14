@@ -94,7 +94,7 @@ export class LayoutConflictError extends Error {
         conflicts
           .map((item) => `  ${item.file} and ${item.existing} give the same tag`)
           .join('\n') +
-        `\nMove or remove the existing file first. Nothing was written.`
+        `\nNothing was written. If these files come from an older Izzy UI, run "node ace ui:migrate" to move them; otherwise move or remove the existing file.`
     )
   }
 }

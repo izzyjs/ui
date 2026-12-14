@@ -8,27 +8,27 @@ test.group('render · overlays & navigation', () => {
   test('menu family', async ({ assert }) => {
     const { $, $$ } =
       await render(`@ui.menu({ id: 'm', trigger: 'Options', label: 'Options menu', placement: 'bottom-end', 'wire:key': 'menu-1', class: 'ms-2', width: 'w-64' })
-@ui.menuItem({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
+@ui.menu.item({ icon: 'lucide:pencil', shortcut: '⌘E', value: 'edit', 'wire:click': 'edit' })
 Edit
 @end
-@ui.menuItem({ href: '/x', tone: 'danger', disabled: true })
+@ui.menu.item({ href: '/x', tone: 'danger', disabled: true })
 Delete
 @end
-@ui.menuCheck({ value: 'grid', checked: true })
+@ui.menu.check({ value: 'grid', checked: true })
 Grid
 @end
-@ui.menuRadioGroup({ label: 'Sort' })
-@ui.menuRadio({ value: 'a', checked: true })
+@ui.menu.radioGroup({ label: 'Sort' })
+@ui.menu.radio({ value: 'a', checked: true })
 A
 @end
-@ui.menuRadio({ value: 'b' })
+@ui.menu.radio({ value: 'b' })
 B
 @end
 @end
-@!ui.menuLabel({ text: 'More' })
-@!ui.menuDivider()
-@ui.menuSub({ label: 'Share', icon: 'lucide:share-2' })
-@ui.menuItem({ value: 'mail' })
+@!ui.menu.label({ text: 'More' })
+@!ui.menu.divider()
+@ui.menu.sub({ label: 'Share', icon: 'lucide:share-2' })
+@ui.menu.item({ value: 'mail' })
 Mail
 @end
 @end
@@ -76,7 +76,7 @@ Mail
 @slot('trigger')
 <button id="custom">Me</button>
 @end
-@!ui.menuItem({ value: 'x' })
+@!ui.menu.item({ value: 'x' })
 @end`)
     assert.exists(custom.$('[data-izzy-part="trigger"] #custom'))
     const iconOnly = await render(`@!ui.menu({ icon: 'lucide:ellipsis', label: 'More' })`)
@@ -127,7 +127,7 @@ Body
 <button>OK</button>
 @end
 @end
-@ui.dialogTrigger({ target: 'invite', tone: 'brand', 'wire:click': 'prepare' })
+@ui.dialog.trigger({ target: 'invite', tone: 'brand', 'wire:click': 'prepare' })
 Open
 @end`)
     const root = $('izzy-dialog')
@@ -207,10 +207,10 @@ Hi
   test('tabs + tab-panel', async ({ assert }) => {
     const { $, $$ } =
       await render(`@ui.tabs({ id: 't', items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', disabled: true }, 'c'], value: 'c', name: 'tab', 'wire:model.live': 'tab', appearance: 'pill', label: 'Sections', class: 'mt-6' })
-@ui.tabPanel({ value: 'a', class: 'p-2' })
+@ui.tabs.panel({ value: 'a', class: 'p-2' })
 PA
 @end
-@ui.tabPanel({ value: 'c' })
+@ui.tabs.panel({ value: 'c' })
 PC
 @end
 @end`)
@@ -247,10 +247,10 @@ PC
   test('accordion + accordion-item', async ({ assert }) => {
     const { $, $$ } =
       await render(`@ui.accordion({ type: 'multiple', appearance: 'separated', class: 'mt-4', 'wire:key': 'faq' })
-@ui.accordionItem({ title: 'One', open: true, icon: 'lucide:info' })
+@ui.accordion.item({ title: 'One', open: true, icon: 'lucide:info' })
 C1
 @end
-@ui.accordionItem({ title: 'Two', disabled: true, description: 'More' })
+@ui.accordion.item({ title: 'Two', disabled: true, description: 'More' })
 C2
 @end
 @end`)
@@ -280,8 +280,8 @@ C2
     assert.lengthOf($$('a'), 2)
     assert.equal($('[aria-current="page"]').textContent.trim(), 'Ada')
     const slotted = await render(`@ui.breadcrumb({ label: 'Trail' })
-@!ui.breadcrumbItem({ href: '/', label: 'Root', 'wire:navigate': true })
-@!ui.breadcrumbItem({ label: 'Leaf', current: true })
+@!ui.breadcrumb.item({ href: '/', label: 'Root', 'wire:navigate': true })
+@!ui.breadcrumb.item({ label: 'Leaf', current: true })
 @end`)
     assert.equal(slotted.$('nav').getAttribute('aria-label'), 'Trail')
     assert.isTrue(slotted.$('a').hasAttribute('wire:navigate'))

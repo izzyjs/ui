@@ -30,14 +30,14 @@ Without a `value`, or with `indeterminate`, the bar animates to show that work i
 
 ## Progress ring
 
-`progress-ring` is installed with `progress`. It suits dashboards and small spaces.
+`progress.ring` is installed with `progress`. It suits dashboards and small spaces.
 
 ```edge preview
 <div class="flex flex-wrap items-center gap-6">
-  @!ui.progressRing({ value: 72, label: 'Profile completion' })
-  @!ui.progressRing({ value: 45, size: 'lg', tone: 'success', label: 'Tasks done' })
-  @!ui.progressRing({ indeterminate: true, size: 'sm', label: 'Loading' })
-  @ui.progressRing({ value: 3, max: 5, size: 'xl', label: 'Steps' })
+  @!ui.progress.ring({ value: 72, label: 'Profile completion' })
+  @!ui.progress.ring({ value: 45, size: 'lg', tone: 'success', label: 'Tasks done' })
+  @!ui.progress.ring({ indeterminate: true, size: 'sm', label: 'Loading' })
+  @ui.progress.ring({ value: 3, max: 5, size: 'xl', label: 'Steps' })
     <span class="text-sm font-semibold">3/5</span>
   @end
 </div>
@@ -60,7 +60,7 @@ Without a `value`, or with `indeterminate`, the bar animates to show that work i
 
 Without a visible `label`, pass an `aria-label`.
 
-### progress-ring
+### progress.ring
 
 | Prop | Type | Default | Description |
 |---|---|---|---|

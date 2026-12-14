@@ -1,6 +1,6 @@
 import { test } from '@japa/runner'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import {
   componentKey,
   findComponent,
@@ -69,7 +69,10 @@ test.group('registry', () => {
   })
 
   test('every bundled template belongs to exactly one Free entry', ({ assert }) => {
-    const files = readdirSync(join(registryRoot, 'ui')).filter((file) => file.endsWith('.edge'))
+    const files = (readdirSync(join(registryRoot, 'ui'), { recursive: true }) as string[])
+      .map((file) => file.split(sep).join('/'))
+      .filter((file) => file.endsWith('.edge'))
+    assert.include(files, 'menu/item.edge')
     for (const file of files) {
       const owners = freeRegistry.filter((entry) => entry.files.includes(file))
       assert.lengthOf(

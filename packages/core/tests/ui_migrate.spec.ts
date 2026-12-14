@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { Edge } from 'edge.js'
 import IzzyMigrate from '../commands/ui_migrate.js'
 import { LAYOUT_MOVES, migrateLayout, renameTags, TAG_RENAMES } from '../src/migrate.js'
-import { findComponent, registry } from '../src/registry.js'
+import { findComponent, freeRegistry } from '../src/registry.js'
 
 const DIR = 'resources/views/components/ui'
 
@@ -24,13 +24,10 @@ test.group('ui:migrate', () => {
       assert.exists(entry, move.from)
       assert.isTrue(move.to.startsWith(`${entry!.name}/`), `${move.from} → ${move.to}`)
     }
-    for (const entry of registry)
+    for (const entry of freeRegistry)
       for (const file of entry.files)
-        if (
-          file.replace(/\.edge$/, '') !== entry.name &&
-          !LAYOUT_MOVES.some((m) => m.from === file)
-        )
-          assert.fail(`${file} (part of ${entry.name}) has no new place`)
+        if (file.replace(/\.edge$/, '') !== entry.name && !LAYOUT_MOVES.some((m) => m.to === file))
+          assert.fail(`${file} (part of ${entry.name}) is not on the folder layout`)
   })
 
   test('renames part tags and keeps roots, other text and longer names', ({ assert }) => {

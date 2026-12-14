@@ -21,13 +21,13 @@ The last item is the current page: it is not a link and has `aria-current="page"
 
 ## Items as components
 
-Use `breadcrumb-item` children when items need extra markup or attributes:
+Use `breadcrumb.item` children when items need extra markup or attributes:
 
 ```edge preview
 @ui.breadcrumb()
-  @!ui.breadcrumbItem({ href: '/', label: 'Home' })
-  @!ui.breadcrumbItem({ href: '/settings', label: 'Settings', 'data-turbo': 'false' })
-  @!ui.breadcrumbItem({ label: 'Billing', current: true })
+  @!ui.breadcrumb.item({ href: '/', label: 'Home' })
+  @!ui.breadcrumb.item({ href: '/settings', label: 'Settings', 'data-turbo': 'false' })
+  @!ui.breadcrumb.item({ label: 'Billing', current: true })
 @end
 ```
 
@@ -41,9 +41,9 @@ Use `breadcrumb-item` children when items need extra markup or attributes:
 | `separator` | string | `lucide:chevron-right` | Icon between items. |
 | `label` | string | `Breadcrumb` | Accessible name of the `<nav>`. |
 
-Slot: main, `breadcrumb-item` children, when `items` is not given.
+Slot: main, `breadcrumb.item` children, when `items` is not given.
 
-### breadcrumb-item
+### breadcrumb.item
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
