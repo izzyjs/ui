@@ -49,7 +49,7 @@ test.group('config & provider', () => {
     const { readFileSync } = await import('node:fs')
     const stub = readFileSync(new URL('../stubs/config/ui.stub', import.meta.url), 'utf-8')
     assert.include(stub, "app.configPath('ui.ts')")
-    for (const command of ['ui_add', 'ui_login', 'ui_whoami']) {
+    for (const command of ['ui_add', 'ui_login', 'ui_whoami', 'ui_migrate']) {
       const source = readFileSync(new URL(`../commands/${command}.ts`, import.meta.url), 'utf-8')
       assert.include(source, "('ui', undefined)", command)
     }
@@ -67,7 +67,7 @@ test.group('config & provider', () => {
     const metas = await getMetaData()
     assert.deepEqual(
       metas.map((m) => m.commandName),
-      ['ui:add', 'ui:login', 'ui:logout', 'ui:whoami']
+      ['ui:add', 'ui:login', 'ui:logout', 'ui:migrate', 'ui:whoami']
     )
     assert.equal((await getCommand(metas[0]))?.commandName, 'ui:add')
     assert.isNull(await getCommand({ ...metas[0], commandName: 'other' }))

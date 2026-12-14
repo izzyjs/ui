@@ -7,6 +7,7 @@ const loaders: Record<string, () => Promise<{ default: any }>> = {
   'ui:add': () => import('./ui_add.js'),
   'ui:login': () => import('./ui_login.js'),
   'ui:logout': () => import('./ui_logout.js'),
+  'ui:migrate': () => import('./ui_migrate.js'),
   'ui:whoami': () => import('./ui_whoami.js'),
 }
 

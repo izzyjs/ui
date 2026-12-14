@@ -27,7 +27,7 @@
   @demo({ id: 'input-group', title: 'Input group', description: 'Join inputs with add-ons, native selects and buttons.', tag: '@ui.inputGroup' })
     <div class="grid gap-6 md:grid-cols-2">
       @ui.inputGroup({ label: 'Price' })
-        @!ui.inputAddon({ text: '€' })
+        @!ui.inputGroup.addon({ text: '€' })
         @!ui.input({ placeholder: '0.00', 'aria-label': 'Amount', type: 'number' })
         @!ui.nativeSelect({ 'aria-label': 'Currency', options: ['EUR', 'USD', 'JPY'], value: 'EUR' })
       @end

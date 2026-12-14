@@ -54,12 +54,26 @@ export const PRO_ITEMS: Record<string, any> = {
     deps: ['form-field'],
     files: [
       {
-        path: 'select.edge',
+        path: 'select/index.edge',
         target: 'views',
         content: '<div data-izzy="select"></div>\n',
       },
-      { path: 'select-option.edge', target: 'views', content: '<div role="option"></div>\n' },
+      { path: 'select/option.edge', target: 'views', content: '<div role="option"></div>\n' },
       { path: 'elements/select.js', target: 'js', content: element('select', 'izzy-x-select') },
+    ],
+  },
+  'timeline': {
+    name: 'timeline',
+    version: '0.2.0',
+    tier: 'pro',
+    deps: [],
+    files: [
+      { path: 'timeline/index.edge', target: 'views', content: '<ol data-izzy="timeline"></ol>\n' },
+      {
+        path: 'timeline/item.edge',
+        target: 'views',
+        content: '<li data-izzy="timeline-item"></li>\n',
+      },
     ],
   },
   'stat': {
@@ -84,7 +98,7 @@ async function readBody(req: IncomingMessage) {
 }
 
 export async function startMockRegistry(
-  options: { rateLimit?: boolean } = {}
+  options: { rateLimit?: boolean; legacy?: boolean } = {}
 ): Promise<MockRegistry> {
   const requests: MockRegistry['requests'] = []
   const server: Server = createServer(async (req, res) => {
@@ -112,7 +126,7 @@ export async function startMockRegistry(
         })),
       })
     }
-    const pro = req.url?.match(/^\/api\/v1\/registry\/pro\/([a-z0-9-]+)\.json$/)
+    const pro = req.url?.match(/^\/api\/v1\/registry\/pro\/([a-z0-9-]+)\.json(\?layout=folders)?$/)
     if (req.method === 'GET' && pro) {
       if (req.headers.authorization !== `Bearer ${VALID_KEY}`) {
         // Deliberately echo the key back: the CLI must scrub it.
@@ -120,7 +134,9 @@ export async function startMockRegistry(
         return send(401, { error: `License key ${sent} is invalid or expired` })
       }
       const item = PRO_ITEMS[pro[1]]
-      return item ? send(200, item) : send(404, { error: `Unknown component "${pro[1]}"` })
+      if (!item) return send(404, { error: `Unknown component "${pro[1]}"` })
+      // A registry that predates the folder layout ignores the query and sends no `layout`.
+      return send(200, pro[2] && !options.legacy ? { ...item, layout: 'folders' } : item)
     }
     if (req.method === 'POST' && req.url === '/api/v1/auth/verify') {
       const token = JSON.parse(body || '{}').token

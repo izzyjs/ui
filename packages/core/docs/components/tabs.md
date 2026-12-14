@@ -5,13 +5,13 @@ description: Switch between panels of related content in the same place.
 
 ```edge preview
 @ui.tabs({ items: ['Overview', 'Activity', 'Settings'], value: 'Overview', label: 'Project' })
-  @ui.tabPanel({ value: 'Overview' })
+  @ui.tabs.panel({ value: 'Overview' })
     @!ui.text({ tone: 'soft', text: 'Traffic is up 12% this week.' })
   @end
-  @ui.tabPanel({ value: 'Activity' })
+  @ui.tabs.panel({ value: 'Activity' })
     @!ui.text({ tone: 'soft', text: '3 deployments and 14 comments today.' })
   @end
-  @ui.tabPanel({ value: 'Settings' })
+  @ui.tabs.panel({ value: 'Settings' })
     @!ui.text({ tone: 'soft', text: 'Domains, environment variables and members.' })
   @end
 @end
@@ -29,7 +29,7 @@ description: Switch between panels of related content in the same place.
       { value: 'issues', label: 'Issues', badge: '12' },
       { value: 'wiki', label: 'Wiki', disabled: true },
     ] })
-      @ui.tabPanel({ value: 'code' })
+      @ui.tabs.panel({ value: 'code' })
         @!ui.text({ size: 'sm', tone: 'soft', text: 'appearance: ' + appearance })
       @end
     @end
@@ -43,13 +43,13 @@ Items can be strings or objects with `value`, `label`, `icon`, `badge` and `disa
 
 ```edge preview
 @ui.tabs({ orientation: 'vertical', appearance: 'pill', label: 'Settings', items: ['Profile', 'Security', 'Billing'] })
-  @ui.tabPanel({ value: 'Profile' })
+  @ui.tabs.panel({ value: 'Profile' })
     @!ui.input({ label: 'Display name', name: 'display_name', value: 'Ana Souza', class: 'max-w-xs' })
   @end
-  @ui.tabPanel({ value: 'Security' })
+  @ui.tabs.panel({ value: 'Security' })
     @!ui.switch({ label: 'Two-factor authentication', name: 'mfa' })
   @end
-  @ui.tabPanel({ value: 'Billing' })
+  @ui.tabs.panel({ value: 'Billing' })
     @!ui.text({ tone: 'soft', text: 'No invoices yet.' })
   @end
 @end
@@ -81,9 +81,9 @@ With a vertical tab list, ArrowUp and ArrowDown move between tabs.
 | `label` | string | – | Accessible name of the tab list. |
 | `name` | string | – | Submits the selected value with a form. |
 
-Slot: main, the `tab-panel` components.
+Slot: main, the `tabs.panel` components.
 
-### tab-panel
+### tabs.panel
 
 | Prop | Type | Description |
 |---|---|---|

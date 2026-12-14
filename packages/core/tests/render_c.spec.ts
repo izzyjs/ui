@@ -33,7 +33,7 @@ test.group('render · data display', () => {
     assert.equal(busyBar.getAttribute('aria-busy'), 'true')
     assert.isNull(busyBar.getAttribute('aria-valuenow'))
     assert.include(busy.$('[data-izzy-part="bar"]').className, 'animate-izzy-indeterminate')
-    const ring = await render(`@!ui.progressRing({ value: 72, label: 'Storage', size: 'lg' })`)
+    const ring = await render(`@!ui.progress.ring({ value: 72, label: 'Storage', size: 'lg' })`)
     const ringEl = ring.$('[data-izzy="progress-ring"]')
     assert.equal(ringEl.getAttribute('role'), 'progressbar')
     assert.equal(ringEl.getAttribute('aria-label'), 'Storage')

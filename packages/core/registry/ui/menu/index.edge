@@ -2,8 +2,8 @@
   Izzy UI · menu
   Menu button (<izzy-menu>). Props: placement (bottom-start…), label (accessible name of the menu), width (Tailwind class),
          trigger (text for the default trigger button), icon, tone, appearance, size (default trigger button)
-  Slots: trigger (custom trigger: any button / link), main (menu-item, menu-check, menu-radio-group, menu-label,
-         menu-divider, menu-sub)
+  Slots: trigger (custom trigger: any button / link), main (menu.item, menu.check, menu.radioGroup, menu.label,
+         menu.divider, menu.sub)
 --}}
 @let(id = $props.get('id') || $ui.id('izzy-menu', $caller, $context))
 <izzy-menu

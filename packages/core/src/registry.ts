@@ -32,7 +32,7 @@ const make = (
   name,
   description,
   tier,
-  files: [`${name}.edge`, ...(options.files ?? []).map((file) => `${file}.edge`)],
+  files: [`${name}.edge`, ...(options.files ?? []).map((file) => `${file}.edge`)].map(layoutPath),
   deps: options.deps ?? [],
   elements: options.elements ?? [],
 })
@@ -40,6 +40,62 @@ const free = (name: string, description: string, options?: EntryOptions) =>
   make('free', name, description, options)
 const pro = (name: string, description: string, options?: EntryOptions) =>
   make('pro', name, description, options)
+
+/** Families that move to a folder: the root becomes `index.edge`, each part gets its own file. */
+export const FAMILIES: Record<string, Record<string, string>> = {
+  /* Free */
+  'menu': {
+    'menu-item': 'item',
+    'menu-check': 'check',
+    'menu-radio-group': 'radio-group',
+    'menu-radio': 'radio',
+    'menu-label': 'label',
+    'menu-divider': 'divider',
+    'menu-sub': 'sub',
+  },
+  'dialog': { 'dialog-trigger': 'trigger' },
+  'tabs': { 'tab-panel': 'panel' },
+  'accordion': { 'accordion-item': 'item' },
+  'breadcrumb': { 'breadcrumb-item': 'item' },
+  'input-group': { 'input-addon': 'addon' },
+  'progress': { 'progress-ring': 'ring' },
+  /* Pro */
+  'select': { 'select-option': 'option' },
+  'toggle-group': { 'toggle-group-item': 'item' },
+  'command': { 'command-group': 'group', 'command-item': 'item' },
+  'top-nav': { 'top-nav-item': 'item' },
+  'side-nav': { 'side-nav-item': 'item', 'side-nav-section': 'section' },
+  'table': {
+    'table-head': 'head',
+    'table-header': 'header',
+    'table-body': 'body',
+    'table-row': 'row',
+    'table-cell': 'cell',
+  },
+  'carousel': { 'carousel-slide': 'slide' },
+  'timeline': { 'timeline-item': 'item' },
+}
+
+export interface LayoutMove {
+  /** Old file, relative to the components folder: `menu-item.edge`. */
+  from: string
+  /** New file: `menu/item.edge`. */
+  to: string
+}
+
+/** Every file that moves, roots included (`menu.edge` → `menu/index.edge`). */
+export const LAYOUT_MOVES: LayoutMove[] = Object.entries(FAMILIES).flatMap(([family, parts]) => [
+  { from: `${family}.edge`, to: `${family}/index.edge` },
+  ...Object.entries(parts).map(([part, file]) => ({
+    from: `${part}.edge`,
+    to: `${family}/${file}.edge`,
+  })),
+])
+
+/** New place of a template: `menu-item.edge` → `menu/item.edge`; others keep theirs. */
+export function layoutPath(file: string): string {
+  return LAYOUT_MOVES.find((move) => move.from === file)?.to ?? file
+}
 
 export const registry: RegistryEntry[] = [
   /* Free — foundations & forms */
@@ -187,17 +243,64 @@ export const freeRegistry = registry.filter((item) => item.tier === 'free')
 export const proRegistry = registry.filter((item) => item.tier === 'pro')
 
 /**
- * Find a registry entry by name. Sub-component names (e.g. `menu-item`) resolve to
- * their parent entry (`menu`).
+ * Turns any spelling of a component name into a path key: `menu-item`, `menuItem`,
+ * `menu.item`, `menu/item` and `ui.menu.item` give `menu/item`; `menu` gives `menu`.
+ * Segments are kebab-case and joined by `/`, the way templates sit on disk.
+ */
+export function componentKey(name: string): string {
+  return name
+    .trim()
+    .replace(/\.edge$/, '')
+    .replace(/^@!?/, '')
+    .replace(/^ui[./]/, '')
+    .split(/[./]/)
+    .filter(Boolean)
+    .map((segment) =>
+      segment
+        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+        .replace(/_/g, '-')
+        .toLowerCase()
+    )
+    .join('/')
+}
+
+/**
+ * Edge tag of a template path, relative to the components namespace:
+ * `menu/index.edge` → `menu`, `menu/item.edge` → `menu.item`,
+ * `menu-item.edge` → `menuItem`, `input-group/addon.edge` → `inputGroup.addon`.
+ */
+export function tagFor(file: string): string {
+  return file
+    .replace(/\.edge$/, '')
+    .split('/')
+    .filter((segment, index) => index === 0 || segment !== 'index')
+    .map((segment) =>
+      segment.replace(/[-_]+([a-zA-Z0-9])/g, (_, char: string) => char.toUpperCase())
+    )
+    .join('.')
+}
+
+/** Key of a template file, ignoring the layout: `menu/item.edge` and `menu-item.edge` both give `menu-item`. */
+function flatKey(file: string) {
+  return file
+    .replace(/\.edge$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\//g, '-')
+}
+
+/**
+ * Find a registry entry by name. Sub-component names resolve to their parent entry, in any
+ * spelling: `menu-item`, `menuItem`, `menu.item` and `menu/item` all give `menu`, whether the
+ * templates use one file per part (`menu-item.edge`) or a folder per family (`menu/item.edge`).
  */
 export function findComponent(name: string): RegistryEntry | undefined {
-  const normalized = name
-    .trim()
-    .toLowerCase()
-    .replace(/\.edge$/, '')
+  const key = componentKey(name)
+  const flat = key.replace(/\//g, '-')
+  const moved = LAYOUT_MOVES.find((move) => move.from === `${flat}.edge`)
+  const flats = moved ? [flat, flatKey(moved.to)] : [flat]
   return (
-    registry.find((item) => item.name === normalized) ??
-    registry.find((item) => item.files.includes(`${normalized}.edge`))
+    registry.find((item) => item.name === key || item.name === flat) ??
+    registry.find((item) => item.files.some((file) => flats.includes(flatKey(file))))
   )
 }
 

@@ -5,12 +5,12 @@ description: Joins an input with add-ons, buttons and selects into one control.
 
 ```edge preview
 @ui.inputGroup({ label: 'Website', class: 'max-w-md' })
-  @!ui.inputAddon({ text: 'https://' })
+  @!ui.inputGroup.addon({ text: 'https://' })
   @!ui.input({ name: 'domain', placeholder: 'example.com', 'aria-label': 'Domain' })
 @end
 ```
 
-The group joins the borders of its children. Add-ons come from `input-addon`, which is installed with the group.
+The group joins the borders of its children. Add-ons come from `inputGroup.addon`, which is installed with the group.
 
 ## With a button
 
@@ -27,7 +27,7 @@ The group joins the borders of its children. Add-ons come from `input-addon`, wh
 
 ```edge preview
 @ui.inputGroup({ label: 'Amount', class: 'max-w-md' })
-  @!ui.inputAddon({ icon: 'lucide:banknote' })
+  @!ui.inputGroup.addon({ icon: 'lucide:banknote' })
   @!ui.input({ name: 'amount', type: 'number', value: '120', 'aria-label': 'Amount' })
   @!ui.nativeSelect({ name: 'currency', options: ['USD', 'EUR', 'BRL'], 'aria-label': 'Currency' })
 @end
@@ -41,7 +41,7 @@ The group joins the borders of its children. Add-ons come from `input-addon`, wh
 |---|---|---|---|
 | `label` | string | – | Accessible name of the group (`aria-label`). |
 
-### input-addon props
+### inputGroup.addon props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|

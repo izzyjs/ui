@@ -17,7 +17,23 @@ Components are Edge components. With the default folder (`resources/views/compon
 @!ui.input({ label: 'Email', name: 'email', type: 'email' })
 ```
 
-Files with a hyphen are called in camelCase: `menu-item.edge` is `@ui.menuItem(...)` and `confirm-dialog.edge` is `@ui.confirmDialog(...)`.
+Files with a hyphen are called in camelCase: `confirm-dialog.edge` is `@ui.confirmDialog(...)`.
+
+Components made of parts live in a folder. The root is `index.edge` and keeps the folder's name, each part adds a dot:
+
+```edge
+{{-- menu/index.edge, menu/item.edge, menu/radio-group.edge --}}
+@ui.menu({ trigger: 'Options' })
+  @ui.menu.item({ value: 'edit' })
+    Edit
+  @end
+  @ui.menu.radioGroup({ label: 'Sort' })
+    …
+  @end
+@end
+```
+
+The families are `menu`, `dialog`, `tabs`, `accordion`, `breadcrumb`, `inputGroup` and `progress`. Apps installed before 0.3 can switch with `node ace ui:migrate`, see [CLI](/docs/cli).
 
 > If you install the components in another folder, the namespace follows it. See [Customizing](/docs/customizing#the-namespace).
 

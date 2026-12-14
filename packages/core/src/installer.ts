@@ -81,6 +81,31 @@ export function rewriteNamespace(source: string, namespace: string) {
   )
 }
 
+/**
+ * Thrown when a template would give an Edge tag that another file already gives:
+ * `menu.edge` and `menu/index.edge` both render as `@ui.menu`, and Edge would keep
+ * one of them without saying which.
+ */
+export class LayoutConflictError extends Error {
+  code = 'E_IZZY_LAYOUT_CONFLICT'
+  constructor(public conflicts: { file: string; existing: string }[]) {
+    super(
+      `These templates would clash with files already in your components folder:\n` +
+        conflicts
+          .map((item) => `  ${item.file} and ${item.existing} give the same tag`)
+          .join('\n') +
+        `\nNothing was written. If these files come from an older Izzy UI, run "node ace ui:migrate" to move them; otherwise move or remove the existing file.`
+    )
+  }
+}
+
+/** The other file that gives the same Edge tag: `menu/index.edge` ↔ `menu.edge`. */
+export function sameTagFile(file: string) {
+  return file.endsWith('/index.edge')
+    ? file.slice(0, -'/index.edge'.length) + '.edge'
+    : file.replace(/\.edge$/, '/index.edge')
+}
+
 /** Thrown when Pro items are requested without a license key. */
 export class LicenseRequiredError extends Error {
   code = 'E_IZZY_LICENSE_REQUIRED'
@@ -186,7 +211,24 @@ export async function installComponents(options: InstallOptions): Promise<Instal
     throw new Error('installComponents: jsDir is required to install Pro components')
   }
 
-  /* 2. Write files. */
+  /* 2. Refuse templates whose tag another file already gives, before writing anything. */
+  const viewsFiles = [...plan.values()].flatMap((item) =>
+    item.tier === 'free'
+      ? item.entry.files.map((file) => ({ file, component: item.entry.name }))
+      : item.payload.files
+          .filter((file) => file.target === 'views')
+          .map((file) => ({ file: file.path, component: item.name }))
+  )
+  const planned = new Set(viewsFiles.map((item) => item.file))
+  const conflicts: { file: string; existing: string }[] = []
+  for (const { file, component } of viewsFiles) {
+    const other = sameTagFile(file)
+    if (!planned.has(other) && (await exists(safeJoin(viewsDir, other, component))))
+      conflicts.push({ file, existing: other })
+  }
+  if (conflicts.length) throw new LayoutConflictError(conflicts)
+
+  /* 3. Write files. */
   const results: InstallResult[] = []
   const write = async (
     item: {

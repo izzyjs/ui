@@ -4,7 +4,7 @@ description: A modal dialog built on the native dialog element.
 ---
 
 ```edge preview
-@ui.dialogTrigger({ target: 'dialog-invite', tone: 'brand', iconStart: 'lucide:user-plus' })
+@ui.dialog.trigger({ target: 'dialog-invite', tone: 'brand', iconStart: 'lucide:user-plus' })
   Invite people
 @end
 
@@ -27,7 +27,7 @@ description: A modal dialog built on the native dialog element.
 
 A dialog needs an `id`. Open it with any of these:
 
-- `dialog-trigger` with `target`, a button that takes every [button](/docs/components/button) prop;
+- `dialog.trigger` with `target`, a button that takes every [button](/docs/components/button) prop;
 - `data-izzy-open="<id>"` on any element;
 - `IzzyUI.dialog.open('<id>')` in JavaScript;
 - the `izzy:dialog-open` event, such as `this.dispatch('izzy:dialog-open', { id: 'invite' })` from Livewire.
@@ -39,7 +39,7 @@ Close it with `data-izzy-close="<id>"` (an empty value closes the dialog around 
 ```edge preview
 <div class="flex flex-wrap gap-2">
   @each(size in ['sm', 'md', 'lg', 'xl'])
-    @ui.dialogTrigger({ target: 'dialog-size-' + size, appearance: 'outline', size: 'sm' })
+    @ui.dialog.trigger({ target: 'dialog-size-' + size, appearance: 'outline', size: 'sm' })
       {{ size }}
     @end
     @ui.dialog({ id: 'dialog-size-' + size, title: 'Size ' + size, size: size })
@@ -56,7 +56,7 @@ Close it with `data-izzy-close="<id>"` (an empty value closes the dialog around 
 `persistent` ignores Escape and backdrop clicks, for flows the user must finish or cancel explicitly. Pair it with `closable: false` to hide the × button.
 
 ```edge preview
-@ui.dialogTrigger({ target: 'dialog-terms', appearance: 'outline' })
+@ui.dialog.trigger({ target: 'dialog-terms', appearance: 'outline' })
   Review terms
 @end
 
@@ -93,7 +93,7 @@ Close it with `data-izzy-close="<id>"` (an empty value closes the dialog around 
 | main | Dialog content. It scrolls when it is too tall. |
 | `footer` | Actions, aligned to the end. |
 
-### dialog-trigger
+### dialog.trigger
 
 | Prop | Type | Description |
 |---|---|---|

@@ -26,6 +26,8 @@ export interface ProItemPayload {
   name: string
   version: string
   tier: 'pro'
+  /** `folders` when templates sit in a folder per family (`select/option.edge`). */
+  layout?: 'folders'
   deps: string[]
   files: RegistryFile[]
 }
@@ -79,11 +81,18 @@ export class RegistryClient {
   }
 
   async proItem(name: string): Promise<ProItemPayload> {
-    const path = `/api/v1/registry/pro/${encodeURIComponent(name)}.json`
+    const path = `/api/v1/registry/pro/${encodeURIComponent(name)}.json?layout=folders`
     const body = await this.#request(path, { method: 'GET' }, true, name)
     if (!body || body.name !== name || !Array.isArray(body.files) || !Array.isArray(body.deps)) {
       throw new RegistryError(
         `Unexpected response from ${this.baseUrl} for Pro component "${name}"`,
+        'E_IZZY_INVALID_RESPONSE'
+      )
+    }
+    if (body.layout !== 'folders') {
+      throw new RegistryError(
+        `${this.baseUrl} sent "${name}" in the old one-file-per-part layout, which this version of ` +
+          `Izzy UI no longer installs. Try again later, or use @izzyjs/ui 0.2.`,
         'E_IZZY_INVALID_RESPONSE'
       )
     }
