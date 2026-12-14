@@ -46,8 +46,9 @@ node ace ui:migrate             # do it
 
 - Files are moved, not replaced: changes you made to a template stay.
 - Every `.edge` file under `resources/views` gets the new tag names, components included. Root tags such as `@ui.menu` keep their name.
-- When both the old and the new file exist, the old one is removed if it only forwards to the new tag. Otherwise both stay, the calls keep the old tag, and the command lists the pair so you can pick one.
+- When both the old and the new file exist, both stay, the calls keep the old tag, and the command lists the pair so you can pick one.
 - Running it again on a migrated app changes nothing.
+- Pro components move too. Since 0.3, `ui:add` installs Pro components in the folder layout, so run `ui:migrate` before adding new ones to an older app.
 
 ## ui:login
 

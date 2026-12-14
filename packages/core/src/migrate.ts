@@ -3,7 +3,7 @@
  * to a folder per family (`menu/item.edge`), and renames the tags in your templates
  * (`@ui.menuItem` → `@ui.menu.item`). Files keep their content, so local changes survive.
  */
-import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { edgeNamespace } from './installer.js'
 import { LAYOUT_MOVES, tagFor } from './registry.js'
@@ -17,31 +17,30 @@ export const TAG_RENAMES: [string, string][] = LAYOUT_MOVES.map(
   ({ from, to }) => [tagFor(from), tagFor(to)] as [string, string]
 ).filter(([from, to]) => from !== to)
 
-/** First line of the templates that only forward an old tag to its new name. */
-export const ALIAS_MARKER = 'izzy-alias'
-
 /**
  * Renames old tags in a template: `@ui.menuItem(` and `@!ui.menuItem(` become
  * `@ui.menu.item(` and `@!ui.menu.item(`. Other text, including longer tag names
  * such as `@ui.menuItems(`, is left alone.
  */
 export function renameTags(source: string, namespace: string, renames = TAG_RENAMES) {
-  const ns = namespace.replace(/\./g, '\\.')
+  const ns = escape(namespace)
   let output = source
   for (const [from, to] of renames) {
     output = output.replace(
-      new RegExp(`(?<![\\w.@-])@(!?)${ns}\\.${from}(?=\\s*\\()`, 'g'),
+      new RegExp(`(?<![\\w.@-])@(!?)${ns}\\.${escape(from)}(?=\\s*\\()`, 'g'),
       `@$1${namespace}.${to}`
     )
   }
   return output
 }
 
+function escape(text: string) {
+  return text.replace(/\./g, '\\.')
+}
+
 export interface MigrateReport {
   moved: LayoutMove[]
-  /** Old forwarding templates removed because the new file is there. */
-  removedAliases: string[]
-  /** Moves left undone because both files exist and the old one is not an alias. */
+  /** Moves left undone because both the old and the new file exist. */
   conflicts: LayoutMove[]
   /** Templates whose tags were renamed, relative to the views folder. */
   rewritten: string[]
@@ -79,21 +78,15 @@ async function edgeFiles(dir: string): Promise<string[]> {
 export async function migrateLayout(options: MigrateOptions): Promise<MigrateReport> {
   const { componentsDir, viewsDir, dryRun = false } = options
   const namespace = options.namespace ?? edgeNamespace(componentsDir)
-  const report: MigrateReport = { moved: [], removedAliases: [], conflicts: [], rewritten: [] }
+  const report: MigrateReport = { moved: [], conflicts: [], rewritten: [] }
 
-  /* 1. Move files. Both present: drop the old one if it is only an alias, else leave both. */
+  /* 1. Move files. Both present: leave both and report a conflict. */
   for (const move of LAYOUT_MOVES) {
     const from = join(componentsDir, move.from)
     const to = join(componentsDir, move.to)
     if (!(await exists(from))) continue
     if (await exists(to)) {
-      const source = await readFile(from, 'utf-8')
-      if (source.includes(ALIAS_MARKER)) {
-        report.removedAliases.push(move.from)
-        if (!dryRun) await rm(from)
-      } else {
-        report.conflicts.push(move)
-      }
+      report.conflicts.push(move)
       continue
     }
     report.moved.push(move)
@@ -112,7 +105,6 @@ export async function migrateLayout(options: MigrateOptions): Promise<MigrateRep
     for (const file of await edgeFiles(componentsDir)) files.add(file)
   for (const file of files) {
     const source = await readFile(file, 'utf-8')
-    if (source.includes(ALIAS_MARKER)) continue
     const output = renameTags(source, namespace, renames)
     if (output === source) continue
     report.rewritten.push(relative(viewsDir, file))

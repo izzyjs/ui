@@ -36,8 +36,6 @@ export default class IzzyMigrate extends BaseCommand {
 
     for (const move of report.moved)
       this.logger.action(`${verb('move')} ${rel(move.from)} → ${rel(move.to)}`).succeeded()
-    for (const file of report.removedAliases)
-      this.logger.action(`${verb('remove')} ${rel(file)}`).succeeded()
     for (const file of report.rewritten)
       this.logger
         .action(`${verb('update')} ${this.app.relativePath(`${viewsDir}/${file}`)}`)
@@ -50,7 +48,7 @@ export default class IzzyMigrate extends BaseCommand {
           `\nKeep the one you use, delete the other and run "node ace ui:migrate" again.`
       )
     }
-    const changed = report.moved.length + report.removedAliases.length + report.rewritten.length
+    const changed = report.moved.length + report.rewritten.length
     if (!changed && !report.conflicts.length)
       this.logger.info('Already on the folder layout, nothing to do.')
     else if (this.dryRun) this.logger.info('Dry run: nothing was written.')

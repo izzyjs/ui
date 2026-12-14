@@ -19,6 +19,7 @@
     "./commands/*": "./build/commands/*.js",
     "./helpers": "./build/src/helpers.js",
     "./registry": "./build/src/registry.js",
+    "./migrate": "./build/src/migrate.js",
     "./docs": "./build/src/docs.js",
     "./client": {
       "types": "./build/client/types/index.d.ts",

@@ -130,15 +130,8 @@ test.group('ui:migrate', () => {
     )
   })
 
-  test('both files present: removes an old alias, keeps a customised old file and its tags', async ({
-    fs,
-    assert,
-  }) => {
-    await fs.create(`${DIR}/menu/item.edge`, '<b>new</b>')
-    await fs.create(
-      `${DIR}/menu-item.edge`,
-      '{{-- izzy-alias: menu.item --}}\n@ui.menu.item()\n@end'
-    )
+  test('both files present: keeps both, and the tags of the old file', async ({ fs, assert }) => {
+    await fs.create(`${DIR}/menu-item.edge`, '<li>old</li>')
     await fs.create(`${DIR}/tabs/panel.edge`, '<section>new</section>')
     await fs.create(`${DIR}/tab-panel.edge`, '<section>mine</section>')
     await fs.create('resources/views/page.edge', '@!ui.menuItem()\n@!ui.tabPanel()')
@@ -148,7 +141,7 @@ test.group('ui:migrate', () => {
     await command.exec()
     command.assertSucceeded()
 
-    await assert.fileNotExists(`${DIR}/menu-item.edge`)
+    await assert.fileExists(`${DIR}/menu/item.edge`)
     assert.equal(
       await readFile(join(fs.basePath, DIR, 'tab-panel.edge'), 'utf-8'),
       '<section>mine</section>'
@@ -157,8 +150,18 @@ test.group('ui:migrate', () => {
       await readFile(join(fs.basePath, 'resources/views/page.edge'), 'utf-8'),
       '@!ui.menu.item()\n@!ui.tabPanel()'
     )
-    command.assertLogMatches(/remove .*menu-item\.edge/)
     command.assertLogMatches(/both files exist/)
+  })
+
+  test('renames back with the pairs reversed', ({ assert }) => {
+    const back = TAG_RENAMES.map(([from, to]) => [to, from] as [string, string])
+    const source =
+      "@ui.menu.radioGroup()\n  @!ui.menu.radio({ value: 'a' })\n@end\n@!ui.tabs.panel()"
+    assert.equal(
+      renameTags(source, 'ui', back),
+      "@ui.menuRadioGroup()\n  @!ui.menuRadio({ value: 'a' })\n@end\n@!ui.tabPanel()"
+    )
+    assert.equal(renameTags(renameTags(source, 'ui', back), 'ui'), source)
   })
 
   test('honours a custom namespace', async ({ fs, assert }) => {

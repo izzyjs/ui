@@ -176,7 +176,10 @@ test.group('ui:add (Pro, registry)', (group) => {
     const auth = registry.requests.filter((req) => req.url.startsWith('/api/v1/registry/pro/'))
     assert.deepEqual(
       auth.map((req) => req.url),
-      ['/api/v1/registry/pro/date-picker.json', '/api/v1/registry/pro/calendar.json']
+      [
+        '/api/v1/registry/pro/date-picker.json?layout=folders',
+        '/api/v1/registry/pro/calendar.json?layout=folders',
+      ]
     )
     assert.isTrue(auth.every((req) => req.authorization === `Bearer ${VALID_KEY}`))
     assertKeyNeverPrinted(assert, command)
@@ -205,19 +208,19 @@ test.group('ui:add (Pro, registry)', (group) => {
   }) => {
     const ace = await makeAce(fs.baseUrl)
     await (await ace.create(IzzyLogin, ['--key', VALID_KEY])).exec()
-    await mkdir(join(fs.basePath, VIEWS), { recursive: true })
-    await writeFile(join(fs.basePath, VIEWS, 'select.edge'), 'MINE')
+    await mkdir(join(fs.basePath, VIEWS, 'select'), { recursive: true })
+    await writeFile(join(fs.basePath, VIEWS, 'select/index.edge'), 'MINE')
 
     const kept = await ace.create(IzzyAdd, ['select'])
     await kept.exec()
     kept.assertSucceeded()
-    assert.equal(await readFile(join(fs.basePath, VIEWS, 'select.edge'), 'utf-8'), 'MINE')
+    assert.equal(await readFile(join(fs.basePath, VIEWS, 'select/index.edge'), 'utf-8'), 'MINE')
 
     const forced = await ace.create(IzzyAdd, ['select-option', '--force'])
     await forced.exec()
     forced.assertSucceeded()
     assert.include(
-      await readFile(join(fs.basePath, VIEWS, 'select.edge'), 'utf-8'),
+      await readFile(join(fs.basePath, VIEWS, 'select/index.edge'), 'utf-8'),
       'data-izzy="select"'
     )
   })
@@ -273,6 +276,23 @@ test.group('ui:add (Pro, registry)', (group) => {
     await command.exec()
     command.assertFailed()
     command.assertLogMatches(/Too many requests/)
+    assertKeyNeverPrinted(assert, command)
+  })
+
+  test('refuses a registry that still sends the old layout, writing nothing', async ({
+    fs,
+    assert,
+  }) => {
+    await registry.close()
+    registry = await startMockRegistry({ legacy: true })
+    process.env.IZZY_REGISTRY_URL = registry.url
+    process.env.IZZY_LICENSE_KEY = VALID_KEY
+    const ace = await makeAce(fs.baseUrl)
+    const command = await ace.create(IzzyAdd, ['select'])
+    await command.exec()
+    command.assertFailed()
+    command.assertLogMatches(/old one-file-per-part layout/)
+    await assert.fileNotExists(`${VIEWS}/form-field.edge`)
     assertKeyNeverPrinted(assert, command)
   })
 
