@@ -170,7 +170,7 @@ Pass `wire:*` / `x-*` attributes as props; they land on the element that owns th
 IzzyUI.dialog.open('invite')          // or any element with data-izzy-open="invite"
 IzzyUI.dialog.close('invite')         // or data-izzy-close="invite" (empty: closest dialog)
 IzzyUI.toast('Saved', { tone: 'success', title: 'Done', duration: 4000 })  // duration 0 = sticky
-IzzyUI.version                        // '0.5.0'
+IzzyUI.version                        // '0.5.1'
 ```
 
 Window events listened to: `izzy:toast` `{ message, tone, title, duration }` (an array is accepted too),
