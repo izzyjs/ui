@@ -31,6 +31,7 @@ palette, date pickers, editor, charts, data tables, app shell…) that install w
 - [Server helper (`$ui`)](#server-helper-izzy)
 - [Design tokens](#design-tokens)
 - [Components](#components) — [foundations & forms](#foundations--forms), [overlays & navigation](#overlays--navigation), [data display](#data-display)
+- [Editor support](#editor-support)
 - [Izzy UI Pro](#izzy-ui-pro)
 - [Web Components reference](#web-components-reference)
 - [Development](#development)
@@ -303,6 +304,12 @@ and size in light and dark mode (`pnpm showcase`, then open `showcase/dist/index
 | `copy-button` — `<izzy-copy>`, `value` or `target`, `iconOnly` | `@!ui.copyButton({ value: apiKey, label: 'Copy API key' })` |
 
 ---
+
+## Editor support
+
+With the [Edge language server](https://github.com/izzyjs/edge-volar) (the `Edge (Volar)` VS Code extension or `edge-volar-lsp`), Izzy UI components are typed from the props tables of the docs that ship with this package: `@ui.button({ size: 'xl' })` and `<x-ui.button size="xl" />` report `size`, a misspelled prop such as `apperance` is an error, and completion lists the allowed values. Attributes Izzy passes to the element (`wire:*`, `aria-*`, `data-*`, HTML attributes) are accepted.
+
+Nothing to configure: the server finds this package through its `edgeLsp` field, and follows `componentsDir` from `config/ui.ts`.
 
 ## Izzy UI Pro
 
