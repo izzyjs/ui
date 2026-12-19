@@ -2,6 +2,7 @@ import { test } from '@japa/runner'
 import ts from 'typescript'
 import plugin, {
   componentContracts,
+  componentNames,
   componentTypings,
   componentsDir,
   propType,
@@ -9,6 +10,37 @@ import plugin, {
 import { registry } from '../src/registry.js'
 
 test.group('Edge language server plug-in', () => {
+  test('reads component names from API headings', ({ assert }) => {
+    assert.deepEqual(componentNames('menu.check, menu.radio'), ['menu.check', 'menu.radio'])
+    assert.deepEqual(componentNames('input-group props'), ['input-group'])
+    assert.deepEqual(componentNames('inputGroup.addon props'), ['input-group.addon'])
+    assert.deepEqual(componentNames('Toast options'), [])
+  })
+
+  test('every contract key is a component name, and the typings pass a strict check', ({
+    assert,
+  }) => {
+    const contracts = componentContracts()
+    assert.isTrue('input-group' in contracts && 'input-group.addon' in contracts, Object.keys(contracts).join(', '))
+    for (const key of Object.keys(contracts)) assert.match(key, /^[a-z0-9-]+(\.[a-z0-9-]+)*$/)
+
+    const file = '/virtual/izzy_ui.d.ts'
+    const text = componentTypings(contracts, 'resources/views/components/ui')
+    const host = ts.createCompilerHost({})
+    const read = host.getSourceFile.bind(host)
+    host.getSourceFile = (name, language) =>
+      name === file ? ts.createSourceFile(name, text, language) : read(name, language)
+    const program = ts.createProgram(
+      [file],
+      { noEmit: true, strict: true, skipLibCheck: false },
+      host
+    )
+    const messages = ts
+      .getPreEmitDiagnostics(program)
+      .map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '))
+    assert.deepEqual(messages, [])
+  })
+
   test('reads prop types from the Type column of the docs', ({ assert }) => {
     assert.equal(propType('string'), 'string')
     assert.equal(propType('`sm` `md` `lg`'), '"sm" | "md" | "lg"')
