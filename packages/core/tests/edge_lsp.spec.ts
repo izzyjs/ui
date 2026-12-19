@@ -58,4 +58,22 @@ test.group('Edge language server plug-in', () => {
   test('defaults to resources/views/components/ui', ({ assert }) => {
     assert.equal(componentsDir('/nowhere'), 'resources/views/components/ui')
   })
+
+  test('forwarded button props reach dialog.trigger and confirm-dialog', ({ assert }) => {
+    const contracts = componentContracts()
+    assert.equal(contracts['dialog.trigger'].props.target, 'string')
+    assert.equal(contracts['dialog.trigger'].props.appearance, contracts.button.props.appearance)
+    assert.equal(contracts['dialog.trigger'].props.tone, contracts.button.props.tone)
+    assert.equal(contracts['dialog.trigger'].props.iconStart, contracts.button.props.iconStart)
+    assert.equal(contracts['confirm-dialog'].props.appearance, contracts.button.props.appearance)
+    assert.property(contracts['confirm-dialog'].props, 'confirmLabel')
+  })
+
+  test('declares the svg global and @svg tag from edge-iconify', ({ assert }) => {
+    const contribution = plugin.activate({ root: '/nowhere' })
+    assert.include(contribution.globals, 'svg')
+    assert.deepEqual(contribution.tags.svg, { block: false, seekable: true, call: 'svg' })
+    const [file] = contribution.emit()
+    assert.include(file.content, 'declare function svg(')
+  })
 })
