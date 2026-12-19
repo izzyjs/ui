@@ -1,0 +1,61 @@
+import { test } from '@japa/runner'
+import ts from 'typescript'
+import plugin, {
+  componentContracts,
+  componentTypings,
+  componentsDir,
+  propType,
+} from '../src/edge_lsp.js'
+import { registry } from '../src/registry.js'
+
+test.group('Edge language server plug-in', () => {
+  test('reads prop types from the Type column of the docs', ({ assert }) => {
+    assert.equal(propType('string'), 'string')
+    assert.equal(propType('`sm` `md` `lg`'), '"sm" | "md" | "lg"')
+    assert.equal(propType('boolean'), "boolean | 'true' | 'false'")
+    assert.equal(propType('number'), 'number | `${number}`')
+    // open or descriptive types stay loose rather than wrong
+    assert.equal(propType('`bottom-start`, `bottom-end`, `top-start`…'), 'any')
+    assert.equal(propType('`string[]` or `{ value, label }[]`'), 'any')
+    assert.equal(propType('`true` or string'), 'any')
+  })
+
+  test('every documented Free component gets its props, family parts included', ({ assert }) => {
+    const contracts = componentContracts()
+    assert.equal(
+      contracts.button.props.tone,
+      '"neutral" | "brand" | "danger" | "success" | "warning" | "info"'
+    )
+    assert.equal(contracts['menu.item'].props.tone, '"neutral" | "danger"')
+    assert.property(contracts['menu.check'].props, 'checked')
+    assert.property(contracts['menu.radio'].props, 'checked')
+
+    const documented = registry.filter((e) => e.tier === 'free' && contracts[e.name])
+    assert.isAbove(documented.length, 25)
+  })
+
+  test('emits valid EdgeComponents typings keyed by the installed views', ({ assert }) => {
+    const typings = componentTypings(componentContracts(), 'resources/views/components/ui')
+    const parsed = ts.createSourceFile('izzy_ui.d.ts', typings, ts.ScriptTarget.Latest)
+    const diagnostics = (parsed as unknown as { parseDiagnostics: unknown[] }).parseDiagnostics
+    assert.lengthOf(diagnostics, 0)
+    assert.include(typings, '"components/ui/button": {')
+    assert.include(typings, '"components/ui/menu/item": {')
+    assert.include(typings, 'IzzyHtml<')
+  })
+
+  test('follows componentsDir from config/ui.ts', async ({ assert, fs }) => {
+    await fs.create(
+      'config/ui.ts',
+      "export default defineConfig({ componentsDir: 'resources/views/izzy' })"
+    )
+    const root = fs.basePath
+    assert.equal(componentsDir(root), 'resources/views/izzy')
+    const [file] = plugin.activate({ root }).emit()
+    assert.include(file.content, '"izzy/button": {')
+  })
+
+  test('defaults to resources/views/components/ui', ({ assert }) => {
+    assert.equal(componentsDir('/nowhere'), 'resources/views/components/ui')
+  })
+})
