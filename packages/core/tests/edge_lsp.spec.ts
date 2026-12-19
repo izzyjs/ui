@@ -21,7 +21,10 @@ test.group('Edge language server plug-in', () => {
     assert,
   }) => {
     const contracts = componentContracts()
-    assert.isTrue('input-group' in contracts && 'input-group.addon' in contracts, Object.keys(contracts).join(', '))
+    assert.isTrue(
+      'input-group' in contracts && 'input-group.addon' in contracts,
+      Object.keys(contracts).join(', ')
+    )
     for (const key of Object.keys(contracts)) assert.match(key, /^[a-z0-9-]+(\.[a-z0-9-]+)*$/)
 
     const file = '/virtual/izzy_ui.d.ts'
