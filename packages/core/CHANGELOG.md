@@ -1,5 +1,11 @@
 # @izzyjs/ui
 
+## 0.5.3
+
+### Patch Changes
+
+- [#15](https://github.com/izzyjs/ui/pull/15) [`641c69d`](https://github.com/izzyjs/ui/commit/641c69d2c575d1b22fe5ec75969fe7d33bf76e01) Thanks [@lncitador](https://github.com/lncitador)! - Emit `@default` JSDoc tags on component prop definitions, component hover documentation (`componentDocs`) with slot summaries and docs links, `@svg` tag documentation, and fast named component interfaces (`_Izzy_* extends IzzyHtmlAttrs, IzzyPassthrough`) replacing `Exclude` mapped types in the Edge LSP plug-in.
+
 ## 0.5.2
 
 ### Patch Changes
