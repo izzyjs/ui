@@ -2,6 +2,7 @@ import { test } from '@japa/runner'
 import ts from 'typescript'
 import plugin, {
   componentContracts,
+  componentDocs,
   componentNames,
   componentTypings,
   componentsDir,
@@ -107,8 +108,29 @@ test.group('Edge language server plug-in', () => {
   test('declares the svg global and @svg tag from edge-iconify', ({ assert }) => {
     const contribution = plugin.activate({ root: '/nowhere' })
     assert.include(contribution.globals, 'svg')
-    assert.deepEqual(contribution.tags.svg, { block: false, seekable: true, call: 'svg' })
+    assert.equal(contribution.tags.svg.block, false)
+    assert.equal(contribution.tags.svg.seekable, true)
+    assert.equal(contribution.tags.svg.call, 'svg')
+    assert.isString(contribution.tags.svg.description)
     const [file] = contribution.emit()
     assert.include(file.content, 'declare function svg(')
+  })
+
+  test('emits @default in prop JSDoc and componentDocs with slots and links', ({ assert }) => {
+    const typings = componentTypings(componentContracts(), 'resources/views/components/ui')
+    assert.include(typings, 'Colour of the button.')
+    assert.include(typings, '@default neutral')
+
+    const docs = componentDocs('resources/views/components/ui')
+    const button = docs['components/ui/button']
+    assert.exists(button)
+    assert.equal(button.title, 'Button')
+    assert.equal(button.source, '@izzyjs/ui')
+    assert.include(button.description, 'Pill-shaped button')
+    assert.deepEqual(button.slots, [{ name: 'main', description: 'The label.' }])
+    assert.deepEqual(button.references, [
+      { name: 'Izzy UI Docs', url: 'https://ui.izzyjs.com/docs/components/button' },
+    ])
+    assert.exists(docs['components/ui/menu/item'])
   })
 })
