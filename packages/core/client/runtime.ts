@@ -50,4 +50,4 @@ export { installGlobal, type IzzyApi, type ToastOptions } from './lib/global.js'
 export { adoptStyles } from './lib/styles.js'
 
 /** Version of the runtime API (follows the @izzyjs/ui package version). */
-export const RUNTIME_VERSION = '0.5.2'
+export const RUNTIME_VERSION = '0.5.3'
