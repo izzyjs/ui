@@ -108,6 +108,20 @@ Two components are meant to live once in your main layout:
 - [Toaster](/docs/components/toaster) shows notifications sent from the server, from Livewire or from JavaScript.
 - Dialogs are placed where you need them and opened by id, see [Dialog](/docs/components/dialog).
 
+## Editor setup
+
+Use the **Edge (Volar)** extension in VS Code. It reads the props tables of these docs, so you get autocomplete and errors while you write templates:
+
+- `@ui.button({ size: 'xl' })` and `<x-ui.button size="xl" />` complete the prop names and their allowed values;
+- a misspelled prop such as `apperance` is reported as an error, right on the line;
+- attributes Izzy passes to the element (`wire:*`, `x-*`, `aria-*`, `data-*`, HTML attributes) are accepted.
+
+Install [Edge (Volar)](https://marketplace.visualstudio.com/items?itemName=izzyjs.vscode-edge-volar) from the Visual Studio Marketplace. There is nothing to configure: the language server finds `@izzyjs/ui` in your dependencies and follows `componentsDir` from `config/ui.ts`.
+
+In an AdonisJS app, also run `node ace add edge-volar-adonis --dev` to type the AdonisJS globals and `view.render()`.
+
+Other editors (Neovim, Zed, Sublime) can use the same server: install `edge-volar-lsp` and point your LSP client at `edge-volar-lsp --stdio`. See [Edge Volar](https://github.com/izzyjs/edge-volar).
+
 ## Updating
 
 `npm update @izzyjs/ui` updates the Web Components, the CSS and the CLI. Your copied templates do not change. To pick up a new version of a template, run `node ace ui:add <name> --force` and review the diff in git.
